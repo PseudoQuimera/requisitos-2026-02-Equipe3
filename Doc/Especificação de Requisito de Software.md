@@ -16,10 +16,10 @@
 | Responsável pela elaboração | Grupo 3 |
 | Responsável pela aprovação formal | Direção da DRI |
 | Nome do responsável pela aprovação | A confirmar |
-| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.4 — proposta de consolidação |
+| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.6 — proposta de consolidação |
 | Referencial de especificação | IEEE 830-1998 e ISO/IEC/IEEE 29148:2011 |
 | Processo de ciclo de vida | ISO/IEC 12207 |
-| Versão do SRS | 0.4 |
+| Versão do SRS | 0.5 |
 | Data | 28/11/2026 |
 | Situação | Rascunho consolidado para revisão e validação; não aprovado institucionalmente |
 
@@ -35,6 +35,8 @@
 | 08/11/2026 | 0.2 | Atualização da identificação institucional, definição da DRI como área solicitante, inclusão do interlocutor de negócio, atualização dos contatos e correção da responsabilidade pela aprovação formal. Revisão da governança, do gerenciamento de mudanças e da consistência geral do documento. | Grupo 3 |
 | 25/11/2026 | 0.3 | Consolidação das decisões M01–M07; atualização da rastreabilidade RF/CDU; proposta preliminar de atores, níveis de acesso e critérios de aceitação; registro explícito das pendências institucionais. | Grupo 3 |
 | 28/11/2026 | 0.4 | Delimitação das permissões do AT-02 como consulta, acompanhamento e relatórios; remoção de associações a operações de cadastro, classificação, registro e configuração/manutenção; preservação dos IDs dos requisitos. | Grupo 3 |
+
+| 28/11/2026 | 0.5 | Consolidação do escopo inicial, atores, automações, permissões e rastreabilidade. | Grupo 3 — revisão acadêmica |
 
 ## Convenção de versionamento
 
@@ -122,20 +124,7 @@ O SerCiente será uma nova solução de software destinada a organizar, consulta
 
 A iniciativa tem como área solicitante a Diretoria de Relações Internacionais (DRI), considerando sua necessidade de dispor de informações estruturadas para apoiar o acompanhamento e a análise das atividades acadêmicas e científicas de caráter internacional.
 
-O sistema deverá contemplar, conforme validação institucional:
-
-1.  Consulta de informações curriculares e formação acadêmica dos docentes.
-2.  Consulta e acompanhamento da produção científica.
-3.  Classificação das características de internacionalização das publicações.
-4.  Consulta ao histórico da produção científica.
-5.  Acompanhamento de colaborações acadêmicas e científicas.
-6.  Registro e consulta de missões internacionais.
-7.  Consulta e eventual cadastro de oportunidades científicas.
-8.  Disponibilização de indicadores e relatórios.
-9.  Configuração e versionamento de indicadores.
-10.  Identificação de inconsistências e rastreabilidade das informações.
-11.  Administração de usuários e permissões.
-12.  Monitoramento das possíveis integrações externas.
+O escopo inicial acadêmico contempla RF-01, RF-02, RF-03, RF-06, RF-07, RF-08, RF-10, RF-11, RF-15, RF-16, RF-17, RF-18, RF-19 e RF-20: consultas curriculares, científicas e internacionais, indicadores e relatórios, rastreabilidade, administração de acessos e duas coletas automáticas independentes. RF-05 é evolução futura; RF-12 e RF-13 aguardam governança; RF-04 e RF-09 foram excluídos; RF-14 está suspenso como funcionalidade independente. Não há cadastro de missões ou oportunidades na versão inicial. O SerCiente não é portal de periódicos, biblioteca digital ou plataforma de publicação.
 
 O SerCiente não terá como objetivo substituir a Plataforma Lattes, as bases oficiais de publicações científicas ou os sistemas acadêmicos institucionais.
 
@@ -208,7 +197,7 @@ Qualquer ampliação desses limites deverá ser submetida à análise de impacto
 | REF-01 | IEEE Std 830-1998 — IEEE Recommended Practice for Software Requirements Specifications. |
 | REF-02 | ISO/IEC 12207 — Software Life Cycle Processes. |
 | REF-03 | ISO/IEC/IEEE 29148:2011 — Systems and Software Engineering: Life Cycle Processes — Requirements Engineering. |
-| REF-04 | Visão da Demanda — Gestão da Produção Científica e Internacionalização Docente (SerCiente), versão 1.1, 08/11/2026. |
+| REF-04 | Visão da Demanda — Gestão da Produção Científica e Internacionalização Docente (SerCiente), versão 1.6, 28/11/2026. |
 | REF-05 | Documento de propostas de projetos de sistemas — Internacionalização e ENADE, semestre 2026.2, Eixo I, proposta 2. |
 | REF-06 | Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD). |
 
@@ -242,36 +231,28 @@ A solução deverá operar como um ambiente integrado de consulta e acompanhamen
 
 O sistema poderá utilizar dados provenientes de:
 
--   Plataforma Lattes/CNPq.
+-   Sistema de Integração Institucional da UNIFOR com o Lattes (premissa acadêmica).
 -   Bases de publicações científicas.
 -   Sistemas acadêmicos institucionais.
--   Fontes de oportunidades científicas.
--   Registros inseridos ou validados por usuários autorizados.
+-   Fontes de oportunidades internacionais.
+-   Registros disponíveis; manutenção manual própria a especificar.
 
 A disponibilidade, a autorização e a forma de integração com essas fontes deverão ser investigadas antes da definição da arquitetura definitiva.
 
 ### 2.1.1 Diagrama de contexto
 
-mermaid
-
 ```mermaid
 flowchart LR
-    D[Docentes] --> G[SerCiente]
-    GA[Gestores acadêmicos] --> G
-    P[Responsáveis pela pesquisa] --> G
-    I[Responsáveis pela internacionalização / DRI] --> G
-    ADM[Administrador] --> G
-
-    L[Plataforma Lattes/CNPq] --> G
-    B[Bases científicas] --> G
-    S[Sistemas acadêmicos] --> G
-    O[Fontes de oportunidades] --> G
-
-    G --> R[Consultas e relatórios]
-    G --> IND[Indicadores]
+    D[AT-01 Docente] --> G[SerCiente]
+    I[AT-02 Gestor de Internacionalização] --> G
+    A[AT-05 Administrador] --> G
+    L[AT-07 Integração institucional com Lattes] --> G
+    B[AT-08 Bases científicas] --> G
+    S[AT-09 Sistemas acadêmicos] --> G
+    O[AT-10 Fontes de oportunidades internacionais] --> G
 ```
 
-O diagrama representa as relações conceituais previstas para o sistema. Não representa uma arquitetura técnica definitiva nem confirma a disponibilidade das integrações externas.
+Modelo conceitual; não comprova integrações reais.
 
 ## 2.2 Funções do produto
 
@@ -280,11 +261,11 @@ As funcionalidades principais serão organizadas nos seguintes módulos:
 | Módulo | Nome | Responsabilidade |
 | --- | --- | --- |
 | M01 | Docentes e Currículos | Consulta da formação e trajetória acadêmica dos docentes. |
-| M02 | Produção Científica | Consulta, organização e classificação de publicações. |
+| M02 | Produção Científica | Consulta e coleta automática de publicações. |
 | M03 | Colaboração e Internacionalização | Acompanhamento de colaborações e missões internacionais. |
-| M04 | Oportunidades Científicas | Consulta e eventual cadastro de oportunidades. |
-| M05 | Indicadores e Relatórios | Consulta, configuração e versionamento de indicadores. |
-| M06 | Qualidade e Integrações | Rastreabilidade, atualização e identificação de inconsistências. |
+| M04 | Oportunidades Científicas | Consulta e atualização automática de oportunidades internacionais. |
+| M05 | Indicadores e Relatórios | Consulta de indicadores e geração de relatórios. |
+| M06 | Qualidade e Integrações | Rastreabilidade, acompanhamento e configuração técnica das coletas. |
 | M07 | Identidade e Controle de Acesso | Administração de usuários e permissões. |
 
 ### 2.2.1 Dependências funcionais
@@ -299,16 +280,13 @@ As funcionalidades de integração dependerão da autorização e da disponibili
 
 ## 2.3 Classes e características dos usuários
 
-| ID | Perfil | Responsabilidades | Nível de acesso proposto |
-| --- | --- | --- | --- |
-| AT-01 | Docente | Consultar informações curriculares, publicações e atividades internacionais próprias. | Consulta dos dados autorizados. |
-| AT-02 | Gestor de internacionalização | Acompanhar informações curriculares, produção científica, colaborações, atividades internacionais, indicadores e relatórios no âmbito institucional. | Consulta institucional e geração/consulta de relatórios; sem manutenção de registros ou configurações. |
-| AT-03 | Analista de internacionalização | Consultar, organizar e validar informações internacionais. | Consulta e operações autorizadas. |
-| AT-04 | Responsável pela pesquisa científica | Acompanhar publicações e produção acadêmica. | Consulta gerencial e validação autorizada. |
-| AT-05 | Administrador | Administrar usuários, permissões e configurações técnicas. | Administração do sistema. |
-| AT-06 | Gestor acadêmico | Consultar informações consolidadas por curso e unidade. | Consulta gerencial conforme autorização. |
+| ID | Perfil | Responsabilidades e limites |
+|---|---|---|
+| AT-01 | Docente | Consulta de dados próprios e oportunidades; titular de suas informações científicas. Escrita própria a especificar. |
+| AT-02 | Gestor de Internacionalização | Consulta institucional de todos os docentes, indicadores e geração/consulta de relatórios; sem manutenção de dados ou configuração. |
+| AT-05 | Administrador do Sistema | Usuários, permissões, acompanhamento técnico e periodicidade independente das coletas; sem governança científica ou metodológica. |
 
-Os perfis e níveis de acesso apresentados são propostas iniciais. A matriz definitiva de permissões deverá ser validada pela DRI e pelas áreas institucionais responsáveis pela governança dos dados e pela tecnologia da informação.
+AT-03, AT-04 e AT-06 descontinuados, sem reutilização. Controle por perfis e menor privilégio; concessões, alterações e revogações auditáveis. Autoridade para aprovar acessos e eventual acumulação de perfis dependem de validação institucional. AT-02 não cadastra, edita, exclui, classifica, registra missões, gerencia oportunidades ou configura indicadores.
 
 ### 2.3.1 Interlocução institucional
 
@@ -326,14 +304,14 @@ A interlocução de negócio não substitui a aprovação formal dos requisitos,
 
 ### 2.3.2 Sistemas externos
 
-| ID | Sistema ou fonte | Finalidade |
-| --- | --- | --- |
-| EXT-01 | Plataforma Lattes/CNPq | Possível fonte de dados curriculares. |
-| EXT-02 | Bases de publicações científicas | Possíveis fontes de publicações. |
-| EXT-03 | Sistemas acadêmicos institucionais | Possíveis fontes de dados cadastrais e vínculos. |
-| EXT-04 | Fontes de oportunidades científicas | Possíveis fontes de congressos e eventos. |
+| ID | Sistema ou fonte | Finalidade | ID histórico |
+|---|---|---|---|
+| AT-07 | Sistema de Integração Institucional da UNIFOR com o Lattes | Dados curriculares e científicos | EXT-01 |
+| AT-08 | Bases de Publicações Científicas | Produções nacionais e internacionais | EXT-02 |
+| AT-09 | Sistemas Acadêmicos Institucionais | Dados cadastrais e vínculos | EXT-03 |
+| AT-10 | Fontes de Oportunidades Internacionais | Editais, chamadas e mobilidade | EXT-04 |
 
-A utilização de cada fonte dependerá de avaliação técnica, autorização institucional e disponibilidade dos mecanismos de acesso.
+A integração institucional com Lattes é premissa acadêmica, não fato tecnicamente comprovado. Todas as interfaces dependem de autorização e viabilidade.
 
 ## 2.4 Ambiente operacional
 
@@ -366,7 +344,7 @@ As restrições deverão ser consideradas na definição da arquitetura, das int
 -   O interlocutor de negócio indicado auxiliará no esclarecimento das necessidades da área solicitante.
 -   A Direção da DRI será responsável pela aprovação formal da especificação.
 -   As informações utilizadas deverão possuir origem identificável.
--   Os dados deverão ser atualizados conforme periodicidade institucionalmente definida.
+-   AT-05 configura separadamente a periodicidade de cada coleta, sem frequência fixa.
 -   Os usuários deverão possuir permissões compatíveis com suas responsabilidades.
 -   Os critérios de internacionalização e indicadores serão definidos com as áreas responsáveis.
 -   As definições institucionais deverão ser registradas antes da aprovação da linha de base dos requisitos.
@@ -376,7 +354,7 @@ As restrições deverão ser consideradas na definição da arquitetura, das int
 -   Disponibilidade de informações curriculares.
 -   Disponibilidade de bases de publicações científicas.
 -   Autorização de acesso aos sistemas acadêmicos.
--   Definição das regras de classificação da internacionalização.
+-   Definição metodológica dos indicadores.
 -   Definição das regras de cálculo dos indicadores.
 -   Definição das políticas de segurança e privacidade.
 -   Disponibilidade de infraestrutura institucional.
@@ -452,7 +430,7 @@ Verificação: demonstração da consulta de indicadores.
 
 **RI-06 — Fontes curriculares**
 
-O sistema deverá permitir a obtenção de informações curriculares por mecanismos autorizados, caso seja confirmada a viabilidade de integração com a Plataforma Lattes ou outra fonte definida.
+O sistema deverá permitir a obtenção de informações curriculares por mecanismos autorizados, por meio da integração institucional com Lattes, sujeita à viabilidade e autorização.
 
 Verificação: teste de integração com fonte homologada.
 
@@ -470,7 +448,7 @@ Verificação: teste de integração.
 
 **RI-09 — Fontes de oportunidades**
 
-O sistema deverá permitir a consulta ou obtenção de informações sobre oportunidades científicas, caso seja confirmada a necessidade e a disponibilidade das fontes.
+O sistema deverá permitir a consulta ou obtenção de informações sobre oportunidades internacionais por fontes autorizadas, conforme viabilidade.
 
 Verificação: demonstração de consulta ou importação.
 
@@ -511,33 +489,43 @@ Os protocolos, formatos e mecanismos de autenticação ainda deverão ser defini
 -   Trajetória acadêmica.
 -   Informações curriculares disponíveis na fonte.
 
-**Atores:** AT-01, AT-02, AT-04 e AT-06.
+**Atores:** AT-01, AT-02.
 
 **Abrangência do AT-02:** consulta das informações curriculares de todos os docentes da instituição, exclusivamente em modo de leitura.
 
 **Prioridade:** Essencial.
 
-**Origem:** NEC-01 / F-01.
-
 **Critério de aceitação:** Dado qualquer docente com informações disponíveis, quando AT-02 solicitar a consulta, o sistema deverá apresentar os dados curriculares permitidos sem disponibilizar comandos de inclusão, edição ou exclusão.
 
 **Verificação:** Teste funcional.
+
+AT-01 consulta somente informações próprias; AT-02 consulta institucionalmente, sem operações de escrita.
+
+**Origem:** NEC-01 / F-01.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 #### RF-02 — Consultar formação e titulação
 
 O sistema deverá permitir a consulta das informações de formação acadêmica e titulação dos docentes, incluindo instituições e países relacionados à trajetória acadêmica.
 
-**Atores:** AT-01, AT-02, AT-04 e AT-06.
+**Atores:** AT-01, AT-02.
 
 **Abrangência do AT-02:** consulta da formação acadêmica e titulação de todos os docentes da instituição, exclusivamente em modo de leitura.
 
 **Prioridade:** Essencial.
 
-**Origem:** NEC-02 / F-02.
-
 **Critério de aceitação:** AT-02 deverá conseguir identificar a formação e titulação registradas para qualquer docente selecionado, sem disponibilizar comandos de inclusão, edição ou exclusão.
 
 **Verificação:** Teste funcional e inspeção.
+
+AT-01 consulta somente informações próprias; AT-02 consulta institucionalmente, sem operações de escrita.
+
+**Origem:** NEC-01 / F-02.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 ### 3.2.2 Módulo M02 — Produção Científica
 
@@ -555,33 +543,29 @@ As publicações poderão incluir:
 
 A consulta deverá permitir filtros por docente, tipo de produção, ano, periódico e editora, conforme a disponibilidade dos dados.
 
-**Atores:** AT-01, AT-02 e AT-04.
+**Atores:** AT-01, AT-02.
 
 **Prioridade:** Essencial.
-
-**Origem:** NEC-03 / F-03.
 
 **Critério de aceitação:** Dada uma base de publicações cadastradas ou importadas, o usuário deverá conseguir consultar as produções e aplicar os filtros disponíveis.
 
 **Verificação:** Teste funcional.
 
+AT-01 consulta somente informações próprias; AT-02 consulta institucionalmente, sem operações de escrita.
+
+**Origem:** NEC-02 / F-03.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
+
 #### RF-04 — Classificar internacionalização das produções
 
-O sistema deverá permitir a classificação das características de internacionalização das produções científicas conforme critérios institucionais aprovados.
+**Situação:** Excluído. Identificador histórico preservado; sem atores ativos, implementação ou aceitação na versão inicial.
 
-A classificação deverá considerar os atributos definidos nas regras de negócio, não podendo utilizar exclusivamente o idioma da publicação como critério automático de internacionalização.
+**Origem:** NEC-03 / F-04.
 
-**Atores:** AT-03 e AT-04.
+**Situação:** Excluído.
 
-**Observação:** AT-02 pode consultar a classificação resultante, mas não classificar nem alterar a classificação das produções.
-
-**Prioridade:** Essencial.
-
-**Origem:** NEC-04 / F-04.
-
-**Critério de aceitação:** Dada uma produção com os atributos necessários, o sistema deverá apresentar a classificação correspondente às regras aprovadas.
-
-**Verificação:** Testes com casos previamente classificados e homologados pelos responsáveis institucionais.
 
 #### RF-05 — Consultar histórico da produção científica
 
@@ -589,15 +573,18 @@ O sistema deverá permitir a consulta histórica da produção científica por p
 
 A consulta deverá possibilitar a identificação da evolução da produção científica.
 
-**Atores:** AT-02, AT-04 e AT-06.
+**Atores:** AT-01, AT-02.
 
 **Prioridade:** Essencial.
-
-**Origem:** NEC-03 e NEC-08 / F-05.
 
 **Critério de aceitação:** O usuário deverá conseguir selecionar um período e consultar as produções correspondentes.
 
 **Verificação:** Teste funcional.
+
+**Origem:** NEC-02 / F-05.
+
+**Situação:** Evolução futura.
+
 
 ### 3.2.3 Módulo M03 — Colaboração e Internacionalização
 
@@ -613,77 +600,65 @@ As informações poderão contemplar:
 -   Produções vinculadas.
 -   Períodos de colaboração.
 
-**Atores:** AT-01, AT-02, AT-03 e AT-04.
+**Atores:** AT-01, AT-02.
 
 **Prioridade:** Importante.
-
-**Origem:** NEC-05 / F-06.
 
 **Critério de aceitação:** O usuário autorizado deverá conseguir consultar as colaborações registradas e suas informações associadas.
 
 **Verificação:** Teste funcional.
 
-#### RF-07 — Registrar e consultar missões internacionais
+AT-01 consulta somente informações próprias; AT-02 consulta institucionalmente, sem operações de escrita.
 
-O sistema deverá permitir o registro e a consulta de missões e atividades internacionais dos docentes por usuários autorizados.
+**Origem:** NEC-04 / F-06.
 
-Os campos obrigatórios, informações complementares e responsáveis pelo registro deverão ser definidos institucionalmente.
+**Situação:** Escopo inicial; validação institucional pendente.
 
-**Atores:** AT-01, AT-02 e AT-03.
+
+#### RF-07 — Consultar missões internacionais
+
+Consultar missões disponíveis; AT-01 consulta apenas as próprias e AT-02 consulta institucionalmente. Cadastro, edição e exclusão fora do escopo; origem e responsável pelo registro pendentes.
+
+**Atores:** AT-01, AT-02.
 
 **Prioridade:** Essencial.
 
-**Origem:** NEC-06 / F-07.
-
-**Critério de aceitação:** O usuário autorizado deverá conseguir registrar uma missão com os campos obrigatórios definidos e posteriormente consultar o registro.
+**Critério de aceitação:** Dadas missões disponíveis, cada perfil consulta apenas o escopo autorizado; nenhuma operação de registro é disponibilizada.
 
 **Verificação:** Teste funcional.
+
+**Origem:** NEC-05 / F-07.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 ### 3.2.4 Módulo M04 — Oportunidades Científicas
 
-#### RF-08 — Consultar oportunidades científicas
+#### RF-08 — Consultar oportunidades internacionais
 
-O sistema deverá permitir a consulta de oportunidades científicas, congressos e eventos acadêmicos registrados ou obtidos de fontes autorizadas.
+Consultar editais, chamadas, mobilidade, prazos e disponibilidade fornecidos por RF-19; filtros por área, país, modalidade e prazo conforme dados disponíveis.
 
-As consultas poderão utilizar filtros por área, país, modalidade e prazo.
+**Atores:** AT-01, AT-02.
 
-**Atores:** AT-01, AT-02 e AT-03.
+**Prioridade:** Essencial.
 
-**Prioridade:** Desejável.
-
-**Origem:** NEC-07 / F-08.
-
-**Critério de aceitação:** O usuário deverá conseguir consultar as oportunidades disponíveis e visualizar seus dados cadastrados.
+**Critério de aceitação:** Dadas oportunidades coletadas, AT-01 e AT-02 consultam os registros e filtros disponíveis sem comandos de manutenção.
 
 **Verificação:** Teste funcional.
+
+**Origem:** NEC-09 / F-08.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 #### RF-09 — Cadastrar oportunidades científicas
 
-O sistema deverá permitir que usuários autorizados cadastrem e atualizem oportunidades científicas.
+**Situação:** Excluído. Identificador histórico preservado; sem atores ativos, implementação ou aceitação na versão inicial.
 
-O registro deverá contemplar, conforme definição institucional:
+**Origem:** NEC-09 / F-09.
 
--   Nome da oportunidade.
--   Descrição.
--   Instituição organizadora.
--   Área de conhecimento.
--   País ou localização.
--   Modalidade.
--   Prazo.
--   Fonte da informação.
--   Situação.
+**Situação:** Excluído.
 
-**Atores:** AT-03.
-
-**Observação:** AT-02 pode consultar oportunidades, quando essa funcionalidade for incorporada ao escopo, mas não cadastrar nem atualizar registros.
-
-**Prioridade:** Desejável.
-
-**Origem:** NEC-07 / F-09.
-
-**Critério de aceitação:** Um usuário autorizado deverá conseguir cadastrar, consultar e atualizar uma oportunidade conforme suas permissões.
-
-**Verificação:** Teste funcional.
 
 ### 3.2.5 Módulo M05 — Indicadores e Relatórios
 
@@ -693,15 +668,18 @@ O sistema deverá disponibilizar indicadores relacionados à produção científ
 
 Os indicadores deverão utilizar critérios de cálculo institucionalmente aprovados.
 
-**Atores:** AT-02, AT-03, AT-04 e AT-06.
+**Atores:** AT-02.
 
 **Prioridade:** Essencial.
-
-**Origem:** NEC-08 / F-10.
 
 **Critério de aceitação:** O usuário autorizado deverá conseguir consultar os indicadores disponibilizados, identificando a medida, o período e os critérios utilizados.
 
 **Verificação:** Teste funcional e análise dos resultados.
+
+**Origem:** NEC-06 / F-10.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 #### RF-11 — Gerar relatórios
 
@@ -709,15 +687,18 @@ O sistema deverá permitir a geração de relatórios consolidados sobre produç
 
 O sistema deverá permitir a exportação das informações em formatos previamente definidos.
 
-**Atores:** AT-02, AT-03, AT-04 e AT-06.
+**Atores:** AT-02.
 
 **Prioridade:** Essencial.
-
-**Origem:** NEC-08 / F-11.
 
 **Critério de aceitação:** O usuário deverá conseguir gerar um relatório utilizando os filtros disponíveis e exportar as informações autorizadas.
 
 **Verificação:** Teste funcional e inspeção dos arquivos gerados.
+
+**Origem:** NEC-06 / F-11.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 #### RF-12 — Configurar indicadores
 
@@ -731,11 +712,14 @@ A configuração deverá ocorrer por interface guiada, não sendo necessário di
 
 **Prioridade:** Importante.
 
-**Origem:** NEC-08 / F-12.
-
 **Critério de aceitação:** O usuário autorizado deverá conseguir configurar um indicador utilizando os elementos disponibilizados pelo sistema.
 
 **Verificação:** Teste funcional.
+
+**Origem:** NEC-06 / F-12.
+
+**Situação:** Governança pendente.
+
 
 #### RF-13 — Versionar indicadores
 
@@ -759,31 +743,29 @@ Cada versão deverá possuir, no mínimo:
 
 **Prioridade:** Importante.
 
-**Origem:** NEC-08 e NEC-09 / F-13.
-
 **Critério de aceitação:** Ao alterar uma definição, o sistema deverá preservar a versão anterior e permitir identificar as diferenças entre as versões.
 
 **Verificação:** Teste funcional e inspeção dos registros históricos.
+
+**Origem:** NEC-06 / F-13.
+
+**Situação:** Governança pendente.
+
 
 ### 3.2.6 Módulo M06 — Qualidade e Integrações
 
 #### RF-14 — Identificar inconsistências
 
-O sistema deverá identificar registros que apresentem informações incompletas, duplicadas ou inconsistentes, conforme critérios de validação definidos.
+**Situação:** Suspenso. Identificador histórico preservado; sem atores ativos, implementação ou aceitação na versão inicial. A identificação de possíveis duplicidades permanece em RF-18 e RF-19.
 
-**Atores:** AT-02, AT-03, AT-04 e AT-05.
+**Origem:** NEC-07 / F-14.
 
-**Prioridade:** Importante.
+**Situação:** Suspenso.
 
-**Origem:** NEC-09 / F-14.
-
-**Critério de aceitação:** Diante de registros que atendam aos critérios de inconsistência configurados, o sistema deverá identificá-los e disponibilizar sua consulta aos usuários autorizados.
-
-**Verificação:** Testes com conjuntos de dados previamente preparados.
 
 #### RF-15 — Registrar origem e atualização dos dados
 
-O sistema deverá registrar informações que permitam identificar a origem e o histórico de obtenção ou atualização dos dados.
+O sistema deverá registrar automaticamente informações que permitam identificar a origem e o histórico de obtenção ou atualização dos dados.
 
 Sempre que aplicável, deverão ser registrados:
 
@@ -794,15 +776,20 @@ Sempre que aplicável, deverão ser registrados:
 -   Situação da obtenção.
 -   Resultado do processamento.
 
-**Atores:** AT-02, AT-03 e AT-05.
+**Atores:** AT-02, AT-05 (consulta).
 
 **Prioridade:** Essencial.
-
-**Origem:** NEC-09 / F-15.
 
 **Critério de aceitação:** Para registros obtidos de fontes externas ou processos de atualização, deverá ser possível identificar a origem e a data correspondente.
 
 **Verificação:** Inspeção dos registros e testes funcionais.
+
+AT-02 consulta metadados institucionais; AT-05 consulta exclusivamente para acompanhamento técnico. Nenhum deles altera os registros de origem.
+
+**Origem:** NEC-07 / F-15.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 #### RF-16 — Consultar situação das integrações
 
@@ -812,11 +799,14 @@ O sistema deverá permitir que usuários autorizados consultem informações sob
 
 **Prioridade:** Importante.
 
-**Origem:** NEC-09 e NEC-10 / F-17.
-
 **Critério de aceitação:** O administrador deverá conseguir consultar o histórico de processamento e identificar operações concluídas ou com falha.
 
 **Verificação:** Testes de integração e inspeção dos registros.
+
+**Origem:** NEC-07 / F-17.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
 
 ### 3.2.7 Módulo M07 — Identidade e Controle de Acesso
 
@@ -837,13 +827,66 @@ As operações deverão contemplar:
 
 **Prioridade:** Essencial.
 
-**Origem:** NEC-10 / F-16.
-
 **Critério de aceitação:** O administrador deverá conseguir administrar os usuários e suas permissões, respeitando as regras de autorização.
 
 **Verificação:** Testes funcionais e testes de controle de acesso.
 
+**Origem:** NEC-08 / F-16.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
+
 * * *
+
+### 3.2.8 Automações (transversais a M02, M04 e M06)
+
+#### RF-18 — Coletar e atualizar produções científicas automaticamente
+
+Coletar e atualizar produções nacionais e internacionais por AT-07 e AT-08, identificar possíveis duplicidades, registrar origem, data e resultado e preservar a titularidade docente. Dependências: RF-15, RF-20, INT-01, INT-02, INT-06 a INT-08.
+
+**Atores:** AT-07, AT-08.
+
+**Prioridade:** Essencial (proposta).
+
+**Origem:** NEC-02, NEC-07.
+
+**Critério de aceitação:** Com fontes autorizadas e dados de teste, executar coleta na periodicidade configurada, registrar resultado e sinalizar possíveis duplicidades; falhas são registradas.
+
+**Verificação:** Teste funcional e inspeção.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
+#### RF-19 — Atualizar oportunidades internacionais automaticamente
+
+Coletar e atualizar editais, chamadas, programas de mobilidade, prazos e disponibilidade conforme AT-10; identificar possíveis duplicidades e registrar origem, data e resultado. Dependências: RF-15, RF-20, INT-04, INT-06 a INT-08.
+
+**Atores:** AT-10.
+
+**Prioridade:** Essencial (proposta).
+
+**Origem:** NEC-09, NEC-07.
+
+**Critério de aceitação:** Com fonte autorizada, executar atualização independente, refletir dados fornecidos, sinalizar possíveis duplicidades e registrar resultado ou falha.
+
+**Verificação:** Teste funcional e inspeção.
+
+**Situação:** Escopo inicial; validação institucional pendente.
+
+#### RF-20 — Configurar periodicidade das coletas automáticas
+
+Permitir ao AT-05 configurar independentemente a periodicidade de RF-18 e RF-19, sem frequência fixa.
+
+**Atores:** AT-05.
+
+**Prioridade:** Essencial (proposta).
+
+**Origem:** NEC-07.
+
+**Critério de aceitação:** Alterar a periodicidade de um processo sem alterar a do outro; impedir configuração por AT-01 e AT-02.
+
+**Verificação:** Teste funcional e inspeção.
+
+**Situação:** Escopo inicial; validação institucional pendente.
 
 ## 3.3 REQUISITOS DE DADOS
 
@@ -877,9 +920,9 @@ Os atributos candidatos incluem:
 
 ### 3.3.3 Dados de internacionalização
 
-**RD-07:** O sistema deverá disponibilizar os atributos necessários para classificar as características de internacionalização das produções.
+**RD-07:** Fora do escopo inicial, vinculado historicamente ao RF-04 excluído.
 
-**RD-08:** O sistema deverá permitir o registro de informações sobre missões internacionais, conforme os campos aprovados.
+**RD-08:** O sistema deverá disponibilizar dados de missões para consulta, conforme campos aprovados; origem pendente.
 
 **RD-09:** O sistema deverá permitir a associação de colaborações científicas a pesquisadores e instituições participantes.
 
@@ -943,9 +986,9 @@ Verificação: análise técnica e teste de capacidade.
 
 **RPD-03 — Condições de integração:** As integrações deverão respeitar as condições de utilização, os contratos técnicos e os limites estabelecidos pelas fontes externas.
 
-**RPD-04 — Critérios institucionais de internacionalização:** A classificação da internacionalização das produções científicas deverá utilizar critérios definidos e aprovados pelos responsáveis institucionais.
+**RPD-04 — Critérios institucionais de internacionalização:** Restrição histórica vinculada ao RF-04, fora do escopo inicial.
 
-**RPD-05 — Configuração de indicadores:** A definição dos indicadores deverá utilizar medidas, filtros, agrupamentos e critérios previamente disponibilizados pelo sistema.
+**RPD-05 — Configuração de indicadores:** Configuração de indicadores fora do escopo inicial; metodologia depende de governança.
 
 **RPD-06 — Proteção de dados pessoais:** O sistema deverá observar a legislação aplicável e as diretrizes institucionais de proteção de dados pessoais.
 
@@ -1011,7 +1054,7 @@ Verificação: inspeção dos dados e registros.
 
 Verificação: testes de integridade.
 
-**RNF-12:** O sistema deverá identificar possíveis inconsistências e duplicidades conforme critérios estabelecidos.
+**RNF-12:** O sistema deverá identificar possíveis duplicidades nas coletas conforme critérios estabelecidos; análise independente suspensa.
 
 Verificação: testes com dados controlados.
 
@@ -1081,25 +1124,20 @@ Esta seção complementa os requisitos de qualidade relacionados à proteção d
 
 ## 3.8 REQUISITOS DE INTEGRAÇÃO
 
-As integrações são condicionais e deverão ser detalhadas após análise técnica e institucional.
+Integrações condicionadas à autorização e viabilidade técnica.
 
-| ID | Integração | Requisito | Situação |
-| --- | --- | --- | --- |
-| INT-01 | Plataforma Lattes/CNPq | Obter informações curriculares por mecanismo autorizado. | A investigar |
-| INT-02 | Bases científicas | Obter informações de publicações científicas. | A investigar |
-| INT-03 | Sistemas acadêmicos | Obter dados de docentes, cursos e vínculos. | A investigar |
-| INT-04 | Fontes de oportunidades | Consultar informações de eventos e oportunidades. | A investigar |
-| INT-05 | Autenticação institucional | Possibilitar autenticação integrada, caso disponibilizada. | A investigar |
+| ID | Requisito | Rastreabilidade |
+|---|---|---|
+| INT-01 | Obter dados curriculares e científicos via integração institucional com Lattes/CNPq. | AT-07; RF-01, RF-02, RF-18 |
+| INT-02 | Obter publicações nacionais e internacionais de bases autorizadas. | AT-08; RF-18 |
+| INT-03 | Obter dados cadastrais e vínculos docentes dos sistemas acadêmicos. | AT-09; RF-01 (indireta) |
+| INT-04 | Obter e atualizar oportunidades internacionais de fontes autorizadas. | AT-10; RF-19 |
+| INT-05 | Possibilitar autenticação institucional, caso disponibilizada. | Transversal |
+| INT-06 | Registrar resultados das integrações. | RF-15, RF-16, RF-18, RF-19 |
+| INT-07 | Identificar e registrar falhas para consulta administrativa. | RF-16, RF-18, RF-19 |
+| INT-08 | Registrar a data da última atualização dos dados externos. | RF-15, RF-16, RF-18, RF-19 |
 
-**INT-06:** O sistema deverá registrar o resultado das operações de integração realizadas.
-
-**INT-07:** O sistema deverá identificar falhas de integração e disponibilizar informações para consulta administrativa.
-
-**INT-08:** O sistema deverá permitir a identificação da data da última atualização dos dados obtidos externamente.
-
-A decisão de implementar cada integração deverá considerar a necessidade apresentada pela DRI, a autorização de acesso, os custos envolvidos e a viabilidade técnica.
-
-* * *
+Verificação: testes com fontes autorizadas ou simuladas, distinguindo evidência de protótipo de integração real.
 
 ## 3.9 REGRAS DE NEGÓCIO
 
@@ -1107,8 +1145,8 @@ As regras a seguir representam definições necessárias para o funcionamento da
 
 | ID | Regra de negócio | Situação |
 | --- | --- | --- |
-| RN-01 | A classificação de uma publicação como internacional deverá obedecer a critérios institucionais definidos. | A definir |
-| RN-02 | O idioma da publicação, isoladamente, não deverá determinar sua classificação como internacional. | Proposta |
+| RN-01 | A classificação de uma publicação como internacional deverá obedecer a critérios institucionais definidos. | Fora do escopo inicial |
+| RN-02 | O idioma da publicação, isoladamente, não deverá determinar sua classificação como internacional. | Histórica; fora do escopo inicial |
 | RN-03 | Publicações compartilhadas por vários docentes deverão possuir critérios de identificação e deduplicação. | A definir |
 | RN-04 | Os indicadores deverão possuir definição metodológica identificável. | Proposta |
 | RN-05 | Os indicadores deverão identificar o período de referência utilizado. | Proposta |
@@ -1143,25 +1181,28 @@ A aprovação formal da especificação deverá ser realizada pela Direção da 
 
 ## 4.3 Matriz de verificação
 
-| Requisito | Método principal | Evidência esperada |
-| --- | --- | --- |
-| RF-01 | Teste | Consulta curricular executada corretamente. |
-| RF-02 | Teste | Formação e titulação apresentadas corretamente. |
-| RF-03 | Teste | Publicações consultadas com filtros. |
-| RF-04 | Teste e análise | Classificação conforme regras aprovadas. |
-| RF-05 | Teste | Consulta histórica por período. |
-| RF-06 | Teste | Colaborações consultadas corretamente. |
-| RF-07 | Teste | Missões registradas e consultadas. |
-| RF-08 | Teste | Oportunidades consultadas. |
-| RF-09 | Teste | Oportunidades cadastradas e atualizadas. |
-| RF-10 | Teste e análise | Indicadores apresentados conforme metodologia. |
-| RF-11 | Teste | Relatórios gerados e exportados. |
-| RF-12 | Teste | Indicadores configurados conforme parâmetros disponíveis. |
-| RF-13 | Teste e inspeção | Histórico de versões preservado. |
-| RF-14 | Teste | Inconsistências identificadas. |
-| RF-15 | Inspeção | Origem e atualização dos dados identificáveis. |
-| RF-16 | Teste e inspeção | Situação das integrações consultável. |
-| RF-17 | Teste | Permissões administradas corretamente. |
+| RF | Evidência esperada |
+|---|---|
+| RF-01 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-02 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-03 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-04 | Excluído; não aplicável à aceitação inicial |
+| RF-05 | Evolução futura; não aplicável à aceitação inicial |
+| RF-06 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-07 | Dadas missões disponíveis, cada perfil consulta apenas o escopo autorizado; nenhuma operação de registro é disponibilizada. |
+| RF-08 | Dadas oportunidades coletadas, AT-01 e AT-02 consultam os registros e filtros disponíveis sem comandos de manutenção. |
+| RF-09 | Excluído; não aplicável à aceitação inicial |
+| RF-10 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-11 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-12 | Governança pendente; não aplicável à aceitação inicial |
+| RF-13 | Governança pendente; não aplicável à aceitação inicial |
+| RF-14 | Suspenso; não aplicável à aceitação inicial |
+| RF-15 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-16 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-17 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-18 | Com fontes autorizadas e dados de teste, executar coleta na periodicidade configurada, registrar resultado e sinalizar possíveis duplicidades; falhas são registradas. |
+| RF-19 | Com fonte autorizada, executar atualização independente, refletir dados fornecidos, sinalizar possíveis duplicidades e registrar resultado ou falha. |
+| RF-20 | Alterar a periodicidade de um processo sem alterar a do outro; impedir configuração por AT-01 e AT-02. |
 
 ## 4.4 Validação com os interessados
 
@@ -1199,31 +1240,43 @@ A aprovação da especificação como um todo deverá ser registrada formalmente
 
 # 5\. RASTREABILIDADE DOS REQUISITOS
 
-## 5.1 Rastreabilidade entre necessidades e requisitos
+## 5.1 Rastreabilidade entre necessidades, requisitos, casos de uso e atores
 
-| Necessidade | Funcionalidade | Requisito de software | Caso de uso |
-| --- | --- | --- | --- |
-| NEC-01 | F-01 | RF-01 | CDU-01 |
-| NEC-02 | F-02 | RF-02 | CDU-02 |
-| NEC-03 | F-03 e F-05 | RF-03 e RF-05 | CDU-03 e CDU-05 |
-| NEC-04 | F-04 | RF-04 | CDU-04 |
-| NEC-05 | F-06 | RF-06 | CDU-06 |
-| NEC-06 | F-07 | RF-07 | CDU-07 |
-| NEC-07 | F-08 e F-09 | RF-08 e RF-09 | CDU-08 e CDU-09 |
-| NEC-08 | F-10, F-11, F-12 e F-13 | RF-10, RF-11, RF-12 e RF-13 | CDU-10 a CDU-13 |
-| NEC-09 | F-14, F-15 e F-17 | RF-14, RF-15 e RF-16 | CDU-14 a CDU-16 |
-| NEC-10 | F-16 | RF-17 | CDU-17 |
+| NEC | F histórico | RF | CDU | Atores | Situação |
+|---|---|---|---|---|---|
+| NEC-01 | F-01 | RF-01 | CDU-01 | AT-01, AT-02 | Inicial |
+| NEC-01 | F-02 | RF-02 | CDU-01 | AT-01, AT-02 | Inicial |
+| NEC-02 | F-03 | RF-03 | CDU-03 | AT-01, AT-02 | Inicial |
+| NEC-03 | F-04 | RF-04 | CDU-04 | — | Excluído |
+| NEC-02 | F-05 | RF-05 | CDU-05 | AT-01, AT-02 | Evolução futura |
+| NEC-04 | F-06 | RF-06 | CDU-06 | AT-01, AT-02 | Inicial |
+| NEC-05 | F-07 | RF-07 | CDU-07 | AT-01, AT-02 | Inicial |
+| NEC-09 | F-08 | RF-08 | CDU-08 | AT-01, AT-02 | Inicial |
+| NEC-09 | F-09 | RF-09 | CDU-09 | — | Excluído |
+| NEC-06 | F-10 | RF-10 | CDU-10 | AT-02 | Inicial |
+| NEC-06 | F-11 | RF-11 | CDU-11 | AT-02 | Inicial |
+| NEC-06 | F-12 | RF-12 | CDU-12 | — | Governança pendente |
+| NEC-06 | F-13 | RF-13 | CDU-13 | — | Governança pendente |
+| NEC-07 | F-14 | RF-14 | CDU-14 | — | Suspenso |
+| NEC-07 | F-15 | RF-15 | CDU-15 | AT-02, AT-05 (consulta) | Inicial |
+| NEC-07 | F-17 | RF-16 | CDU-16 | AT-05 | Inicial |
+| NEC-08 | F-16 | RF-17 | CDU-17 | AT-05 | Inicial |
+| NEC-02, NEC-07 | — | RF-18 | CDU-18 | AT-07, AT-08 | Inicial |
+| NEC-09, NEC-07 | — | RF-19 | CDU-19 | AT-10 | Inicial |
+| NEC-07 | — | RF-20 | CDU-20 | AT-05 | Inicial |
+
+CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.6. Não há renumeração dos requisitos.
 
 ## 5.2 Rastreabilidade dos requisitos não funcionais
 
 | Categoria | Requisitos | Necessidade relacionada |
 | --- | --- | --- |
 | Usabilidade | RNF-01 a RNF-03 | NEC-01 a NEC-08 |
-| Segurança | RNF-04 a RNF-07 | NEC-10 |
-| Privacidade | RNF-08 a RNF-10 | NEC-09 e NEC-10 |
-| Integridade | RNF-11 a RNF-14 | NEC-09 |
+| Segurança | RNF-04 a RNF-07 | NEC-08 |
+| Privacidade | RNF-08 a RNF-10 | NEC-07 e NEC-08 |
+| Integridade | RNF-11 a RNF-14 | NEC-07 |
 | Disponibilidade | RNF-15 | NEC-01 a NEC-08 |
-| Manutenibilidade | RNF-16 e RNF-17 | NEC-09 |
+| Manutenibilidade | RNF-16 e RNF-17 | NEC-07 |
 | Compatibilidade | RNF-18 | NEC-01 a NEC-08 |
 | Acessibilidade | RNF-19 | NEC-01 a NEC-08 |
 
@@ -1279,7 +1332,7 @@ A utilização desses indicadores dependerá da disponibilidade dos dados e da a
 | PQ-01 | Qual será o nome do representante da Direção da DRI responsável pela aprovação formal? | Governança. |
 | PQ-02 | Existe mecanismo autorizado de acesso ao Lattes? | Integração. |
 | PQ-03 | Quais bases científicas serão utilizadas? | Abrangência dos dados. |
-| PQ-04 | Qual será a periodicidade de atualização? | Atualidade dos dados. |
+| PQ-04 | Quais valores de periodicidade serão autorizados para cada coleta independente? | Atualidade dos dados. |
 | PQ-05 | Quais critérios de deduplicação serão adotados? | Qualidade dos dados. |
 | PQ-06 | Como será definida a internacionalização de uma publicação? | Indicadores. |
 | PQ-07 | Quais indicadores serão oficiais? | Gestão. |
@@ -1287,7 +1340,7 @@ A utilização desses indicadores dependerá da disponibilidade dos dados e da a
 | PQ-09 | Quais restrições de privacidade deverão ser aplicadas? | Conformidade. |
 | PQ-10 | Os docentes poderão atualizar informações no sistema? | Escopo funcional. |
 | PQ-11 | Quais informações serão exigidas para missões internacionais? | Dados. |
-| PQ-12 | O catálogo de oportunidades será implementado? | Escopo funcional. |
+| PQ-12 | Quais fontes de oportunidades internacionais serão autorizadas? | Escopo funcional. |
 | PQ-13 | Os indicadores serão configuráveis ou apenas predefinidos? | Complexidade. |
 | PQ-14 | Quais sistemas institucionais estarão disponíveis para integração? | Arquitetura. |
 | PQ-15 | Como serão tratadas produções anteriores ao vínculo institucional? | Regras de negócio. |
@@ -1352,9 +1405,10 @@ As alterações que impliquem ampliação significativa do escopo deverão ser a
 | CDU | Caso de uso. |
 | IND | Indicador. |
 | PQ | Ponto em aberto. |
-| EXT | Sistema externo. |
+| EXT | Identificador histórico de sistema externo; ver seção 2.3.2. |
+| AT | Ator interno ou externo. |
 | RP | Restrição de projeto utilizada na seção 2.5. |
-| RF-01 a RF-17 | Requisitos funcionais. |
+| RF-01 a RF-20 | Requisitos funcionais. |
 | RNF-01 a RNF-19 | Atributos de qualidade. |
 | RI-01 a RI-11 | Requisitos de interface. |
 | RD-01 a RD-15 | Requisitos de dados. |
@@ -1370,15 +1424,15 @@ As alterações que impliquem ampliação significativa do escopo deverão ser a
 
 ## 8.1 Situação da especificação
 
-**Versão 0.3 — Rascunho consolidado para revisão e validação.**
+**Versão 0.5 — Rascunho consolidado para revisão e validação.**
 
 Esta versão apresenta a especificação de requisitos de software do Sistema de Gestão da Produção Científica e Internacionalização Docente (SerCiente), proposto para a Universidade de Fortaleza (Unifor), tendo como área solicitante a Diretoria de Relações Internacionais (DRI).
 
-O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.4, e nas informações institucionais registradas na identificação deste documento.
+O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.6, e nas informações institucionais registradas na identificação deste documento.
 
 A interlocução de negócio está atribuída ao Prof. Marcelo Ponte, Supervisor de Apoio Docente, por meio dos contatos institucionais informados.
 
-Os requisitos funcionais foram organizados a partir das funcionalidades F-01 a F-17 e consolidados transversalmente no adendo desta versão. Os requisitos não funcionais, de interface, dados, integração, segurança e desempenho foram propostos como complementos necessários à especificação.
+Os requisitos funcionais foram organizados a partir das funcionalidades F-01 a F-17 e complementados por RF-18 a RF-20 nesta versão. Os requisitos não funcionais, de interface, dados, integração, segurança e desempenho foram propostos como complementos necessários à especificação.
 
 As definições ainda não confirmadas foram mantidas como propostas, dependências ou informações a determinar.
 
@@ -1388,13 +1442,15 @@ Esta versão não representa aprovação institucional das funcionalidades, prio
 
 ## 8.2 Pendências para a versão 1.0
 
+Pendências preservadas: origem e responsável pelo registro de missões; governança de RF-12 e RF-13; permissões de escrita do docente; associação direta de AT-09 a CDU; critérios de deduplicação; autenticação e viabilidade das fontes. RF-05 permanece evolução futura. IND-08 e demais indicadores não estão homologados.
+
 Antes da aprovação da linha de base, deverão ser realizadas as seguintes atividades:
 
 -   [ ] Validar os requisitos funcionais com a DRI e demais áreas responsáveis.
 -   [ ] Confirmar os atores e seus níveis de acesso.
 -   [ ] Identificar o representante da Direção da DRI responsável pela aprovação formal.
--   [ ] Detalhar os casos de uso CDU-01 a CDU-17.
--   [ ] Definir os critérios de classificação da internacionalização.
+-   [ ] Detalhar os 13 casos de uso ativos da matriz 5.1.
+-   [ ] Validar critérios metodológicos dos indicadores, sem reintroduzir RF-04.
 -   [ ] Homologar os indicadores e suas fórmulas.
 -   [ ] Definir as regras de negócio.
 -   [ ] Validar as necessidades de integração.
@@ -1429,9 +1485,9 @@ O Prof. Marcelo Ponte atua como interlocutor de negócio e contato indicado para
 
 **FIM DO DOCUMENTO**
 
-**SRS-SerCiente — Versão 0.2**
+**SRS-SerCiente — Versão 0.5**
 
-**Data: 08/11/2026**
+**Data: 28/11/2026**
 
 **Instituição: Universidade de Fortaleza (Unifor)**
 
@@ -1440,172 +1496,3 @@ O Prof. Marcelo Ponte atua como interlocutor de negócio e contato indicado para
 **Situação: Rascunho para revisão e validação**
 
 ---
-
-# ADENDO DE CONSOLIDAÇÃO TRANSVERSAL — SRS 0.3
-
-> Este adendo complementa o SRS 0.2 e prevalece sobre trechos anteriores quando houver conflito com as decisões de consolidação aqui registradas. Os requisitos e identificadores originais são preservados; este documento continua sendo uma proposta não aprovada institucionalmente.
-
-## 1. Decisões de escopo e tratamento dos RF
-
-| RF | Decisão | Tratamento para a versão inicial |
-|---|---|---|
-| RF-01 + RF-02 | Unificar | Uma funcionalidade consolidada; manter os dois identificadores na rastreabilidade. |
-| RF-03 | Complementar | Consulta de produções científicas, incluindo produções recentes. |
-| RF-04 | Complementar | Classificação condicionada à validação dos critérios institucionais. |
-| RF-05 | Evolução futura | Fora do escopo inicial; não excluir do histórico. |
-| RF-06 + RF-07 | Complementar | Colaborações e missões; campos e responsáveis pelas missões pendentes. |
-| RF-08 + RF-09 | Evolução futura | Fora do escopo inicial; manter rastreabilidade. |
-| RF-10 + RF-11 | Complementar | Indicadores e relatórios, incluindo painel específico da DRI. |
-| RF-12 | Ajustar | Configuração de indicadores conforme elementos e regras autorizados. |
-| RF-13 | Complementar | Versionamento, preservação e consulta de versões anteriores. |
-| RF-14, RF-15 e RF-16 | Complementar | Divergências, origem/histórico e integrações condicionais. |
-| RF-17 | Reformular | Administração de usuários, perfis e permissões; matriz ainda preliminar. |
-
-## 2. Atores e associações propostas
-
-Os atores abaixo mantêm os identificadores originais. As associações refletem a atribuição de atores indicada nos RF originais, com as consolidações acordadas. Elas não equivalem à aprovação de permissões finais.
-
-| ID | Ator | Responsabilidade preliminar |
-|---|---|---|
-| AT-01 | Docente | Consultar informações próprias; eventual edição/compartilhamento depende de validação. |
-| AT-02 | Gestor de internacionalização | Acompanhar informações e indicadores de internacionalização. |
-| AT-03 | Analista de internacionalização | Consultar, organizar e analisar informações conforme autorização. |
-| AT-04 | Responsável pela pesquisa científica | Acompanhar informações e produção científica. |
-| AT-05 | Administrador do sistema | Administração técnica e operações administrativas previstas no RF-17. |
-| AT-06 | Gestor acadêmico | Consultar informações consolidadas conforme autorização. |
-
-### 2.1 Matriz ator × CDU proposta
-
-| CDU | Caso de uso | RF | Atores associados |
-|---|---|---|---|
-| CDU-01 | Consultar informações curriculares, formação e titulação | RF-01, RF-02 | AT-01, AT-02, AT-04, AT-06 |
-| CDU-03 | Consultar publicações científicas | RF-03 | AT-01, AT-02, AT-04 |
-| CDU-04 | Classificar internacionalização das produções | RF-04 | AT-03, AT-04 |
-| CDU-06 | Consultar colaborações científicas | RF-06 | AT-01, AT-02, AT-03, AT-04 |
-| CDU-07 | Registrar e consultar missões internacionais | RF-07 | AT-01, AT-02, AT-03 |
-| CDU-10 | Consultar indicadores | RF-10 | AT-02, AT-03, AT-04, AT-06 |
-| CDU-11 | Gerar relatórios | RF-11 | AT-02, AT-03, AT-04, AT-06 |
-| CDU-12 | Configurar indicadores | RF-12 | Perfil de governança metodológica a definir |
-| CDU-13 | Versionar indicadores | RF-13 | Perfil de governança metodológica a definir |
-| CDU-14 | Identificar e analisar divergências | RF-14 | AT-02, AT-03, AT-04, AT-05 |
-| CDU-15 | Consultar origem e histórico de atualização dos dados | RF-15 | AT-02, AT-03, AT-05 |
-| CDU-16 | Consultar situação das integrações | RF-16 | AT-05 |
-| CDU-17 | Administrar usuários e permissões | RF-17 | AT-05 |
-
-CDU-02 deixa de ser caso de uso independente e tem sua cobertura incorporada ao CDU-01. CDU-05, CDU-08 e CDU-09 não integram o diagrama principal enquanto RF-05, RF-08 e RF-09 permanecerem classificados como evolução futura. Os identificadores não devem ser reutilizados para outras funcionalidades.
-
-### 2.2 Ressalvas sobre associações
-
-- AT-05 permanece associado ao CDU-14 porque consta entre os atores do RF-14 original; sua participação deve ser detalhada para distinguir suporte técnico de análise de conteúdo.
-- AT-01 permanece associado ao CDU-07 por constar no RF-07 original; isso não define que o docente será necessariamente responsável pelo cadastro.
-- As associações são candidatas para modelagem e deverão ser confrontadas com a matriz de permissões a validar.
-
-## 3. Proposta preliminar de níveis de acesso — RF-17
-
-Propõe-se estudar controle de acesso baseado em perfis (RBAC). Os níveis abaixo são rótulos de trabalho para discussão e não representam decisão institucional aprovada.
-
-| Nível | Nome de trabalho | Escopo indicativo |
-|---|---|---|
-| N1 | Consulta própria | Consultar informações próprias autorizadas. |
-| N2 | Consulta ampliada | Consultar informações institucionais explicitamente autorizadas. |
-| N3 | Operacional | Cadastrar, atualizar e analisar informações dentro de escopo autorizado. |
-| N4 | Gestão | Acessar painéis/relatórios gerenciais e executar operações de gestão autorizadas. |
-| N5 | Administração técnica | Administrar contas, configurações técnicas e implementar permissões aprovadas. |
-
-**Governança:** a equipe apresentará a proposta à DRI para discussão e definição conjunta futura. Não se afirma que a DRI já aprovou os níveis, a matriz ou o fluxo de concessão. Também estão pendentes as decisões sobre autonomia do docente em relação aos próprios dados e limites da atuação do administrador. A autorização funcional deve ser distinguida da execução técnica da alteração de acesso.
-
-### 3.1 Regras preliminares de autorização
-
-1. Aplicar o princípio do menor privilégio, sujeito à validação institucional.
-2. Distinguir permissões de consulta, inclusão, alteração, validação, exportação e administração.
-3. Registrar concessões, alterações e revogações de permissões.
-4. Não inferir permissões apenas pelo título do ator ou cargo.
-5. Permitir que uma pessoa possua mais de um perfil, se a política institucional aprovar.
-6. Submeter a matriz definitiva à discussão com a DRI e à avaliação técnica da TI.
-
-## 4. Critérios de aceitação revisados — proposta
-
-Os critérios abaixo complementam a seção de verificação. São condições verificáveis propostas; critérios dependentes de política institucional permanecem condicionais.
-
-| RF | Critério de aceitação proposto | Dependência/ressalva |
-|---|---|---|
-| RF-01 + RF-02 | Para docente com dados disponíveis, usuário autenticado e autorizado consulta informações curriculares, formação e titulação existentes; dados ausentes são indicados como indisponíveis, sem preenchimento fictício. | Permissões e campos a validar. |
-| RF-03 | Consulta apresenta publicações correspondentes aos filtros efetivamente disponibilizados; consulta sem resultados informa ausência de correspondências. | Catálogo final de filtros a validar. |
-| RF-04 | Classificação é apresentada somente quando houver critérios institucionais aprovados e dados suficientes; casos inconclusivos são identificados como pendentes. | Critérios institucionais pendentes. |
-| RF-05 | Não aplicável à aceitação da versão inicial. | Evolução futura. |
-| RF-06 | Consulta apresenta registros de colaboração disponíveis e identifica ausência de resultados ou dados incompletos. | Campos e fontes a validar. |
-| RF-07 | Usuário autorizado registra missão com os campos obrigatórios definidos, recebe indicação de validação e consegue consultar o registro. | Campos e responsáveis pendentes. |
-| RF-08/RF-09 | Não aplicável à aceitação da versão inicial. | Evolução futura. |
-| RF-10 | Indicador apresenta período, parâmetros e metodologia aplicável; ausência de dados é explicitada. | Indicadores e fórmulas sujeitos a homologação. |
-| RF-11 | Relatório corresponde aos filtros selecionados e, quando exportação estiver disponível, o arquivo contém os mesmos dados apresentados. | Formatos a definir. |
-| RF-12 | Configuração válida é validada e registrada; configuração inválida é rejeitada com indicação do problema. | Elementos permitidos e aprovadores a definir. |
-| RF-13 | Nova versão preserva a anterior e permite identificar versão, data, responsável e justificativa, quando esses dados forem fornecidos. | Política de publicação/aprovação a definir. |
-| RF-14 | Divergências que atendam aos critérios configurados são identificadas e registradas; usuário autorizado consegue consultar e registrar análise. | Critérios de divergência e tratamento a validar. |
-| RF-15 | Para dados processados, o sistema apresenta os metadados de origem e atualização disponíveis, sem inventar informações ausentes. | Campos de auditoria a detalhar. |
-| RF-16 | Quando integração autorizada estiver implementada, usuário autorizado consulta situação e histórico de execução; sem integração configurada, o sistema informa essa condição. | Condicional à autorização e viabilidade técnica. |
-| RF-17 | Operações administrativas são permitidas apenas a usuário autorizado; concessões, alterações e revogações são registradas e podem ser auditadas. | Matriz e fluxo de autorização pendentes. |
-
-## 5. Ajustes de rastreabilidade e UML
-
-A matriz da seção 2.1.1 deste adendo passa a ser a referência proposta para atualização do diagrama geral de casos de uso. O diagrama deverá:
-
-- representar os seis atores originais;
-- apresentar os 13 casos de uso do escopo inicial/condicional listados na matriz;
-- manter CDU-01 como consolidação de RF-01 e RF-02;
-- não representar RF-05, RF-08 e RF-09 como funcionalidades comprometidas da versão inicial;
-- indicar CDU-16 como condicional à autorização e implementação das integrações;
-- preservar os identificadores e associações para rastreabilidade.
-
-## 6. Pendências e decisões não validadas
-
-| ID | Pendência | Responsável/instância para discussão | Situação |
-|---|---|---|---|
-| P-01 | Critérios institucionais de internacionalização | DRI e área de pesquisa | Pendente |
-| P-02 | Campos e responsáveis pelo cadastro de missões | DRI e áreas envolvidas | Pendente |
-| P-03 | Indicadores oficiais, fórmulas e IND-08 | DRI | Pendente |
-| P-04 | Critérios para identificar e analisar divergências | DRI e responsáveis pelos dados | Pendente |
-| P-05 | Integrações externas autorizadas e viáveis | DRI e TI | Pendente |
-| P-06 | Níveis de acesso e matriz de permissões | DRI, em discussão futura com a equipe | Pendente de apresentação e deliberação |
-| P-07 | Autonomia do docente sobre consulta, edição e compartilhamento | DRI e áreas responsáveis | Pendente |
-| P-08 | Limites da administração técnica e concessão de acessos | DRI e TI | Pendente |
-| P-09 | Mecanismo de autenticação | TI | Pendente |
-
-## 7. Situação do SRS 0.3
-
-O SRS 0.3 é uma versão de trabalho consolidada pelo grupo. Não constitui aprovação institucional. As propostas de níveis de acesso, matriz ator × CDU, critérios de aceitação e associações UML deverão ser validadas antes da linha de base 1.0.
-
-
-# ADENDO DE PERMISSÕES DO AT-02 — 28/11/2026
-
-Este adendo registra a decisão de permissões do perfil AT-02 — Gestor de Internacionalização e prevalece sobre qualquer trecho anterior deste SRS que atribua ao perfil operações de manutenção, classificação ou configuração.
-
-## Escopo de consulta institucional
-
-O AT-02 pode consultar informações de **todos os docentes da instituição**, e não apenas seus próprios dados, nos seguintes conjuntos: informações curriculares (RF-01), formação e titulação (RF-02), publicações (RF-03), histórico da produção quando incorporado ao escopo (RF-05), colaborações (RF-06), missões internacionais (RF-07), oportunidades quando incorporadas ao escopo (RF-08), indicadores (RF-10), relatórios (RF-11), divergências e metadados de origem/atualização (RF-14 e RF-15), sempre em modo de leitura. A consulta não autoriza alteração dos dados de origem.
-
-## Operações expressamente vedadas ao AT-02
-
-- Cadastrar, editar ou excluir produções científicas ou seus metadados.
-- Classificar produções como internacionais/nacionais ou alterar classificações existentes (RF-04).
-- Registrar, editar ou excluir missões internacionais; no RF-07, seu acesso é somente de consulta.
-- Cadastrar, editar ou excluir oportunidades científicas (RF-09); eventual consulta pelo RF-08 não concede manutenção.
-- Configurar, alterar ou versionar indicadores (RF-12 e RF-13).
-- Alterar registros de inconsistência, origem ou histórico de atualização.
-
-## Matriz resumida do AT-02
-
-| Requisito | Permissão do AT-02 | Abrangência/limite |
-|---|---|---|
-| RF-01 e RF-02 | Consultar | Todos os docentes; somente leitura. |
-| RF-03 | Consultar | Publicações de todos os docentes; sem manutenção. |
-| RF-04 | Consultar resultado | Não classifica nem altera classificação. |
-| RF-05 | Consultar | Histórico de todos os docentes, quando implementado. |
-| RF-06 | Consultar | Colaborações disponíveis; sem manutenção. |
-| RF-07 | Consultar | Missões registradas; não registra nem edita. |
-| RF-08 | Consultar | Oportunidades disponíveis, quando implementado. |
-| RF-09 | Não permitido | Não cadastra nem atualiza oportunidades. |
-| RF-10 e RF-11 | Consultar/gerar relatório | Dados institucionais autorizados; sem configurar metodologia. |
-| RF-12 e RF-13 | Não permitido | Configuração e versionamento reservados a perfil a definir. |
-| RF-14 e RF-15 | Consultar | Sem alterar análise, origem ou histórico. |
-
-O acesso de consulta do AT-02 a RF-01 e RF-02 é institucional e abrange todos os docentes. A implementação deve aplicar controle de acesso por perfil e manter as ações de escrita indisponíveis para AT-02, inclusive quando uma tela também oferecer operações a outros perfis. Os testes de aceitação devem validar tanto a consulta de docentes diferentes quanto a impossibilidade de executar operações de manutenção pelo perfil AT-02.
