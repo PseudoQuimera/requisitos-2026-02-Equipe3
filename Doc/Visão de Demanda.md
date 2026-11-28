@@ -20,7 +20,7 @@
 | Representante responsável pela aprovação | A confirmar |
 | Documento de origem | Visão da Demanda (VD) — SerCiente |
 | Referenciais | IEEE 830-1998; ISO/IEC/IEEE 29148:2011; ISO/IEC 12207 |
-| Versão | 1.4 — consolidação de decisões e proposta de controle de acesso |
+| Versão | 1.5 — consolidação de decisões e proposta de controle de acesso |
 | Documento relacionado | SRS — versão 0.4 |
 | Data de referência | 28/11/2026 |
 | Situação | Rascunho para revisão e validação; não aprovado institucionalmente |
