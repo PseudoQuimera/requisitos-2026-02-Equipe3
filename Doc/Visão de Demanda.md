@@ -21,8 +21,8 @@
 | Documento de origem | Visão da Demanda (VD) — SerCiente |
 | Referenciais | IEEE 830-1998; ISO/IEC/IEEE 29148:2011; ISO/IEC 12207 |
 | Versão | 1.4 — consolidação de decisões e proposta de controle de acesso |
-| Documento relacionado | SRS — versão 0.2 |
-| Data de referência | 25/11/2026 |
+| Documento relacionado | SRS — versão 0.4 |
+| Data de referência | 28/11/2026 |
 | Situação | Rascunho para revisão e validação; não aprovado institucionalmente |
 
 **Distinção de responsabilidades:** Marcelo Ponte é o interlocutor de negócio para contato e alinhamento das necessidades. A aprovação formal da demanda compete à Direção da DRI, cujo representante nominal ainda deverá ser confirmado.
@@ -36,6 +36,7 @@
 | 09/11/2026 | 1.2 | Atualização da identificação institucional e dos responsáveis. | Grupo 3 |
 | 25/11/2026 | 1.3 | Revisão de escopo para explicitar a produção científica nacional e internacional, distinguir capacidades atuais de evoluções futuras e registrar decisões ainda pendentes de validação. | Grupo 3 — proposta de revisão |
 | 25/11/2026 | 1.4 | Consolidação das decisões de M01 a M07, explicitação da proposta preliminar de níveis de acesso e registro de que a matriz de permissões será discutida futuramente com a DRI. | Grupo 3 — proposta de revisão |
+| 28/11/2026 | 1.5 | Delimitação do AT-02 como perfil gerencial de consulta, acompanhamento e relatórios, sem operações de cadastro, edição, classificação ou configuração/manutenção. | Grupo 3 — proposta de revisão |
 
 ## 1. Objetivo
 
@@ -131,7 +132,7 @@ Os perfis e atores abaixo são preliminares. Não representam definição final 
 | ID | Usuário, sistema ou fonte | Papel na interação |
 |---|---|---|
 | AT-01 | Docente | Consultar informações curriculares e científicas relacionadas à própria trajetória. |
-| AT-02 | Gestor de internacionalização | Acompanhar informações e indicadores de internacionalização. |
+| AT-02 | Gestor de internacionalização | Consultar informações institucionais de todos os docentes, acompanhar internacionalização e indicadores e gerar/consultar relatórios, sem manutenção de dados. |
 | AT-03 | Analista de internacionalização | Consultar, organizar e, se autorizado, manter registros de atividades internacionais. |
 | AT-04 | Responsável pela pesquisa científica | Acompanhar publicações e indicadores de produção científica. |
 | AT-05 | Administrador do sistema | Administrar usuários, permissões e configurações. |
@@ -383,7 +384,7 @@ Os seis atores identificados no SRS original permanecem como perfis preliminares
 | ID | Ator | Papel preliminar |
 |---|---|---|
 | AT-01 | Docente | Consultar informações próprias e, se aprovado, manter determinados dados próprios. |
-| AT-02 | Gestor de internacionalização | Acompanhar informações, indicadores e atividades de internacionalização. |
+| AT-02 | Gestor de internacionalização | Consultar informações institucionais de todos os docentes, acompanhar internacionalização e indicadores e gerar/consultar relatórios, sem manutenção de dados. |
 | AT-03 | Analista de internacionalização | Consultar, organizar e analisar informações de internacionalização, conforme autorização. |
 | AT-04 | Responsável pela pesquisa científica | Acompanhar produção e informações científicas. |
 | AT-05 | Administrador do sistema | Executar atividades técnicas e administrativas de usuários e configurações. |
@@ -430,3 +431,10 @@ Também permanece em aberto se o docente poderá autorizar compartilhamento de i
 ## F. Situação da VD
 
 A versão 1.4 é uma proposta consolidada pelo grupo para revisão. Não representa aprovação institucional da DRI, da TI ou de outras áreas. As pendências acima deverão ser apresentadas e validadas antes da linha de base institucional.
+
+
+# ADENDO DE PERMISSÕES DO AT-02 — 28/11/2026
+
+O perfil AT-02 — Gestor de Internacionalização possui acesso de consulta institucional aos dados de **todos os docentes** nos requisitos RF-01 e RF-02 (informações curriculares, formação e titulação). Esse acesso é exclusivamente de leitura. O mesmo princípio de consulta gerencial aplica-se às publicações, colaborações, missões, indicadores e relatórios disponíveis, conforme o escopo de cada requisito.
+
+O AT-02 não cadastra, edita ou exclui produções científicas; não classifica nem altera classificações; não registra ou edita missões; não cadastra ou atualiza oportunidades; e não configura nem versiona indicadores. O papel do gestor é acompanhar, consultar e gerar/consultar relatórios. Esta decisão prevalece sobre descrições anteriores que mencionem genericamente “funcionalidades administrativas autorizadas” ou associem AT-02 a operações de manutenção.

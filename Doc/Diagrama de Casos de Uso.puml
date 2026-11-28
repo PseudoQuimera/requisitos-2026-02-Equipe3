@@ -32,7 +32,6 @@ AT06 -- CDU01
 AT01 -- CDU03
 AT02 -- CDU03
 AT04 -- CDU03
-AT02 -- CDU04
 AT03 -- CDU04
 AT04 -- CDU04
 AT01 -- CDU06
@@ -50,8 +49,6 @@ AT02 -- CDU11
 AT03 -- CDU11
 AT04 -- CDU11
 AT06 -- CDU11
-AT02 -- CDU12
-AT02 -- CDU13
 AT02 -- CDU14
 AT03 -- CDU14
 AT04 -- CDU14
@@ -61,9 +58,25 @@ AT03 -- CDU15
 AT05 -- CDU15
 AT05 -- CDU16
 AT05 -- CDU17
+note bottom of CDU01
+  AT-02 consulta dados curriculares, formação e titulação
+  de todos os docentes, exclusivamente em modo de leitura.
+end note
+note bottom of CDU07
+  AT-02 possui somente acesso de consulta às missões;
+  registro e edição ficam indisponíveis para esse perfil.
+end note
 note bottom of CDU16
   Caso condicional: depende de autorização
   e implementação de integração externa.
+end note
+note bottom of CDU04
+  AT-02 pode consultar a classificação resultante, mas
+  não classifica nem altera classificações.
+end note
+note bottom of CDU14
+  AT-02 consulta divergências e análises existentes;
+  não altera registros nem registra análise.
 end note
 note bottom of CDU17
   Níveis e matriz de permissões são proposta

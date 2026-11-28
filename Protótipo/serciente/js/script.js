@@ -11,13 +11,13 @@ const A = {
 const M = [
     [1, 'CDU-01 Currículo e formação', [1, 2, 4, 6]],
     [3, 'CDU-03 Publicações', [1, 2, 4]],
-    [4, 'CDU-04 Classificar internacionalização', [2, 3, 4]],
+    [4, 'CDU-04 Classificar internacionalização', [3, 4]],
     [6, 'CDU-06 Colaborações', [1, 2, 3, 4]],
     [7, 'CDU-07 Missões internacionais', [1, 2, 3]],
     [10, 'CDU-10 Indicadores', [2, 3, 4, 6]],
     [11, 'CDU-11 Relatórios', [2, 3, 4, 6]],
-    [12, 'CDU-12 Configurar indicadores', [2]],
-    [13, 'CDU-13 Versionar indicadores', [2]],
+    [12, 'CDU-12 Configurar indicadores', []],
+    [13, 'CDU-13 Versionar indicadores', []],
     [14, 'CDU-14 Divergências', [2, 3, 4, 5]],
     [15, 'CDU-15 Origem e histórico', [2, 3, 5]],
     [16, 'CDU-16 Integrações', [5]],
@@ -535,6 +535,7 @@ S[7] = () => {
     ) +
 
     `<div class="box">
+        ${cur == 2 ? '<p class="sub">Acesso do AT-02: somente consulta. O registro e a edição de missões não estão disponíveis para este perfil.</p>' : `
         <div class="row">
 
             <label>
@@ -573,6 +574,7 @@ S[7] = () => {
             </button>
 
         </div>
+        `}
 
         ${tb(
             [
@@ -595,6 +597,8 @@ S[7] = () => {
 };
 
 function am() {
+    if (cur == 2) return toast('Acesso somente para consulta.');
+
     const v = [0, 1, 2, 3, 4].map(i =>
         $('#m' + i).value.trim()
     );
@@ -947,7 +951,9 @@ S[14] = () =>
         'RF-14. ' +
         (cur == 5
             ? 'Como administrador, você apoia o lado técnico; a análise de conteúdo cabe a outros perfis (a detalhar).'
-            : 'Registre a análise de cada ocorrência.')
+            : cur == 2
+                ? 'AT-02: consulta institucional, sem alterar ou registrar análise das ocorrências.'
+                : 'Registre a análise de cada ocorrência.')
     ) +
 
     `<div class="box">
@@ -968,21 +974,25 @@ S[14] = () =>
 
                 d.st,
 
-                `<input
-                    id="n${i}"
-                    value="${esc(d.nt)}"
-                    aria-label="Análise"
-                >`,
+                cur == 2
+                    ? esc(d.nt)
+                    : `<input
+                        id="n${i}"
+                        value="${esc(d.nt)}"
+                        aria-label="Análise"
+                    >`,
 
-                `<button class="g"
-                    onclick="
-                        DV[${i}].nt=$('#n${i}').value;
-                        DV[${i}].st='Em análise';
-                        toast('Análise registrada');
-                        go()
-                    ">
-                    Registrar
-                </button>`
+                cur == 2
+                    ? 'Somente leitura'
+                    : `<button class="g"
+                        onclick="
+                            DV[${i}].nt=$('#n${i}').value;
+                            DV[${i}].st='Em análise';
+                            toast('Análise registrada');
+                            go()
+                        ">
+                        Registrar
+                    </button>`
             ])
         )}
 

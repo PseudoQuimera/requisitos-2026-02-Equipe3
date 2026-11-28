@@ -19,8 +19,8 @@
 | Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.4 — proposta de consolidação |
 | Referencial de especificação | IEEE 830-1998 e ISO/IEC/IEEE 29148:2011 |
 | Processo de ciclo de vida | ISO/IEC 12207 |
-| Versão do SRS | 0.3 |
-| Data | 25/11/2026 |
+| Versão do SRS | 0.4 |
+| Data | 28/11/2026 |
 | Situação | Rascunho consolidado para revisão e validação; não aprovado institucionalmente |
 
 * * *
@@ -34,6 +34,7 @@
 | 08/11/2026 | 0.1 | Elaboração inicial da especificação de requisitos com base na VD-SerCiente 1.1. Estruturação dos requisitos funcionais, não funcionais, interfaces, restrições, rastreabilidade e verificação. | Grupo 3 |
 | 08/11/2026 | 0.2 | Atualização da identificação institucional, definição da DRI como área solicitante, inclusão do interlocutor de negócio, atualização dos contatos e correção da responsabilidade pela aprovação formal. Revisão da governança, do gerenciamento de mudanças e da consistência geral do documento. | Grupo 3 |
 | 25/11/2026 | 0.3 | Consolidação das decisões M01–M07; atualização da rastreabilidade RF/CDU; proposta preliminar de atores, níveis de acesso e critérios de aceitação; registro explícito das pendências institucionais. | Grupo 3 |
+| 28/11/2026 | 0.4 | Delimitação das permissões do AT-02 como consulta, acompanhamento e relatórios; remoção de associações a operações de cadastro, classificação, registro e configuração/manutenção; preservação dos IDs dos requisitos. | Grupo 3 |
 
 ## Convenção de versionamento
 
@@ -301,7 +302,7 @@ As funcionalidades de integração dependerão da autorização e da disponibili
 | ID | Perfil | Responsabilidades | Nível de acesso proposto |
 | --- | --- | --- | --- |
 | AT-01 | Docente | Consultar informações curriculares, publicações e atividades internacionais próprias. | Consulta dos dados autorizados. |
-| AT-02 | Gestor de internacionalização | Acompanhar indicadores e atividades internacionais no âmbito institucional. | Consulta gerencial e funcionalidades administrativas autorizadas. |
+| AT-02 | Gestor de internacionalização | Acompanhar informações curriculares, produção científica, colaborações, atividades internacionais, indicadores e relatórios no âmbito institucional. | Consulta institucional e geração/consulta de relatórios; sem manutenção de registros ou configurações. |
 | AT-03 | Analista de internacionalização | Consultar, organizar e validar informações internacionais. | Consulta e operações autorizadas. |
 | AT-04 | Responsável pela pesquisa científica | Acompanhar publicações e produção acadêmica. | Consulta gerencial e validação autorizada. |
 | AT-05 | Administrador | Administrar usuários, permissões e configurações técnicas. | Administração do sistema. |
@@ -512,11 +513,13 @@ Os protocolos, formatos e mecanismos de autenticação ainda deverão ser defini
 
 **Atores:** AT-01, AT-02, AT-04 e AT-06.
 
+**Abrangência do AT-02:** consulta das informações curriculares de todos os docentes da instituição, exclusivamente em modo de leitura.
+
 **Prioridade:** Essencial.
 
 **Origem:** NEC-01 / F-01.
 
-**Critério de aceitação:** Dado um docente com informações disponíveis, quando um usuário autorizado solicitar sua consulta, o sistema deverá apresentar os dados curriculares permitidos.
+**Critério de aceitação:** Dado qualquer docente com informações disponíveis, quando AT-02 solicitar a consulta, o sistema deverá apresentar os dados curriculares permitidos sem disponibilizar comandos de inclusão, edição ou exclusão.
 
 **Verificação:** Teste funcional.
 
@@ -526,11 +529,13 @@ O sistema deverá permitir a consulta das informações de formação acadêmica
 
 **Atores:** AT-01, AT-02, AT-04 e AT-06.
 
+**Abrangência do AT-02:** consulta da formação acadêmica e titulação de todos os docentes da instituição, exclusivamente em modo de leitura.
+
 **Prioridade:** Essencial.
 
 **Origem:** NEC-02 / F-02.
 
-**Critério de aceitação:** O usuário deverá conseguir identificar a formação e titulação registradas para o docente selecionado.
+**Critério de aceitação:** AT-02 deverá conseguir identificar a formação e titulação registradas para qualquer docente selecionado, sem disponibilizar comandos de inclusão, edição ou exclusão.
 
 **Verificação:** Teste funcional e inspeção.
 
@@ -566,7 +571,9 @@ O sistema deverá permitir a classificação das características de internacion
 
 A classificação deverá considerar os atributos definidos nas regras de negócio, não podendo utilizar exclusivamente o idioma da publicação como critério automático de internacionalização.
 
-**Atores:** AT-02, AT-03 e AT-04.
+**Atores:** AT-03 e AT-04.
+
+**Observação:** AT-02 pode consultar a classificação resultante, mas não classificar nem alterar a classificação das produções.
 
 **Prioridade:** Essencial.
 
@@ -666,7 +673,9 @@ O registro deverá contemplar, conforme definição institucional:
 -   Fonte da informação.
 -   Situação.
 
-**Atores:** AT-02 e AT-03.
+**Atores:** AT-03.
+
+**Observação:** AT-02 pode consultar oportunidades, quando essa funcionalidade for incorporada ao escopo, mas não cadastrar nem atualizar registros.
 
 **Prioridade:** Desejável.
 
@@ -716,7 +725,9 @@ O sistema deverá permitir que usuários autorizados configurem indicadores a pa
 
 A configuração deverá ocorrer por interface guiada, não sendo necessário disponibilizar edição livre de comandos SQL.
 
-**Atores:** AT-02.
+**Atores:** Perfil de governança metodológica a definir.
+
+**Observação:** AT-02 não configura indicadores; pode apenas consultar os indicadores disponibilizados.
 
 **Prioridade:** Importante.
 
@@ -742,7 +753,9 @@ Cada versão deverá possuir, no mínimo:
 -   Data da alteração.
 -   Situação da versão.
 
-**Atores:** AT-02.
+**Atores:** Perfil de governança metodológica a definir.
+
+**Observação:** AT-02 não cria, altera ou versiona definições de indicadores; pode consultar os resultados e relatórios disponíveis.
 
 **Prioridade:** Importante.
 
@@ -1467,13 +1480,13 @@ Os atores abaixo mantêm os identificadores originais. As associações refletem
 |---|---|---|---|
 | CDU-01 | Consultar informações curriculares, formação e titulação | RF-01, RF-02 | AT-01, AT-02, AT-04, AT-06 |
 | CDU-03 | Consultar publicações científicas | RF-03 | AT-01, AT-02, AT-04 |
-| CDU-04 | Classificar internacionalização das produções | RF-04 | AT-02, AT-03, AT-04 |
+| CDU-04 | Classificar internacionalização das produções | RF-04 | AT-03, AT-04 |
 | CDU-06 | Consultar colaborações científicas | RF-06 | AT-01, AT-02, AT-03, AT-04 |
 | CDU-07 | Registrar e consultar missões internacionais | RF-07 | AT-01, AT-02, AT-03 |
 | CDU-10 | Consultar indicadores | RF-10 | AT-02, AT-03, AT-04, AT-06 |
 | CDU-11 | Gerar relatórios | RF-11 | AT-02, AT-03, AT-04, AT-06 |
-| CDU-12 | Configurar indicadores | RF-12 | AT-02 |
-| CDU-13 | Versionar indicadores | RF-13 | AT-02 |
+| CDU-12 | Configurar indicadores | RF-12 | Perfil de governança metodológica a definir |
+| CDU-13 | Versionar indicadores | RF-13 | Perfil de governança metodológica a definir |
 | CDU-14 | Identificar e analisar divergências | RF-14 | AT-02, AT-03, AT-04, AT-05 |
 | CDU-15 | Consultar origem e histórico de atualização dos dados | RF-15 | AT-02, AT-03, AT-05 |
 | CDU-16 | Consultar situação das integrações | RF-16 | AT-05 |
@@ -1560,3 +1573,39 @@ A matriz da seção 2.1.1 deste adendo passa a ser a referência proposta para a
 ## 7. Situação do SRS 0.3
 
 O SRS 0.3 é uma versão de trabalho consolidada pelo grupo. Não constitui aprovação institucional. As propostas de níveis de acesso, matriz ator × CDU, critérios de aceitação e associações UML deverão ser validadas antes da linha de base 1.0.
+
+
+# ADENDO DE PERMISSÕES DO AT-02 — 28/11/2026
+
+Este adendo registra a decisão de permissões do perfil AT-02 — Gestor de Internacionalização e prevalece sobre qualquer trecho anterior deste SRS que atribua ao perfil operações de manutenção, classificação ou configuração.
+
+## Escopo de consulta institucional
+
+O AT-02 pode consultar informações de **todos os docentes da instituição**, e não apenas seus próprios dados, nos seguintes conjuntos: informações curriculares (RF-01), formação e titulação (RF-02), publicações (RF-03), histórico da produção quando incorporado ao escopo (RF-05), colaborações (RF-06), missões internacionais (RF-07), oportunidades quando incorporadas ao escopo (RF-08), indicadores (RF-10), relatórios (RF-11), divergências e metadados de origem/atualização (RF-14 e RF-15), sempre em modo de leitura. A consulta não autoriza alteração dos dados de origem.
+
+## Operações expressamente vedadas ao AT-02
+
+- Cadastrar, editar ou excluir produções científicas ou seus metadados.
+- Classificar produções como internacionais/nacionais ou alterar classificações existentes (RF-04).
+- Registrar, editar ou excluir missões internacionais; no RF-07, seu acesso é somente de consulta.
+- Cadastrar, editar ou excluir oportunidades científicas (RF-09); eventual consulta pelo RF-08 não concede manutenção.
+- Configurar, alterar ou versionar indicadores (RF-12 e RF-13).
+- Alterar registros de inconsistência, origem ou histórico de atualização.
+
+## Matriz resumida do AT-02
+
+| Requisito | Permissão do AT-02 | Abrangência/limite |
+|---|---|---|
+| RF-01 e RF-02 | Consultar | Todos os docentes; somente leitura. |
+| RF-03 | Consultar | Publicações de todos os docentes; sem manutenção. |
+| RF-04 | Consultar resultado | Não classifica nem altera classificação. |
+| RF-05 | Consultar | Histórico de todos os docentes, quando implementado. |
+| RF-06 | Consultar | Colaborações disponíveis; sem manutenção. |
+| RF-07 | Consultar | Missões registradas; não registra nem edita. |
+| RF-08 | Consultar | Oportunidades disponíveis, quando implementado. |
+| RF-09 | Não permitido | Não cadastra nem atualiza oportunidades. |
+| RF-10 e RF-11 | Consultar/gerar relatório | Dados institucionais autorizados; sem configurar metodologia. |
+| RF-12 e RF-13 | Não permitido | Configuração e versionamento reservados a perfil a definir. |
+| RF-14 e RF-15 | Consultar | Sem alterar análise, origem ou histórico. |
+
+O acesso de consulta do AT-02 a RF-01 e RF-02 é institucional e abrange todos os docentes. A implementação deve aplicar controle de acesso por perfil e manter as ações de escrita indisponíveis para AT-02, inclusive quando uma tela também oferecer operações a outros perfis. Os testes de aceitação devem validar tanto a consulta de docentes diferentes quanto a impossibilidade de executar operações de manutenção pelo perfil AT-02.
