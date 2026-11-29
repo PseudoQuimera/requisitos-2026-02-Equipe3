@@ -15,66 +15,50 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
-      - name: Testar conexão com EURAXESS
+      - name: Obter HTML do EURAXESS
         shell: bash
         run: |
           node --input-type=module <<'EOF'
+          import { writeFile } from 'node:fs/promises';
+
           const url = 'https://euraxess.ec.europa.eu/jobs';
 
-          try {
-            console.log('URL:', url);
+          const response = await fetch(url, {
+            redirect: 'manual',
+            signal: AbortSignal.timeout(30000)
+          });
 
-            const response = await fetch(url, {
-              redirect: 'manual',
-              signal: AbortSignal.timeout(30000)
-            });
+          const contentType =
+            response.headers.get('content-type') || '';
 
-            const contentType =
-              response.headers.get('content-type') || '';
+          console.log('URL:', url);
+          console.log('Status HTTP:', response.status);
+          console.log('Content-Type:', contentType);
 
-            console.log('Status HTTP:', response.status);
-            console.log('Content-Type:', contentType);
-
-            if (response.status >= 300 &&
-                response.status < 400) {
-              console.log(
-                'Redirecionamento:',
-                response.headers.get('location')
-              );
-
-              throw new Error(
-                'Redirecionamento não seguido.'
-              );
-            }
-
-            if (!response.ok) {
-              throw new Error(
-                `Falha HTTP: ${response.status}`
-              );
-            }
-
-            if (!contentType.includes('text/html')) {
-              throw new Error(
-                'O conteúdo recebido não é HTML.'
-              );
-            }
-
-            const html = await response.text();
-
-            console.log(
-              'Tamanho em bytes:',
-              Buffer.byteLength(html, 'utf8')
-            );
-
-            console.log('Início do HTML:');
-            console.log(html.slice(0, 1500));
-
-            console.log('Diagnóstico concluído.');
-
-          } catch (error) {
-            console.error('Erro:', error.message);
-            process.exitCode = 1;
+          if (!response.ok) {
+            throw new Error(`Falha HTTP: ${response.status}`);
           }
+
+          if (!contentType.includes('text/html')) {
+            throw new Error('O conteúdo recebido não é HTML.');
+          }
+
+          const html = await response.text();
+
+          console.log('Tamanho em bytes:',
+            Buffer.byteLength(html, 'utf8'));
+
+          await writeFile('euraxess.html', html, 'utf8');
+
+          console.log('HTML salvo com sucesso.');
           EOF
+
+      - name: Disponibilizar HTML para análise
+        uses: actions/upload-artifact@v4
+        with:
+          name: euraxess-html
+          path: euraxess.html
+          retention-days: 1
+          if-no-files-found: error
