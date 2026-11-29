@@ -1,28 +1,7 @@
 
-const A = {
-    1: 'AT-01 Docente',
-    2: 'AT-02 Gestor de internacionalização',
-    3: 'AT-03 Analista de internacionalização',
-    4: 'AT-04 Responsável pela pesquisa científica',
-    5: 'AT-05 Administrador do sistema',
-    6: 'AT-06 Gestor acadêmico'
-};
+const A = {1:'AT-01 Docente',2:'AT-02 Gestor de internacionalização',5:'AT-05 Administrador do sistema'};
 
-const M = [
-    [1, 'CDU-01 Currículo e formação', [1, 2, 4, 6]],
-    [3, 'CDU-03 Publicações', [1, 2, 4]],
-    [4, 'CDU-04 Classificar internacionalização', [3, 4]],
-    [6, 'CDU-06 Colaborações', [1, 2, 3, 4]],
-    [7, 'CDU-07 Missões internacionais', [1, 2, 3]],
-    [10, 'CDU-10 Indicadores', [2, 3, 4, 6]],
-    [11, 'CDU-11 Relatórios', [2, 3, 4, 6]],
-    [12, 'CDU-12 Configurar indicadores', []],
-    [13, 'CDU-13 Versionar indicadores', []],
-    [14, 'CDU-14 Divergências', [2, 3, 4, 5]],
-    [15, 'CDU-15 Origem e histórico', [2, 3, 5]],
-    [16, 'CDU-16 Integrações', [5]],
-    [17, 'CDU-17 Usuários e permissões', [5]]
-];
+const M = [[1, "CDU-01 Currículo e formação", [1, 2]], [3, "CDU-03 Publicações", [1, 2]], [7, "CDU-07 Missões internacionais", [1, 2]], [8, "CDU-08 Oportunidades internacionais", [1, 2]], [10, "CDU-10 Indicadores", [2]], [11, "CDU-11 Relatórios", [2]], [15, "CDU-15 Origem e histórico", [2, 5]], [16, "CDU-16 Integrações", [5]], [17, "CDU-17 Usuários e permissões", [5]], [20, "CDU-20 Periodicidade das coletas", [5]]];
 
 const D = [
     {
@@ -159,53 +138,10 @@ let MS = [
     }
 ];
 
-let CF = [
-    {
-        n: 'Artigos em periódicos estrangeiros',
-        m: 'Quantidade de artigos distintos',
-        g: 'Ano'
-    }
-];
-
-let VR = [
-    {
-        v: 1,
-        dt: '01/11/2026',
-        r: 'Grupo 3',
-        j: 'Definição inicial',
-        d: 'Contagem de artigos em periódicos com sede no exterior'
-    }
-];
-
-let DV = [
-    {
-        id: 1,
-        tp: 'Duplicada',
-        rg: 'Pub. 1 e 7 — mesmo título (Direito digital…)',
-        st: 'Aberta',
-        nt: ''
-    },
-    {
-        id: 2,
-        tp: 'Incompleta',
-        rg: 'Pub. 6 — periódico/editora ausente',
-        st: 'Aberta',
-        nt: ''
-    },
-    {
-        id: 3,
-        tp: 'Incompleta',
-        rg: 'Docente Rafael Ponte — sem formação',
-        st: 'Em análise',
-        nt: 'Aguardando currículo'
-    }
-];
-
 let US = [
     ['Ana Beatriz Lima', 'AT-01', 'N1', 1],
     ['Carlos Mendes', 'AT-01', 'N1', 1],
-    ['Marcelo Ponte', 'AT-02', 'N4', 1],
-    ['Julia Pires', 'AT-03', 'N3', 1],
+    ['Gestor demonstrativo', 'AT-02', 'N4', 1],
     ['Lucas Reis', 'AT-05', 'N5', 1]
 ];
 
@@ -215,14 +151,7 @@ let scr = 1;
 let sd = 1;
 let fl = {};
 
-const CR = [
-    ['docente', 'doc123', 1],
-    ['gestor.dri', 'dri123', 2],
-    ['analista.dri', 'ana123', 3],
-    ['pesquisa', 'pes123', 4],
-    ['admin', 'adm123', 5],
-    ['gestor.acad', 'aca123', 6]
-];
+
 
 // O login é feito na tela do AVA; o perfil chega por #perfil=N
 function perfilDaUrl() {
@@ -374,7 +303,7 @@ S[3] = () => {
 
     return hd(
         'Publicações científicas',
-        'RF-03. Filtros de exemplo: docente, tipo e ano.'
+        'RF-03. Colaborações limitadas aos metadados das produções. Ausência de dados não implica ausência de colaboração.'
     ) +
 
     `<div class="row">
@@ -429,197 +358,24 @@ S[3] = () => {
                 'Docente',
                 'Tipo',
                 'Ano',
-                'Periódico/editora'
+                'Periódico/editora',
+                'Instituições e países identificados'
             ],
             l.map(p => [
                 p.t,
                 dn(p.d),
                 p.tp,
                 p.a,
-                p.v || '<span class="tag w">ausente</span>'
+                p.v || '<span class="tag w">ausente</span>',
+                C.filter(c => c[4] === 'P'+p.id && c[0] === p.d).map(c => c[1]+' — '+c[2]).join('; ') || 'Metadados indisponíveis'
             ]),
             'Nenhuma publicação corresponde aos filtros.'
         )}
     </div>`;
 };
 
-S[4] = () =>
-    `${hd(
-        'Classificar internacionalização',
-        'RF-04. Critérios institucionais pendentes (P-01): a regra abaixo é só ilustrativa e o idioma isolado não classifica.'
-    )}
 
-    <div class="box">
-        ${tb(
-            [
-                'Publicação',
-                'Periódico/editora estrangeiro',
-                'Coautor estrangeiro',
-                'Classificação',
-                ''
-            ],
-
-            P.map(p => [
-                p.t + ' <small>(' + p.a + ')</small>',
-
-                p.v
-                    ? (p.ex ? 'Sim' : 'Não')
-                    : '—',
-
-                p.co ? 'Sim' : 'Não',
-
-                `<select aria-label="Classificação"
-                    onchange="P[${p.id - 1}].cl=this.value;
-                    toast('Classificação registrada')">
-                    ${opt(
-                        ['Internacional', 'Nacional', 'Pendente'],
-                        p.cl
-                    )}
-                </select>`,
-
-                `<button class="g"
-                    onclick="rg(${p.id - 1})">
-                    Sugerir pela regra
-                </button>`
-            ])
-        )}
-    </div>`;
-
-function rg(i) {
-    const p = P[i];
-
-    p.cl = !p.v
-        ? 'Pendente'
-        : (p.ex || p.co)
-            ? 'Internacional'
-            : 'Nacional';
-
-    toast(
-        p.v
-            ? 'Sugestão aplicada: ' + p.cl
-            : 'Dados insuficientes: mantido como Pendente'
-    );
-
-    go();
-}
-
-S[6] = () => {
-    const l = C.filter(c => cur != 1 || c[0] == 1);
-
-    return hd(
-        'Colaborações científicas',
-        'RF-06.'
-    ) +
-
-    `<div class="box">
-        ${tb(
-            ['Docente', 'Instituição', 'País', 'Período', 'Produção'],
-            l.map(c => [
-                dn(c[0]),
-                c[1],
-                c[2],
-                c[3],
-                c[4]
-            ]),
-            'Nenhuma colaboração registrada.'
-        )}
-    </div>`;
-};
-
-S[7] = () => {
-    const l = MS.filter(m => cur != 1 || m.d == 1);
-
-    return hd(
-        'Missões internacionais',
-        'RF-07. Campos e responsável pelo cadastro ainda pendentes (P-02); os campos abaixo são provisórios.'
-    ) +
-
-    `<div class="box">
-        ${cur == 2 ? '<p class="sub">Acesso do AT-02: somente consulta. O registro e a edição de missões não estão disponíveis para este perfil.</p>' : `
-        <div class="row">
-
-            <label>
-                Docente
-                <select id="m0">
-                    ${ds().map(d =>
-                        `<option value="${d.id}">
-                            ${d.n}
-                        </option>`
-                    ).join('')}
-                </select>
-            </label>
-
-            <label>
-                Destino*
-                <input id="m1">
-            </label>
-
-            <label>
-                País*
-                <input id="m2">
-            </label>
-
-            <label>
-                Período*
-                <input id="m3" placeholder="MM/AAAA">
-            </label>
-
-            <label>
-                Finalidade
-                <input id="m4">
-            </label>
-
-            <button onclick="am()">
-                Registrar missão
-            </button>
-
-        </div>
-        `}
-
-        ${tb(
-            [
-                'Docente',
-                'Destino',
-                'País',
-                'Período',
-                'Finalidade'
-            ],
-            l.map(m => [
-                dn(m.d),
-                m.dest,
-                m.p,
-                m.per,
-                m.fin || '—'
-            ]),
-            'Nenhuma missão registrada.'
-        )}
-    </div>`;
-};
-
-function am() {
-    if (cur == 2) return toast('Acesso somente para consulta.');
-
-    const v = [0, 1, 2, 3, 4].map(i =>
-        $('#m' + i).value.trim()
-    );
-
-    if (!v[1] || !v[2] || !v[3]) {
-        return toast('Preencha destino, país e período.');
-    }
-
-    MS.push({
-        d: +v[0],
-        dest: v[1],
-        p: v[2],
-        per: v[3],
-        fin: v[4]
-    });
-
-    toast('Missão registrada');
-
-    go();
-}
-
+S[7] = () => hd('Missões internacionais','RF-07 · Somente consulta. Origem e responsável pelo registro a validar.') + `<div class="box">${tb(['Docente','Destino','País','Período','Finalidade'],MS.filter(m=>cur!==1||m.d===1).map(m=>[dn(m.d),m.dest,m.p,m.per,m.fin]))}</div>`;
 S[10] = () => {
     const a = fl.ia || '';
 
@@ -659,11 +415,11 @@ S[10] = () => {
         ],
 
         [
-            'IND-07 Colaborações internacionais',
+            'IND-07 Colaborações internacionais identificáveis nas produções',
             C.filter(c =>
-                c[2] != 'Brasil'
+                c[2] != 'Brasil' && pb.some(p => c[4] === 'P'+p.id && c[0] === p.d)
             ).length,
-            C.length
+            C.filter(c => pb.some(p => c[4] === 'P'+p.id && c[0] === p.d)).length || 1
         ],
 
         [
@@ -719,9 +475,7 @@ S[10] = () => {
                     de ${k[2]}
                     · período: ${a || 'todos'}
                     · versão
-                    ${VR.length
-                        ? 'v' + VR[VR.length - 1].v
-                        : '—'}
+                    provisória
                 </small>
 
             </div>`
@@ -770,233 +524,21 @@ S[11] = () => {
                 'Título',
                 'Tipo',
                 'Ano',
-                'Classificação'
+                'Periódico/editora',
+                'Instituições e países identificados'
             ],
             l.map(p => [
                 dn(p.d),
                 p.t,
                 p.tp,
                 p.a,
-                p.cl
+                p.v || "—"
             ]),
             'Nenhum dado para os filtros selecionados.'
         )}
 
     </div>`;
 };
-
-S[12] = () =>
-    hd(
-        'Configurar indicadores',
-        'RF-12. Elementos permitidos vêm de uma lista; não há edição livre de comandos.'
-    ) +
-
-    `<div class="box">
-
-        <div class="row">
-
-            <label>
-                Nome*
-                <input id="c0">
-            </label>
-
-            <label>
-                Medida*
-
-                <select id="c1">
-                    <option value="">Selecione</option>
-
-                    ${opt([
-                        'Quantidade de artigos distintos',
-                        'Quantidade de docentes distintos',
-                        'Quantidade de missões',
-                        'Percentual de registros completos'
-                    ])}
-                </select>
-            </label>
-
-            <label>
-                Agrupamento
-
-                <select id="c2">
-                    ${opt([
-                        'Ano',
-                        'Docente',
-                        'Curso',
-                        'País'
-                    ])}
-                </select>
-            </label>
-
-            <button onclick="sc()">
-                Salvar configuração
-            </button>
-
-        </div>
-
-        ${tb(
-            ['Nome', 'Medida', 'Agrupamento'],
-            CF.map(c => [
-                c.n,
-                c.m,
-                c.g
-            ])
-        )}
-
-    </div>`;
-
-function sc() {
-    const n = $('#c0').value.trim();
-    const m = $('#c1').value;
-
-    if (!n || !m) {
-        return toast('Informe o nome e a medida do indicador.');
-    }
-
-    CF.push({
-        n,
-        m,
-        g: $('#c2').value
-    });
-
-    LG.unshift(
-        y + ' · configuração de indicador “' + n + '”'
-    );
-
-    toast('Configuração salva');
-
-    go();
-}
-
-S[13] = () =>
-    hd(
-        'Versionar indicadores',
-        'RF-13. Cada alteração preserva a versão anterior.'
-    ) +
-
-    `<div class="box">
-
-        <div class="row">
-
-            <label>
-                Nova definição*
-                <input id="v0" size="40">
-            </label>
-
-            <label>
-                Justificativa*
-                <input id="v1" size="26">
-            </label>
-
-            <button onclick="nv()">
-                Criar versão
-            </button>
-
-        </div>
-
-        ${tb(
-            [
-                'Versão',
-                'Data',
-                'Responsável',
-                'Justificativa',
-                'Definição'
-            ],
-
-            VR.slice().reverse().map(v => [
-                'v' + v.v,
-                v.dt,
-                v.r,
-                v.j,
-
-                esc(v.d) +
-                (v.v > 1
-                    ? '<br><small style="color:var(--mu)">Anterior: ' +
-                        esc(VR[v.v - 2].d) +
-                        '</small>'
-                    : '')
-            ])
-        )}
-
-    </div>`;
-
-function nv() {
-    const d = $('#v0').value.trim();
-    const j = $('#v1').value.trim();
-
-    if (!d || !j) {
-        return toast('Informe a definição e a justificativa.');
-    }
-
-    VR.push({
-        v: VR.length + 1,
-        dt: y,
-        r: A[cur].slice(6),
-        j,
-        d
-    });
-
-    toast(
-        'Versão v' + VR.length +
-        ' criada; v' + (VR.length - 1) +
-        ' preservada'
-    );
-
-    go();
-}
-
-S[14] = () =>
-    hd(
-        'Divergências',
-        'RF-14. ' +
-        (cur == 5
-            ? 'Como administrador, você apoia o lado técnico; a análise de conteúdo cabe a outros perfis (a detalhar).'
-            : cur == 2
-                ? 'AT-02: consulta institucional, sem alterar ou registrar análise das ocorrências.'
-                : 'Registre a análise de cada ocorrência.')
-    ) +
-
-    `<div class="box">
-
-        ${tb(
-            [
-                'Tipo',
-                'Registro',
-                'Situação',
-                'Análise',
-                ''
-            ],
-
-            DV.map((d, i) => [
-                `<span class="tag w">${d.tp}</span>`,
-
-                d.rg,
-
-                d.st,
-
-                cur == 2
-                    ? esc(d.nt)
-                    : `<input
-                        id="n${i}"
-                        value="${esc(d.nt)}"
-                        aria-label="Análise"
-                    >`,
-
-                cur == 2
-                    ? 'Somente leitura'
-                    : `<button class="g"
-                        onclick="
-                            DV[${i}].nt=$('#n${i}').value;
-                            DV[${i}].st='Em análise';
-                            toast('Análise registrada');
-                            go()
-                        ">
-                        Registrar
-                    </button>`
-            ])
-        )}
-
-    </div>`;
 
 S[15] = () =>
     hd(
@@ -1026,7 +568,7 @@ S[15] = () =>
 
                 [
                     'Publicações',
-                    'Cadastro manual',
+                    'Coleta de exemplo',
                     '12/11/2026 14:20',
                     '—',
                     'Concluído'
@@ -1095,7 +637,7 @@ S[16] = () =>
 S[17] = () =>
     hd(
         'Usuários e permissões',
-        'RF-17. Níveis N1 a N5 são proposta para discussão com a DRI e a TI. Toda alteração é registrada.'
+        'RF-17. Perfis preliminares. Alterações simuladas nesta sessão.'
     ) +
 
     `<div class="box">
@@ -1104,7 +646,6 @@ S[17] = () =>
             [
                 'Usuário',
                 'Perfil',
-                'Nível',
                 'Acesso'
             ],
 
@@ -1118,23 +659,12 @@ S[17] = () =>
                         [
                             'AT-01',
                             'AT-02',
-                            'AT-03',
-                            'AT-04',
-                            'AT-05',
-                            'AT-06'
+                            'AT-05'
                         ],
                         u[1]
                     )}
                 </select>`,
 
-                `<select
-                    aria-label="Nível"
-                    onchange="uc(${i},2,this.value)">
-                    ${opt(
-                        ['N1', 'N2', 'N3', 'N4', 'N5'],
-                        u[2]
-                    )}
-                </select>`,
 
                 `<button class="g"
                     onclick="uc(${i},3,${u[3] ? 0 : 1})">
@@ -1164,6 +694,7 @@ S[17] = () =>
     </div>`;
 
 function uc(i, k, v) {
+    if(cur!==5) return;
     US[i][k] = v;
 
     LG.unshift(
@@ -1198,6 +729,21 @@ $('#nv').addEventListener('click', e => {
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') setNav(false);
 });
+
+
+const opp = [{t:'Edital demonstrativo A',area:'Pesquisa',pais:'Portugal',mod:'Edital',prazo:'2027-03-01',status:'Aberta'},{t:'Mobilidade demonstrativa B',area:'Ensino',pais:'Alemanha',mod:'Mobilidade',prazo:'2027-04-01',status:'Aberta'}];
+const periods = {18:'',19:''};
+const runs = [];
+S[8] = () => hd('Oportunidades internacionais','RF-08 · Dados fictícios de fontes externas; somente consulta.') + `<div class="row">${[['area','Área'],['pais','País'],['mod','Modalidade'],['prazo','Prazo']].map(([k,n])=>`<label>${n}<select onchange="fl.o${k}=this.value;go()"><option value="">Todos</option>${opt([...new Set(opp.map(o=>o[k]))],fl['o'+k])}</select></label>`).join('')}</div><div class="box">${tb(['Oportunidade','Área','País','Modalidade','Prazo','Disponibilidade'],opp.filter(o=>['area','pais','mod','prazo'].every(k=>!fl['o'+k]||o[k]===fl['o'+k])).map(o=>[o.t,o.area,o.pais,o.mod,o.prazo,o.status]))}</div>`;
+function savePeriod(id){if(cur!==5)return; const v=Number($('#period'+id).value); if(!Number.isInteger(v)||v<1)return toast('Informe um intervalo inteiro positivo.'); periods[id]=v; toast('Periodicidade simulada registrada');go();}
+function simulate(id,fail){if(cur!==5||!periods[id])return; const source=id===18?'AT-07 / AT-08':'AT-10'; let result='Falha simulada'; if(!fail){const items=id===18?P:opp;const keys=items.map(x=>x.t.trim().toLowerCase());const duplicates=keys.length-new Set(keys).size;result='Concluído · '+duplicates+' possível(is) duplicidade(s)';} runs.unshift([id===18?'CDU-18':'CDU-19',source,new Date().toLocaleString('pt-BR'),result]);go();}
+S[20]=()=>hd('Periodicidade das coletas','RF-20 · Configuração independente. Unidade em horas apenas para demonstração; sem frequência institucional definida.')+ [18,19].map(id=>`<div class="box"><b>${id===18?'CDU-18 · Produções científicas':'CDU-19 · Oportunidades internacionais'}</b><div class="row"><label>Intervalo (horas)<input id="period${id}" type="number" min="1" step="1" value="${periods[id]}"></label><button onclick="savePeriod(${id})">Salvar intervalo</button></div><p>Intervalo registrado: ${periods[id]||'Não definido'}</p></div>`).join('');
+const old15=S[15],old16=S[16],old17=S[17];
+const runTable=()=>`<div class="box"><b>Histórico de execuções simuladas</b>${tb(['Processo','Origem','Data','Resultado'],runs)}</div>`;
+S[15]=()=>old15()+runTable();
+S[16]=()=>old16()+`<div class="box"><b>Controles de demonstração (não são operações do sistema real)</b><p>Representam o disparo automático dos processos externos. Configure os intervalos no CDU-20 antes de simular.</p>${[18,19].map(id=>`<div class="row"><span>CDU-${id}</span><button ${periods[id]?'':'disabled'} onclick="simulate(${id},false)">Simular execução</button><button ${periods[id]?'':'disabled'} onclick="simulate(${id},true)">Simular falha</button></div>`).join('')}</div>`+runTable();
+function addUser(){if(cur!==5)return;const n=$('#newuser').value.trim();if(!n)return toast('Informe um nome.');US.push([esc(n),$('#newrole').value,'',1]);LG.unshift(y+' · Habilitação: '+n);go();}
+S[17]=()=>old17()+`<div class="box"><b>Habilitar usuário demonstrativo</b><div class="row"><label>Nome<input id="newuser"></label><label>Perfil<select id="newrole">${opt(['AT-01','AT-02','AT-05'])}</select></label><button onclick="addUser()">Habilitar</button></div></div>`;
 
 // Inicialização do sistema
 go();

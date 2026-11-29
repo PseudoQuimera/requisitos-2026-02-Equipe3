@@ -20,8 +20,8 @@
 | Representante responsável pela aprovação | A confirmar |
 | Documento de origem | Visão da Demanda (VD) — SerCiente |
 | Referenciais | IEEE 830-1998; ISO/IEC/IEEE 29148:2011; ISO/IEC 12207 |
-| Versão | 1.6 — consolidação acadêmica do escopo inicial |
-| Documento relacionado | SRS — versão 0.4 (revisão pendente) |
+| Versão | 1.7 — redução do escopo de colaborações |
+| Documento relacionado | SRS — versão 0.6 |
 | Data de referência | 28/11/2026 |
 | Situação | Rascunho para revisão e validação; não aprovado institucionalmente |
 
@@ -39,6 +39,8 @@
 | 28/11/2026 | 1.5 | Delimitação do AT-02 como perfil gerencial de consulta, acompanhamento e relatórios, sem operações de cadastro, edição, classificação ou configuração/manutenção. | Grupo 3 — proposta de revisão |
 
 | 28/11/2026 | 1.6 | Consolidação do escopo inicial, atores, automações e rastreabilidade; incorporação dos adendos anteriores. | Grupo 3 — proposta de revisão |
+
+| 28/11/2026 | 1.7 | Incorporação das colaborações às publicações, com redução de escopo. | Grupo 3 — revisão acadêmica |
 
 ## 1. Objetivo
 
@@ -147,12 +149,14 @@ AT-03, AT-04 e AT-06 foram descontinuados; seus identificadores não serão reut
 
 - Consulta curricular, formação e titulação (RF-01 e RF-02).
 - Consulta e filtragem de produções científicas nacionais e internacionais (RF-03).
-- Consulta de colaborações, missões e oportunidades internacionais (RF-06, RF-07 e RF-08).
+- Consulta de colaborações identificáveis nas publicações (RF-03) e de missões e oportunidades internacionais (RF-07 e RF-08).
 - Consulta de indicadores e geração de relatórios (RF-10 e RF-11).
 - Registro automático e consulta de origem e atualização dos dados (RF-15).
 - Acompanhamento técnico das integrações e administração de usuários e permissões (RF-16 e RF-17).
 - Coleta automática de produções e atualização automática de oportunidades, com identificação de possíveis duplicidades (RF-18 e RF-19).
 - Configuração independente da periodicidade dos dois processos pelo administrador (RF-20).
+
+**Limite das colaborações:** Na versão inicial, colaborações científicas limitam-se às coautorias e afiliações institucionais identificáveis nos metadados das produções coletadas. Projetos conjuntos, grupos de pesquisa e outras parcerias sem produção registrada ficam fora do escopo inicial e poderão ser avaliados futuramente. A ausência de registros não implica inexistência de colaboração; a cobertura depende da disponibilidade, completude e qualidade dos metadados. Não haverá cadastro manual de colaborações.
 
 ### 6.2. Fora do escopo inicial
 
@@ -190,7 +194,7 @@ As necessidades abaixo derivam da proposta institucional e da análise inicial. 
 | NEC-01 | Consultar informações curriculares e trajetória dos docentes. | Proposta institucional e detalhamento a validar. |
 | NEC-02 | Consultar e acompanhar a produção científica nacional e internacional. | Proposta institucional; abrangência nacional e internacional alinhada na revisão. |
 | NEC-03 | Identificar características de internacionalização das produções científicas. | Necessidade histórica; classificação RF-04 excluída do escopo inicial. |
-| NEC-04 | Consultar informações sobre colaborações científicas e acadêmicas. | Proposta institucional. |
+| NEC-04 | Consultar colaborações identificáveis nas produções científicas coletadas. | Proposta institucional. |
 | NEC-05 | Acompanhar missões e atividades internacionais dos docentes. | Proposta institucional; forma de registro a validar. |
 | NEC-06 | Disponibilizar indicadores, consultas e relatórios. | Proposta institucional e aprofundamento analítico. |
 | NEC-07 | Manter qualidade, origem, atualização e rastreabilidade das informações. | Necessidade transversal a detalhar. |
@@ -202,10 +206,10 @@ As necessidades abaixo derivam da proposta institucional e da análise inicial. 
 | Necessidade | RF | CDU | Atores | Situação |
 |---|---|---|---|---|
 | NEC-01 | RF-01, RF-02 | CDU-01 | AT-01, AT-02 | Inicial |
-| NEC-02 | RF-03 | CDU-03 | AT-01, AT-02 | Inicial |
+| NEC-02, NEC-04 | RF-03 | CDU-03 | AT-01, AT-02 | Inicial |
 | NEC-03 | RF-04 | CDU-04 | — | Excluído |
 | NEC-02 | RF-05 | CDU-05 | AT-01, AT-02 | Futuro |
-| NEC-04 | RF-06 | CDU-06 | AT-01, AT-02 | Inicial |
+| NEC-04 | RF-03 (RF-06 incorporado) | CDU-03 (CDU-06 incorporado) | AT-01, AT-02 | Inicial, abrangência reduzida |
 | NEC-05 | RF-07 | CDU-07 | AT-01, AT-02 | Inicial: consulta |
 | NEC-09 | RF-08 | CDU-08 | AT-01, AT-02 | Inicial |
 | NEC-09 | RF-09 | CDU-09 | — | Excluído |
@@ -215,11 +219,11 @@ As necessidades abaixo derivam da proposta institucional e da análise inicial. 
 | NEC-07 | RF-15 | CDU-15 | AT-02, AT-05 | Inicial: consulta; registro automático |
 | NEC-07 | RF-16 | CDU-16 | AT-05 | Inicial |
 | NEC-08 | RF-17 | CDU-17 | AT-05 | Inicial |
-| NEC-02, NEC-07 | RF-18 | CDU-18 | AT-07, AT-08 | Inicial proposto |
+| NEC-02, NEC-04, NEC-07 | RF-18 | CDU-18 | AT-07, AT-08 | Inicial proposto |
 | NEC-09, NEC-07 | RF-19 | CDU-19 | AT-10 | Inicial proposto |
 | NEC-07 | RF-20 | CDU-20 | AT-05 | Inicial proposto |
 
-CDU-02 permanece incorporado ao CDU-01. AT-09 relaciona-se à alimentação cadastral (INT-03); sua associação a um CDU permanece a definir. A matriz expressa a proposta aprovada pelo grupo, ainda a refletir no SRS e no UML.
+CDU-02 permanece incorporado ao CDU-01. AT-09 relaciona-se à alimentação cadastral (INT-03); sua associação a um CDU permanece a definir. A matriz expressa a proposta acadêmica refletida no SRS 0.6 e no UML 0.6; validação institucional pendente.
 
 ## 8. Visão geral da solução
 
@@ -227,7 +231,7 @@ O SerCiente é concebido como uma plataforma de consulta e acompanhamento, com i
 
 ### 8.1. Alimentação das informações
 
-A coleta de produções científicas (RF-18) utiliza AT-07 e AT-08; a atualização de oportunidades internacionais (RF-19) utiliza AT-10 e contempla editais, chamadas, prazos e disponibilidade conforme a fonte. Os processos são independentes e têm periodicidades configuráveis separadamente pelo AT-05 (RF-20), sem frequência fixa. AT-09 fornece dados cadastrais e vínculos. A manutenção manual de dados próprios permanece a especificar.
+A coleta de produções científicas (RF-18) utiliza AT-07 e AT-08 e identifica coautorias e afiliações quando disponíveis; a atualização de oportunidades internacionais (RF-19) utiliza AT-10 e contempla editais, chamadas, prazos e disponibilidade conforme a fonte. Os processos são independentes e têm periodicidades configuráveis separadamente pelo AT-05 (RF-20), sem frequência fixa. AT-09 fornece dados cadastrais e vínculos. A manutenção manual de dados próprios permanece a especificar.
 
 ### 8.2. Qualidade, origem e histórico de atualização
 
@@ -258,7 +262,7 @@ A infraestrutura institucional de integração com o Lattes é premissa acadêmi
 |---|---|
 | Docentes e currículos | Organizar e consultar informações curriculares e trajetória acadêmica. |
 | Produção científica | Consultar e acompanhar publicações e demais produções nacionais e internacionais. |
-| Colaboração e internacionalização | Consultar colaborações e acompanhar missões e atividades internacionais. |
+| Internacionalização | Consultar missões e atividades internacionais; colaborações são consultadas em Produção científica. |
 | Indicadores e relatórios | Apresentar informações consolidadas para acompanhamento e análise. |
 | Oportunidades internacionais | Consultar oportunidades alimentadas automaticamente. |
 | Qualidade e integrações | Registrar origem, atualização, possíveis duplicidades e acompanhar integrações. |
@@ -310,8 +314,8 @@ A proposta preserva o controle por perfis (RBAC), menor privilégio e rastreabil
 | Documento | Responsabilidade | Situação |
 |---|---|---|
 | Propostas de Projetos — Internacionalização e ENADE | Contexto e descrição inicial da oportunidade de projeto. | Referência institucional disponível. |
-| Visão da Demanda (VD) — SerCiente | Contexto, objetivos, escopo, partes interessadas e necessidades. | Versão 1.6 — proposta de revisão. |
-| SRS — SerCiente | Especificação dos requisitos funcionais, não funcionais, interfaces e restrições. | Versão 0.4 — atualização controlada pendente. |
+| Visão da Demanda (VD) — SerCiente | Contexto, objetivos, escopo, partes interessadas e necessidades. | Versão 1.7 — proposta de revisão. |
+| SRS — SerCiente | Especificação dos requisitos funcionais, não funcionais, interfaces e restrições. | Versão 0.6 — revisão acadêmica. |
 | Regras de negócio | Critérios de classificação, acompanhamento e gestão das informações. | A elaborar/consolidar. |
 | Casos de uso | Fluxos, atores, precondições, exceções e critérios de aceitação. | A revisar após consolidação dos requisitos. |
 | Catálogo de indicadores | Definições, medidas, fontes, regras de cálculo e periodicidade. | A validar. |
@@ -356,6 +360,7 @@ Esta versão organiza a proposta de solução e incorpora decisões de direciona
 | 1.2 | Grupo 3 | 09/11/2026 | Rascunho para revisão | Atualização institucional. |
 | 1.3 | Grupo 3 | 25/11/2026 | Proposta de revisão | Ajuste de foco e explicitação de pontos pendentes. |
 | 1.6 | Grupo 3 | 28/11/2026 | Proposta de revisão | Consolidação acadêmica; validação institucional pendente. |
+| 1.7 | Grupo 3 | 28/11/2026 | Proposta de revisão | Redução de colaborações; validação institucional pendente. |
 | A aprovar | Direção da DRI | A preencher | Pendente | Registrar decisão formal, responsável, data e ressalvas. |
 
 **Nota:** a elaboração desta versão não representa aprovação institucional da demanda, nem confirmação de que todas as funcionalidades, regras ou integrações serão implementadas.

@@ -16,10 +16,10 @@
 | Responsável pela elaboração | Grupo 3 |
 | Responsável pela aprovação formal | Direção da DRI |
 | Nome do responsável pela aprovação | A confirmar |
-| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.6 — proposta de consolidação |
+| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.7 — proposta de consolidação |
 | Referencial de especificação | IEEE 830-1998 e ISO/IEC/IEEE 29148:2011 |
 | Processo de ciclo de vida | ISO/IEC 12207 |
-| Versão do SRS | 0.5 |
+| Versão do SRS | 0.6 |
 | Data | 28/11/2026 |
 | Situação | Rascunho consolidado para revisão e validação; não aprovado institucionalmente |
 
@@ -37,6 +37,7 @@
 | 28/11/2026 | 0.4 | Delimitação das permissões do AT-02 como consulta, acompanhamento e relatórios; remoção de associações a operações de cadastro, classificação, registro e configuração/manutenção; preservação dos IDs dos requisitos. | Grupo 3 |
 
 | 28/11/2026 | 0.5 | Consolidação do escopo inicial, atores, automações, permissões e rastreabilidade. | Grupo 3 — revisão acadêmica |
+| 28/11/2026 | 0.6 | Incorporação de RF-06 ao RF-03 e redução de abrangência. | Grupo 3 — revisão acadêmica |
 
 ## Convenção de versionamento
 
@@ -124,7 +125,7 @@ O SerCiente será uma nova solução de software destinada a organizar, consulta
 
 A iniciativa tem como área solicitante a Diretoria de Relações Internacionais (DRI), considerando sua necessidade de dispor de informações estruturadas para apoiar o acompanhamento e a análise das atividades acadêmicas e científicas de caráter internacional.
 
-O escopo inicial acadêmico contempla RF-01, RF-02, RF-03, RF-06, RF-07, RF-08, RF-10, RF-11, RF-15, RF-16, RF-17, RF-18, RF-19 e RF-20: consultas curriculares, científicas e internacionais, indicadores e relatórios, rastreabilidade, administração de acessos e duas coletas automáticas independentes. RF-05 é evolução futura; RF-12 e RF-13 aguardam governança; RF-04 e RF-09 foram excluídos; RF-14 está suspenso como funcionalidade independente. Não há cadastro de missões ou oportunidades na versão inicial. O SerCiente não é portal de periódicos, biblioteca digital ou plataforma de publicação.
+O escopo inicial acadêmico contempla RF-01, RF-02, RF-03, RF-07, RF-08, RF-10, RF-11, RF-15, RF-16, RF-17, RF-18, RF-19 e RF-20: consultas curriculares, científicas e internacionais, indicadores e relatórios, rastreabilidade, administração de acessos e duas coletas automáticas independentes. RF-05 é evolução futura; RF-12 e RF-13 aguardam governança; RF-04 e RF-09 foram excluídos; RF-14 está suspenso como funcionalidade independente. Não há cadastro de missões ou oportunidades na versão inicial. O SerCiente não é portal de periódicos, biblioteca digital ou plataforma de publicação.
 
 O SerCiente não terá como objetivo substituir a Plataforma Lattes, as bases oficiais de publicações científicas ou os sistemas acadêmicos institucionais.
 
@@ -197,7 +198,7 @@ Qualquer ampliação desses limites deverá ser submetida à análise de impacto
 | REF-01 | IEEE Std 830-1998 — IEEE Recommended Practice for Software Requirements Specifications. |
 | REF-02 | ISO/IEC 12207 — Software Life Cycle Processes. |
 | REF-03 | ISO/IEC/IEEE 29148:2011 — Systems and Software Engineering: Life Cycle Processes — Requirements Engineering. |
-| REF-04 | Visão da Demanda — Gestão da Produção Científica e Internacionalização Docente (SerCiente), versão 1.6, 28/11/2026. |
+| REF-04 | Visão da Demanda — Gestão da Produção Científica e Internacionalização Docente (SerCiente), versão 1.7, 28/11/2026. |
 | REF-05 | Documento de propostas de projetos de sistemas — Internacionalização e ENADE, semestre 2026.2, Eixo I, proposta 2. |
 | REF-06 | Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD). |
 
@@ -262,7 +263,7 @@ As funcionalidades principais serão organizadas nos seguintes módulos:
 | --- | --- | --- |
 | M01 | Docentes e Currículos | Consulta da formação e trajetória acadêmica dos docentes. |
 | M02 | Produção Científica | Consulta e coleta automática de publicações. |
-| M03 | Colaboração e Internacionalização | Acompanhamento de colaborações e missões internacionais. |
+| M03 | Internacionalização | Consulta de missões internacionais; colaborações incorporadas a M02. |
 | M04 | Oportunidades Científicas | Consulta e atualização automática de oportunidades internacionais. |
 | M05 | Indicadores e Relatórios | Consulta de indicadores e geração de relatórios. |
 | M06 | Qualidade e Integrações | Rastreabilidade, acompanhamento e configuração técnica das coletas. |
@@ -270,7 +271,7 @@ As funcionalidades principais serão organizadas nos seguintes módulos:
 
 ### 2.2.1 Dependências funcionais
 
-O módulo de indicadores dependerá da disponibilidade e da qualidade dos dados provenientes dos módulos de currículos, produção científica, colaboração, internacionalização e oportunidades.
+O módulo de indicadores dependerá da disponibilidade e da qualidade dos dados provenientes dos módulos de currículos, produção científica, internacionalização e oportunidades.
 
 O módulo de controle de acesso deverá proteger os recursos dos demais módulos, respeitando as permissões atribuídas aos usuários.
 
@@ -529,7 +530,7 @@ AT-01 consulta somente informações próprias; AT-02 consulta institucionalment
 
 ### 3.2.2 Módulo M02 — Produção Científica
 
-#### RF-03 — Consultar publicações científicas
+#### RF-03 — Consultar publicações científicas e colaborações identificáveis
 
 O sistema deverá permitir a consulta das produções científicas associadas aos docentes.
 
@@ -541,19 +542,19 @@ As publicações poderão incluir:
 -   Trabalhos apresentados em eventos.
 -   Outras categorias institucionais aprovadas.
 
-A consulta deverá permitir filtros por docente, tipo de produção, ano, periódico e editora, conforme a disponibilidade dos dados.
+A consulta deverá permitir filtros por docente, tipo de produção, ano, periódico e editora, conforme a disponibilidade dos dados. Deverá apresentar coautorias e afiliações institucionais disponíveis, vinculadas à produção correspondente. Na versão inicial, colaborações científicas limitam-se às coautorias e afiliações institucionais identificáveis nos metadados das produções coletadas. Projetos conjuntos, grupos de pesquisa e outras parcerias sem produção registrada ficam fora do escopo inicial e poderão ser avaliados futuramente. A ausência de registros não implica inexistência de colaboração; a cobertura depende da disponibilidade, completude e qualidade dos metadados. Não haverá cadastro manual de colaborações.
 
 **Atores:** AT-01, AT-02.
 
 **Prioridade:** Essencial.
 
-**Critério de aceitação:** Dada uma base de publicações cadastradas ou importadas, o usuário deverá conseguir consultar as produções e aplicar os filtros disponíveis.
+**Critério de aceitação:** Dada uma base de publicações cadastradas ou importadas, o usuário deverá conseguir consultar as produções, aplicar os filtros disponíveis e visualizar coautorias e afiliações quando presentes; metadados ausentes devem ser indicados sem inferir inexistência de colaboração.
 
 **Verificação:** Teste funcional.
 
 AT-01 consulta somente informações próprias; AT-02 consulta institucionalmente, sem operações de escrita.
 
-**Origem:** NEC-02 / F-03.
+**Origem:** NEC-02, NEC-04 / F-03 (F-06 incorporada).
 
 **Situação:** Escopo inicial; validação institucional pendente.
 
@@ -586,34 +587,13 @@ A consulta deverá possibilitar a identificação da evolução da produção ci
 **Situação:** Evolução futura.
 
 
-### 3.2.3 Módulo M03 — Colaboração e Internacionalização
+### 3.2.3 Módulo M03 — Internacionalização
 
 #### RF-06 — Consultar colaborações científicas
 
-O sistema deverá permitir a consulta de informações sobre colaborações científicas e acadêmicas associadas aos docentes.
-
-As informações poderão contemplar:
-
--   Pesquisadores envolvidos.
--   Instituições participantes.
--   Países relacionados.
--   Produções vinculadas.
--   Períodos de colaboração.
-
-**Atores:** AT-01, AT-02.
-
-**Prioridade:** Importante.
-
-**Critério de aceitação:** O usuário autorizado deverá conseguir consultar as colaborações registradas e suas informações associadas.
-
-**Verificação:** Teste funcional.
-
-AT-01 consulta somente informações próprias; AT-02 consulta institucionalmente, sem operações de escrita.
+**Situação:** Incorporado ao RF-03; CDU-06 incorporado ao CDU-03; F-06 incorporada à F-03. Identificadores históricos preservados, sem funcionalidade independente.
 
 **Origem:** NEC-04 / F-06.
-
-**Situação:** Escopo inicial; validação institucional pendente.
-
 
 #### RF-07 — Consultar missões internacionais
 
@@ -842,13 +822,13 @@ As operações deverão contemplar:
 
 #### RF-18 — Coletar e atualizar produções científicas automaticamente
 
-Coletar e atualizar produções nacionais e internacionais por AT-07 e AT-08, identificar possíveis duplicidades, registrar origem, data e resultado e preservar a titularidade docente. Dependências: RF-15, RF-20, INT-01, INT-02, INT-06 a INT-08.
+Coletar e atualizar produções nacionais e internacionais por AT-07 e AT-08, identificar possíveis duplicidades, registrar origem, data e resultado e preservar a titularidade docente. Identificar coautorias e afiliações disponíveis nos metadados, vinculadas à produção, sem inferir dados ausentes. Dependências: RF-15, RF-20, INT-01, INT-02, INT-06 a INT-08.
 
 **Atores:** AT-07, AT-08.
 
 **Prioridade:** Essencial (proposta).
 
-**Origem:** NEC-02, NEC-07.
+**Origem:** NEC-02, NEC-04, NEC-07.
 
 **Critério de aceitação:** Com fontes autorizadas e dados de teste, executar coleta na periodicidade configurada, registrar resultado e sinalizar possíveis duplicidades; falhas são registradas.
 
@@ -924,7 +904,7 @@ Os atributos candidatos incluem:
 
 **RD-08:** O sistema deverá disponibilizar dados de missões para consulta, conforme campos aprovados; origem pendente.
 
-**RD-09:** O sistema deverá permitir a associação de colaborações científicas a pesquisadores e instituições participantes.
+**RD-09:** O sistema deverá manter coautorias e afiliações identificáveis vinculadas às produções coletadas, sem cadastro manual de colaborações.
 
 ### 3.3.4 Dados de indicadores
 
@@ -1188,7 +1168,7 @@ A aprovação formal da especificação deverá ser realizada pela Direção da 
 | RF-03 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
 | RF-04 | Excluído; não aplicável à aceitação inicial |
 | RF-05 | Evolução futura; não aplicável à aceitação inicial |
-| RF-06 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
+| RF-06 | Incorporado ao RF-03; sem teste independente |
 | RF-07 | Dadas missões disponíveis, cada perfil consulta apenas o escopo autorizado; nenhuma operação de registro é disponibilizada. |
 | RF-08 | Dadas oportunidades coletadas, AT-01 e AT-02 consultam os registros e filtros disponíveis sem comandos de manutenção. |
 | RF-09 | Excluído; não aplicável à aceitação inicial |
@@ -1246,10 +1226,10 @@ A aprovação da especificação como um todo deverá ser registrada formalmente
 |---|---|---|---|---|---|
 | NEC-01 | F-01 | RF-01 | CDU-01 | AT-01, AT-02 | Inicial |
 | NEC-01 | F-02 | RF-02 | CDU-01 | AT-01, AT-02 | Inicial |
-| NEC-02 | F-03 | RF-03 | CDU-03 | AT-01, AT-02 | Inicial |
+| NEC-02, NEC-04 | F-03 | RF-03 | CDU-03 | AT-01, AT-02 | Inicial |
 | NEC-03 | F-04 | RF-04 | CDU-04 | — | Excluído |
 | NEC-02 | F-05 | RF-05 | CDU-05 | AT-01, AT-02 | Evolução futura |
-| NEC-04 | F-06 | RF-06 | CDU-06 | AT-01, AT-02 | Inicial |
+| NEC-04 | F-06 → F-03 | RF-06 → RF-03 | CDU-06 → CDU-03 | — | Incorporado |
 | NEC-05 | F-07 | RF-07 | CDU-07 | AT-01, AT-02 | Inicial |
 | NEC-09 | F-08 | RF-08 | CDU-08 | AT-01, AT-02 | Inicial |
 | NEC-09 | F-09 | RF-09 | CDU-09 | — | Excluído |
@@ -1261,11 +1241,11 @@ A aprovação da especificação como um todo deverá ser registrada formalmente
 | NEC-07 | F-15 | RF-15 | CDU-15 | AT-02, AT-05 (consulta) | Inicial |
 | NEC-07 | F-17 | RF-16 | CDU-16 | AT-05 | Inicial |
 | NEC-08 | F-16 | RF-17 | CDU-17 | AT-05 | Inicial |
-| NEC-02, NEC-07 | — | RF-18 | CDU-18 | AT-07, AT-08 | Inicial |
+| NEC-02, NEC-04, NEC-07 | — | RF-18 | CDU-18 | AT-07, AT-08 | Inicial |
 | NEC-09, NEC-07 | — | RF-19 | CDU-19 | AT-10 | Inicial |
 | NEC-07 | — | RF-20 | CDU-20 | AT-05 | Inicial |
 
-CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.6. Não há renumeração dos requisitos.
+CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.7. Não há renumeração dos requisitos.
 
 ## 5.2 Rastreabilidade dos requisitos não funcionais
 
@@ -1319,7 +1299,7 @@ Os indicadores abaixo são propostas para discussão com a DRI e demais áreas e
 | IND-04 | Participação em eventos científicos internacionais | Quantidade de participações registradas. |
 | IND-05 | Evolução anual da produção científica | Quantidade de produções distintas. |
 | IND-06 | Missões internacionais realizadas | Quantidade de registros de missões. |
-| IND-07 | Colaborações científicas internacionais | Quantidade de colaborações identificadas. |
+| IND-07 | Colaborações científicas internacionais | Quantidade de colaborações internacionais identificáveis nos metadados das produções coletadas; metodologia a validar. |
 | IND-08 | Oportunidades científicas disponíveis | Quantidade de oportunidades vigentes. |
 | IND-09 | Cobertura e qualidade dos dados curriculares | Percentual de registros completos e atualizados. |
 
@@ -1424,11 +1404,11 @@ As alterações que impliquem ampliação significativa do escopo deverão ser a
 
 ## 8.1 Situação da especificação
 
-**Versão 0.5 — Rascunho consolidado para revisão e validação.**
+**Versão 0.6 — Rascunho consolidado para revisão e validação.**
 
 Esta versão apresenta a especificação de requisitos de software do Sistema de Gestão da Produção Científica e Internacionalização Docente (SerCiente), proposto para a Universidade de Fortaleza (Unifor), tendo como área solicitante a Diretoria de Relações Internacionais (DRI).
 
-O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.6, e nas informações institucionais registradas na identificação deste documento.
+O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.7, e nas informações institucionais registradas na identificação deste documento.
 
 A interlocução de negócio está atribuída ao Prof. Marcelo Ponte, Supervisor de Apoio Docente, por meio dos contatos institucionais informados.
 
@@ -1449,7 +1429,7 @@ Antes da aprovação da linha de base, deverão ser realizadas as seguintes ativ
 -   [ ] Validar os requisitos funcionais com a DRI e demais áreas responsáveis.
 -   [ ] Confirmar os atores e seus níveis de acesso.
 -   [ ] Identificar o representante da Direção da DRI responsável pela aprovação formal.
--   [ ] Detalhar os 13 casos de uso ativos da matriz 5.1.
+-   [ ] Detalhar os 12 casos de uso ativos da matriz 5.1.
 -   [ ] Validar critérios metodológicos dos indicadores, sem reintroduzir RF-04.
 -   [ ] Homologar os indicadores e suas fórmulas.
 -   [ ] Definir as regras de negócio.
@@ -1485,7 +1465,7 @@ O Prof. Marcelo Ponte atua como interlocutor de negócio e contato indicado para
 
 **FIM DO DOCUMENTO**
 
-**SRS-SerCiente — Versão 0.5**
+**SRS-SerCiente — Versão 0.6**
 
 **Data: 28/11/2026**
 
