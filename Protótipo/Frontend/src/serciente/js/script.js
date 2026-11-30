@@ -730,6 +730,8 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') setNav(false);
 });
 
+// Inicia com o menu expandido
+setNav(true);
 
 let opp = [];
 let oppDados = null, oppErro = false, oppCarregando = false;
