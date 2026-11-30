@@ -11,7 +11,7 @@ for (const [, href] of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) 
     if (!href.startsWith('https:')) assert(fs.existsSync(path.join(root, href)), href);
 }
 const registros = JSON.parse(fs.readFileSync(path.join(root,'data/oportunidades.json'),'utf8'));
-function ambiente(perfil, storage = new Map()) {
+function ambiente(perfil, storage = new Map(), dados = {}) {
     const nodes = new Map();
     const timers = new Map();
     let timerId = 0;
@@ -22,7 +22,7 @@ function ambiente(perfil, storage = new Map()) {
     const sandbox = vm.createContext({console, URL, Intl, Date, setTimeout:(fn,delay)=>{const id=++timerId;timers.set(id,{fn,delay});return id;}, clearTimeout:id=>timers.delete(id),
         location:{hash:'#perfil='+perfil}, document:{querySelector:s=>s.startsWith('#coleta-') ? null : el(s),querySelectorAll:()=>[],body:{classList:{remove(){},toggle(){},contains(){return false}}},addEventListener(){}},
         localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
-        fetch:async url=>{assert.equal(url,'data/oportunidades.json');return {ok:true,json:async()=>registros};}});
+        fetch:async url=>{if(url==='data/oportunidades.json')return {ok:true,json:async()=>registros};if(Object.hasOwn(dados,url))return {ok:true,json:async()=>dados[url]};return {ok:false,status:404};}});
     const run = code=>vm.runInContext(code,sandbox);
     scripts.forEach(src=>vm.runInContext(fs.readFileSync(path.join(root,src),'utf8'),sandbox,{filename:src}));
     const concluirColetas = () => {
@@ -76,6 +76,18 @@ function ambiente(perfil, storage = new Map()) {
     gestor.run('limparFiltrosPublicacoesCurriculo()');
     assert.match(gestor.el('#mn').innerHTML,/Telemedicina no Nordeste/);
     console.log('OK: consulta unificada, seleção, filtros, dados ausentes e restrição demonstrativa.');
+    // Dados de teste independentes, não publicados no catálogo.
+    const curriculos={curriculos:[{id:1,nome:'Docente fictício',fonte:'Lattes simulado',formacao:[],producoes:[]},{id:5,nome:'Docente teste A',fonte:'Lattes (representação autorizada)',formacao:[{nivel:'Doutorado',instituicao:'Instituição teste',pais:'Portugal'}],producoes:[]},{id:6,nome:'Docente teste B',fonte:'Lattes (representação autorizada)',formacao:[],producoes:[]}]};
+    const producoes=Array.from({length:13},(_,i)=>({id:'https://openalex.org/W'+(i+1),titulo:'Publicação teste '+(i+1),tipo:'Artigo',ano:2025,linkOriginal:'https://example.org/artigo',linkAberto:'https://example.org/texto.pdf',acessoAberto:true,autores:[{nome:'Autor teste',instituicoes:[{nome:'Instituição teste',pais:'PT'}]}]}));
+    const oa={fonte:'OpenAlex',docentes:[{idDocente:1,estado:'nao_habilitado',producoes:[]},{idDocente:5,estado:'sucesso',producoes},{idDocente:6,estado:'inconclusivo',producoes:[]}]};
+    const fixtures={'data/curriculos.json':curriculos,'data/openalex.json':oa};
+    const ext=ambiente(2,new Map(),fixtures);await new Promise(setImmediate);
+    ext.run('sd=5;go()');assert.match(ext.el('#mn').innerHTML,/Docente teste A/);assert.match(ext.el('#mn').innerHTML,/13 de 13/);assert.match(ext.el('#mn').innerHTML,/Versão de acesso aberto/);assert.match(ext.el('#mn').innerHTML,/Portugal/);assert.doesNotMatch(ext.el('#mn').innerHTML,/Publicação teste 13</);
+    ext.run('filtroOpenAlex.pagina=2');assert.match(ext.run('resultadosOpenAlex()'),/Publicação teste 13/);
+    ext.run("filtroOpenAlex.busca='inexistente'");assert.match(ext.run('resultadosOpenAlex()'),/Nenhuma produção disponível/);
+    ext.run('sd=6;limparOpenAlex()');assert.match(ext.el('#mn').innerHTML,/Identificação inconclusiva/);assert.doesNotMatch(ext.el('#mn').innerHTML,/Publicação teste 1</);
+    const extDoc=ambiente(1,new Map(),fixtures);await new Promise(setImmediate);assert.doesNotMatch(extDoc.el('#mn').innerHTML,/Docente teste A|Publicação teste/);
+    console.log('OK: catálogo OpenAlex, JSON curricular, paginação, filtros, identificação inconclusiva e perfis.');
     const a=ambiente(5);
     for(const n of [0,-1,1.5,Infinity,NaN]) assert.equal(a.run(`intervaloValido(${n})`),false);
     assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:[]})"),false);

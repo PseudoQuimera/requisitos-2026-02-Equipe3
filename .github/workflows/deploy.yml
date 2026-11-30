@@ -17,6 +17,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     environment:
       name: github-pages
@@ -37,8 +38,30 @@ jobs:
       - name: Validar processamento curricular
         run: node --test "Protótipo/scripts/processar-curriculos.test.mjs"
 
-      - name: Gerar JSON curricular para publicação
-        run: node "Protótipo/scripts/processar-curriculos.mjs" "Protótipo/Frontend/src/serciente/data/curriculos.json"
+      - name: Validar coletor OpenAlex
+        run: node --test "Protótipo/scripts/coletar-openalex.test.mjs"
+
+      - name: Gerar JSON curricular para coleta
+        run: node "Protótipo/scripts/processar-curriculos.mjs" "$RUNNER_TEMP/curriculos.json"
+
+      - name: Coletar produções científicas no OpenAlex
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node "Protótipo/scripts/coletar-openalex.mjs" "$RUNNER_TEMP/curriculos.json" "Protótipo/Frontend/src/serciente/data/openalex.json" "$RUNNER_TEMP/revisao-openalex.json"
+
+      - name: Gerar JSON curricular público (sem identificadores de busca)
+        run: node "Protótipo/scripts/publicar-curriculos.mjs" "$RUNNER_TEMP/curriculos.json" "Protótipo/Frontend/src/serciente/data/curriculos.json"
+
+      - name: Disponibilizar relatório de identificação para revisão
+        uses: actions/upload-artifact@v6
+        with:
+          name: revisao-openalex
+          path: ${{ runner.temp }}/revisao-openalex.json
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Validar regressão do protótipo
+        run: node "Protótipo/tests/serciente.test.cjs"
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

@@ -52,7 +52,9 @@ function producoes(root) {
 }
 export function normalizarCurriculo(xml, docente, catalogo) {
     const root = xmlTree(xml);
-    exigir(attr(root, 'SISTEMA-ORIGEM-XML') === 'SERCIENTE-SIMULADO', 'Somente XML sintético autorizado neste protótipo');
+    const real = docente.dadosSinteticos === false;
+    exigir(real ? docente.publicacaoAutorizada === true && attr(root,'SISTEMA-ORIGEM-XML') === 'SERCIENTE-DERIVADO-AUTORIZADO' : attr(root,'SISTEMA-ORIGEM-XML') === 'SERCIENTE-SIMULADO', 'Origem curricular ou autorização inválida');
+    const fonte = real ? 'Lattes (representação autorizada)' : 'Lattes simulado';
     exigir(attr(root,'NUMERO-IDENTIFICADOR') === docente.idCurriculo, 'Vínculo curricular inválido');
     const geral = filho(root,'DADOS-GERAIS');
     exigir(attr(geral,'NOME-COMPLETO') === docente.nome, 'Nome curricular divergente do cadastro');
@@ -69,18 +71,21 @@ export function normalizarCurriculo(xml, docente, catalogo) {
     // O rótulo Doutora/Doutor/Mestra vem do cadastro; não atribuímos gênero pelo XML.
     const rotulos = { 'Doutorado': ['Doutor','Doutora','Doutorado'], 'Mestrado': ['Mestre','Mestra','Mestrado'] };
     const confirmada = maior ? (rotulos[maior.nivel]?.includes(docente.titulacao) ? docente.titulacao : maior.nivel) : null;
-    return { id: docente.id, nome: docente.nome, area: area ?? text(docente.area), titulacao: confirmada ?? text(docente.titulacao),
-        origemTitulacao: maior ? fonte : (text(docente.titulacao) ? 'Cadastro institucional simulado' : null), fonte, formacao, producoes: producoes(root) };
+    return { id: docente.id, nome: docente.nome, dadosSinteticos: !real,
+        nomesBibliograficos: (attr(geral,'NOME-EM-CITACOES-BIBLIOGRAFICAS') ?? '').split(';').map(s=>s.trim()).filter(Boolean),
+        consultaOpenAlex: real && docente.consultaOpenAlex === true,
+        ...(real && docente.consultaOpenAlex === true ? {openalexId: text(docente.openalexId), orcid: text(docente.orcid)} : {}), area: area ?? text(docente.area), titulacao: confirmada ?? text(docente.titulacao),
+        origemTitulacao: maior ? fonte : (text(docente.titulacao) ? (real ? 'Cadastro institucional autorizado' : 'Cadastro institucional simulado') : null), fonte, formacao, producoes: producoes(root).map(p=>({...p,fonte})) };
 }
 export async function processar(diretorio) {
     const ler = nome => readFile(path.join(diretorio,nome),'utf8');
     const cadastro = JSON.parse(await ler('docentes.json'));
     const catalogo = JSON.parse(await ler('instituicoes.json'));
-    exigir(cadastro.dadosSinteticos === true && Array.isArray(cadastro.docentes) && cadastro.docentes.length > 0, 'Cadastro sintético inválido');
+    exigir(typeof cadastro.dadosSinteticos === 'boolean' && Array.isArray(cadastro.docentes) && cadastro.docentes.length > 0, 'Cadastro sintético inválido');
     exigir(catalogo && typeof catalogo === 'object' && !Array.isArray(catalogo), 'Catálogo inválido');
     const docentes = new Map(); const ids = new Set();
     for (const d of cadastro.docentes) {
-        exigir(Number.isSafeInteger(d.id) && d.id > 0 && text(d.nome) && /^DEMO-\d+$/.test(d.idCurriculo) && !docentes.has(d.idCurriculo) && !ids.has(d.id), 'Docente inválido ou duplicado');
+        exigir(Number.isSafeInteger(d.id) && d.id > 0 && text(d.nome) && (d.dadosSinteticos === false ? cadastro.dadosSinteticos === false && d.publicacaoAutorizada === true && /^REAL-\d+$/.test(d.idCurriculo) : /^DEMO-\d+$/.test(d.idCurriculo)) && !docentes.has(d.idCurriculo) && !ids.has(d.id), 'Docente inválido ou duplicado');
         docentes.set(d.idCurriculo,d); ids.add(d.id);
     }
     const curriculos = [];
@@ -90,7 +95,7 @@ export async function processar(diretorio) {
         curriculos.push(normalizarCurriculo(xml,docentes.get(id),catalogo)); docentes.delete(id);
     }
     exigir(docentes.size === 0, 'Existem docentes sem XML vinculado');
-    return { versaoEsquema: '1.0', dadosSinteticos: true, curriculos: curriculos.sort((a,b) => a.id-b.id) };
+    return { versaoEsquema: '1.1', dadosSinteticos: curriculos.every(c=>c.dadosSinteticos), curriculos: curriculos.sort((a,b) => a.id-b.id) };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
     try {

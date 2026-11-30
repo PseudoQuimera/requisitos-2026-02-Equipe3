@@ -6,12 +6,12 @@ function limparFiltrosPublicacoesCurriculo() {
     go();
 }
 function renderPublicacoesCurriculo(ids) {
-    const disponiveis = ps().filter(p => ids.includes(p.d));
+    const disponiveis = publicacoesCurriculares(ids);
     const l = disponiveis.filter(p =>
         (!filtroPublicacoesCurriculo.tipo || p.tp == filtroPublicacoesCurriculo.tipo) &&
         (!filtroPublicacoesCurriculo.ano || p.a == filtroPublicacoesCurriculo.ano)
     );
-    return `<h3>Publicações científicas</h3>
+    return `<h3>Publicações científicas — currículo Lattes</h3>
     <p class="sub">Colaborações limitadas aos metadados das produções. Ausência de dados não implica ausência de colaboração.</p>
     <div class="row">
         <label>Tipo
@@ -23,17 +23,16 @@ function renderPublicacoesCurriculo(ids) {
         <label>Ano
             <select onchange="filtroPublicacoesCurriculo.ano=this.value;go()">
                 <option value="">Todos</option>
-                ${opt([...new Set(ps().map(p => p.a))].sort(), filtroPublicacoesCurriculo.ano)}
+                ${opt([...new Set(disponiveis.map(p => p.a).filter(Boolean))].sort(), filtroPublicacoesCurriculo.ano)}
             </select>
         </label>
         <button class="g" onclick="limparFiltrosPublicacoesCurriculo()">Limpar filtros</button>
     </div>
     <div class="box">
         ${tb(['Título', 'Docente', 'Tipo', 'Ano', 'Periódico/editora', 'Instituições e países identificados'],
-            l.map(p => [esc(p.t), esc(dn(p.d)), esc(p.tp), esc(p.a),
+            l.map(p => [esc(p.t), esc(p.docente||dn(p.d)), esc(p.tp), esc(p.a),
                 p.v ? esc(p.v) : '<span class="tag w">ausente</span>',
-                C.filter(c => c[4] === 'P'+p.id && c[0] === p.d)
-                    .map(c => esc(c[1])+' — '+esc(c[2])).join('; ') || 'Metadados indisponíveis']),
+                (dadosCurriculares ? (p.afiliacoes||[]).map(a=>esc(typeof a==='string'?a:JSON.stringify(a))).join('; ') : C.filter(c => c[4] === 'P'+p.id && c[0] === p.d).map(c => esc(c[1])+' — '+esc(c[2])).join('; ')) || 'Metadados indisponíveis']),
             disponiveis.length ? 'Nenhuma publicação corresponde aos filtros.' : 'Nenhuma publicação disponível na fonte.')}
     </div>`;
 }

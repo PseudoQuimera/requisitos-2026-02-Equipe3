@@ -36,3 +36,11 @@ test('rejeita XML inválido, DOCTYPE e vínculo divergente',()=>{
         assert.throws(()=>normalizarCurriculo(x,cadastro.docentes[0],{}));
     }
 });
+test('representação real exige autorização e origem distinta; extrai nomes bibliográficos',()=>{
+    const x=xml.replace('SERCIENTE-SIMULADO','SERCIENTE-DERIVADO-AUTORIZADO').replace('DEMO-01','REAL-05');
+    const d={...cadastro.docentes[0],id:5,idCurriculo:'REAL-05',dadosSinteticos:false,consultaOpenAlex:true};
+    assert.throws(()=>normalizarCurriculo(x,d,{}));
+    const c=normalizarCurriculo(x,{...d,publicacaoAutorizada:true},{});
+    assert.equal(c.dadosSinteticos,false);assert.equal(c.consultaOpenAlex,true);assert.deepEqual(c.nomesBibliograficos,['LIMA, A. B.']);
+    assert.equal(c.producoes[0].fonte,'Lattes (representação autorizada)');
+});

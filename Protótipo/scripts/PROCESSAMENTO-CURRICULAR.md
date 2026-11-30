@@ -23,3 +23,7 @@ Raiz: `versaoEsquema`, `dadosSinteticos`, `curriculos`. Cada currículo contém 
 ## Limites e testes
 
 A suíte `processar-curriculos.test.mjs` é executada antes da geração. Verifica os registros existentes, os campos ausentes, a origem da titulação, o catálogo, o vínculo e a rejeição de XML inválido e DOCTYPE. O ambiente de preparação não conseguiu acessar o npm; a nova suíte e a geração ainda precisam ser executadas no Actions. A sintaxe dos dois scripts foi verificada e a suíte de regressão existente do frontend passou sem alterações. Não é uma implementação completa do esquema Lattes nem da integração institucional.
+
+## Ampliação OpenAlex
+
+Consulte [INTEGRACAO-OPENALEX.md](INTEGRACAO-OPENALEX.md) para o contrato v1.1, a publicação do JSON e a preparação dos currículos reais autorizados. Esta ampliação não modifica o SRS nem o RF-04.

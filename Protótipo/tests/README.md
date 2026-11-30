@@ -69,3 +69,7 @@ Não há workflow automatizado de testes no snapshot. Os workflows de coleta e d
 - [Documentação do protótipo](../SerCiente%20-%20Prot%C3%B3tipo%20naveg%C3%A1vel.md) — roteiro de demonstração e limitações.
 - [Relatório de organização por CDU e configuração das coletas](../../Doc/Relatorios/2026-11-29/04-organizacao-por-cdu-configuracao-coleta.md) — evolução das versões 1.4 e 1.5 e testes históricos.
 - [Matriz de rastreabilidade](../../Doc/Matriz_de_Rastreabilidade.md) — relacionamentos entre requisitos e casos de uso; revisão posterior prevista.
+
+## Ampliação OpenAlex (30/11/2026)
+
+A suíte foi ampliada para verificar o carregamento dos dois JSONs, cards, filtros, paginação e identificação inconclusiva. Consulte [integração OpenAlex](../scripts/INTEGRACAO-OPENALEX.md) para evidências e limitações da nova execução. Os registros históricos acima referem-se à versão anterior.

@@ -1,4 +1,4 @@
-name: Processar currículos sintéticos
+name: Processar currículos
 on:
   workflow_dispatch:
 permissions:
@@ -18,10 +18,12 @@ jobs:
         run: node --test "Protótipo/scripts/processar-curriculos.test.mjs"
       - name: Gerar JSON curricular
         run: node "Protótipo/scripts/processar-curriculos.mjs" "$RUNNER_TEMP/curriculos.json"
+      - name: Remover identificadores de busca do JSON de revisão
+        run: node "Protótipo/scripts/publicar-curriculos.mjs" "$RUNNER_TEMP/curriculos.json" "$RUNNER_TEMP/curriculos-publico.json"
       - name: Disponibilizar JSON para revisão
         uses: actions/upload-artifact@v6
         with:
-          name: curriculos-sinteticos
-          path: ${{ runner.temp }}/curriculos.json
+          name: curriculos-revisao
+          path: ${{ runner.temp }}/curriculos-publico.json
           if-no-files-found: error
           retention-days: 7

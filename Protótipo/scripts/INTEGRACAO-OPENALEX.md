@@ -1,0 +1,44 @@
+# Integração OpenAlex — preparação do protótipo
+
+Implementação técnica de 30/11/2026. O RF-04 permanece fora do escopo. Nenhuma mudança nos requisitos formais ou diagramas UML foi realizada. Os demais CDUs continuam com seus dados demonstrativos; os indicadores e relatórios ainda não usam o novo catálogo.
+
+## Publicação
+
+1. Copie as alterações do ZIP para o repositório existente, mantendo a pasta `.git` local. Não substitua a configuração do GitHub. Os nomes com acentos foram restaurados conforme os caminhos dos workflows.
+2. Confira se `OPENALEX_API_KEY` existe em Settings → Secrets and variables → Actions. Não inclua a chave em arquivos, URLs públicas ou logs.
+3. Envie as alterações à branch `main`. O workflow **Publicar protótipo SerCiente** roda no push ou por `workflow_dispatch`. Ele instala as dependências, executa as suítes curricular, OpenAlex e frontend, gera os dois JSONs, disponibiliza o relatório de revisão e publica o GitHub Pages. Os JSONs são gerados no runner, não precisam ser commitados.
+4. Após o primeiro deploy, acesse a aba Currículo e produção científica no perfil gestor. Os quatro docentes fictícios devem permanecer sem consulta externa; nenhuma chamada à API será efetuada para eles. O catálogo externo deve informar que a consulta não está habilitada.
+
+## Inclusão de cada docente real — próxima etapa
+
+Somente após autorização explícita para publicação **em repositório e site potencialmente públicos**. O login/perfis do protótipo são simulados; não constituem controle de acesso real. Não comitar o currículo integral original ou informações privadas. Use uma representação XML derivada, com apenas dados aprovados. O XML é compatível com o subconjunto já suportado pelo processador, não uma exportação oficial do CNPq. Não use DTD/DOCTYPE.
+
+- Alterar `dadosSinteticos` na raiz de `fontes/curriculos/docentes.json` para `false` (base mista).
+- Adicionar um registro com `id` numérico único (por exemplo, 5 ou 6), `idCurriculo` no padrão `REAL-05`, `nome`, `area`, `titulacao`, `dadosSinteticos: false`, `publicacaoAutorizada: true`, `consultaOpenAlex: true`. Os quatro registros DEMO permanecem como estão. Não inventar dados. O campo `openalexId` é opcional; `orcid` é opcional e somente deve ser preenchido quando verificado.
+- Adicionar XML com raiz `CURRICULO-VITAE`, `SISTEMA-ORIGEM-XML="SERCIENTE-DERIVADO-AUTORIZADO"`, `NUMERO-IDENTIFICADOR="REAL-05"`; `DADOS-GERAIS` com nome exato do cadastro e `NOME-EM-CITACOES-BIBLIOGRAFICAS` (variações separadas por ponto e vírgula). Os demais elementos seguem os exemplos existentes. Sequências de produção devem ser únicas dentro do currículo.
+- Sem ORCID confirmado ou ID revisado, o coletor busca nome completo e variantes (até 100 resultados por busca, compara tokens normalizados). Um nome igual, mesmo único, não basta para identificar um autor. O relatório `revisao-openalex` do Actions lista candidatos exatos e indica se a busca foi limitada. Revise publicações, afiliações e identidade; só então registre o `openalexId` confirmado no cadastro. O relatório é um artefato do repositório (não é publicado no Pages, mas não é garantia de confidencialidade em repositório público). Não contém chave. Pode conter metadados públicos de candidatos. Reexecute o deploy após a confirmação.
+- Um ORCID confirmado no cadastro permite vinculação automática quando a API retorna um único registro correspondente. O ID revisado manualmente tem prioridade; se também houver ORCID, deve coincidir.
+- Para o segundo docente, não forçar falha: se houver identificação inconclusiva, ausência de resultados ou erro de coleta, o catálogo apresenta o estado correspondente; caso contrário, usar os testes simulados para demonstrar os fluxos alternativos.
+
+## Dados e comportamento
+
+`curriculos.json`: contrato curricular v1.1, retrocompatível nos campos existentes, permite distinguir dados sintéticos e autorizados. O JSON público omite os nomes bibliográficos e identificadores de busca. `openalex.json`: fonte, versão, lista de docentes (id institucional, estado, data UTC de coleta, identificador externo quando confirmado e produções). Cada produção contém ID OpenAlex, título, tipo, ano, veículo, DOI quando existente, idioma, links, status de acesso aberto e autores com afiliações estruturadas e originais. Campos ausentes permanecem nulos ou vazios. Não classifica internacionalização nem interpreta coautoria como parceria formal.
+
+A consulta utiliza `authors` com `search` ou filtro ORCID, `authors/{id}` para ID revisado, e `works?filter=authorships.author.id:A...&corpus=all&per_page=100&cursor=*`, seguindo `next_cursor`. Sem filtro por tipo ou ano. O corpus ampliado inclui registros de qualidade desigual; partes não tradicionais e obras retiradas continuam excluídas pelas configurações padrão da API. A coleta abrange os registros que a API retorna para o autor confirmado, não uma garantia de cobertura total da carreira. Deduplicação por ID OpenAlex dentro do docente; na visão Todos, uma mesma produção pode aparecer para vários docentes. Não há deduplicação entre Lattes e OpenAlex: as fontes são apresentadas separadamente. A API pode limitar afiliações/autorias e desambiguar incorretamente. A busca por nomes não é exaustiva; se limitada ou inconclusiva, exige revisão. O coletor rejeita URLs inseguras, usa timeout e até 3 tentativas para erros de rede, HTTP 429 ou 5xx. Uma falha de paginação descarta o lote parcial; a publicação informa a falha, sem retenção automática do catálogo anterior. Não há coleta agendada nesta etapa, apenas deploy manual ou push.
+
+A interface reutiliza as classes dos cards do EURAXESS, permite buscar título/autor/veículo, filtrar por tipo e ano e paginar 12 registros. O catálogo distingue `nao_habilitado`, `nao_localizado`, `inconclusivo`, `sem_producoes`, `falha` e `sucesso`. O currículo segue disponível mesmo quando a coleta externa falha. Sem JSON curricular, a tela indica explicitamente que está exibindo os dados demonstrativos locais. Os perfis simulados de docente e gestor permanecem; novos docentes aparecem na seleção do gestor. Não são criadas contas de login reais. Não são baixados ou hospedados textos integrais: apenas links externos. Licenças dos textos são independentes das licenças dos metadados.
+
+## Testes
+
+Na raiz, com Node.js:
+
+```bash
+npm install --prefix "Protótipo/scripts" --ignore-scripts --no-audit --no-fund
+node --test "Protótipo/scripts/processar-curriculos.test.mjs"
+node --test "Protótipo/scripts/coletar-openalex.test.mjs"
+node "Protótipo/tests/serciente.test.cjs"
+```
+
+Resultado desta preparação: 9 testes do coletor passaram com respostas simuladas, e a suíte de regressão de frontend passou, incluindo leitura dos JSONs, cards, paginação e cenário inconclusivo. A suíte curricular não pôde ser executada localmente porque o registry npm não resolveu DNS (EAI_AGAIN); a verificação sintática foi realizada e o workflow exige os testes curriculares antes de publicar. A conexão real autenticada e a aparência em navegador ainda não foram validadas. Não há registros reais nem autorização presumida neste ZIP.
+
+Referências: [API](https://help.openalex.org/api/), [paginação](https://help.openalex.org/api/paging/), [corpus](https://help.openalex.org/data/works/corpus/), [filtros](https://help.openalex.org/api/filtering/).
