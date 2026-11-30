@@ -6,12 +6,13 @@ import { processar, normalizarCurriculo } from './processar-curriculos.mjs';
 const pasta = fileURLToPath(new URL('./fontes/curriculos/',import.meta.url));
 const dados = await processar(pasta);
 const [ana,carlos,beatriz,rafael] = dados.curriculos;
+const ficticios = dados.curriculos.filter(c=>c.dadosSinteticos);
 const cadastro = JSON.parse(await readFile(new URL('./fontes/curriculos/docentes.json',import.meta.url),'utf8'));
 const xml = await readFile(new URL('./fontes/curriculos/01-ana-beatriz-lima.xml',import.meta.url),'utf8');
-test('quatro currículos, quatro formações e sete produções; vínculos e sequências preservados',()=>{
-    assert.equal(dados.dadosSinteticos,true); assert.deepEqual(dados.curriculos.map(c=>c.id),[1,2,3,4]);
-    assert.equal(dados.curriculos.flatMap(c=>c.formacao).length,4);
-    assert.deepEqual(dados.curriculos.flatMap(c=>c.producoes.map(p=>p.id)).sort((a,b)=>a-b),[1,2,3,4,5,6,7]);
+test('quatro currículos fictícios, quatro formações e sete produções preservados',()=>{
+    assert.equal(dados.dadosSinteticos,false); assert.deepEqual(ficticios.map(c=>c.id),[1,2,3,4]);
+    assert.equal(ficticios.flatMap(c=>c.formacao).length,4);
+    assert.deepEqual(ficticios.flatMap(c=>c.producoes.map(p=>p.id)).sort((a,b)=>a-b),[1,2,3,4,5,6,7]);
     assert.deepEqual(ana.formacao.map(f=>[f.nivel,f.pais]),[['Doutorado','Portugal'],['Mestrado','Brasil']]);
     assert.equal(carlos.formacao[0].instituicao,'TU München'); assert.equal(beatriz.titulacao,'Mestra');
 });
@@ -43,4 +44,21 @@ test('representação real exige autorização e origem distinta; extrai nomes b
     const c=normalizarCurriculo(x,{...d,publicacaoAutorizada:true},{});
     assert.equal(c.dadosSinteticos,false);assert.equal(c.consultaOpenAlex,true);assert.deepEqual(c.nomesBibliograficos,['LIMA, A. B.']);
     assert.equal(c.producoes[0].fonte,'Lattes (representação autorizada)');
+});
+
+test('currículo real autorizado de Marcelo: vínculo, formação, produções e ausência de identificadores verificados',()=>{
+    const c=dados.curriculos.find(c=>c.id===6);
+    assert.equal(c.nome,'Marcelo Bezerra de Alcântara');
+    assert.equal(c.dadosSinteticos,false); assert.equal(c.consultaOpenAlex,true);
+    assert.deepEqual(c.nomesBibliograficos,['ALCANTARA, M. B.']);
+    assert.equal(c.orcid,null); assert.equal(c.openalexId,null);
+    assert.equal(c.titulacao,'Mestre'); assert.equal(c.formacao.length,2);
+    assert.equal(c.formacao[0].instituicao,'UFC'); assert.equal(c.formacao[0].pais,'Brasil');
+    assert.equal(c.formacao[1].instituicao,null);
+    assert.equal(c.producoes.length,9);
+    assert.equal(c.producoes.filter(p=>p.tipo==='Artigo'&&p.natureza==='RESUMO').length,3);
+    assert.equal(c.producoes.filter(p=>p.tipo==='Trabalho em evento').length,6);
+    assert.ok(c.producoes.every(p=>p.doi===null));
+    assert.equal(dados.curriculos.flatMap(c=>c.formacao).length,6);
+    assert.equal(dados.curriculos.flatMap(c=>c.producoes).length,16);
 });

@@ -7,7 +7,7 @@ Implementação técnica de 30/11/2026. O RF-04 permanece fora do escopo. Nenhum
 1. Copie as alterações do ZIP para o repositório existente, mantendo a pasta `.git` local. Não substitua a configuração do GitHub. Os nomes com acentos foram restaurados conforme os caminhos dos workflows.
 2. Confira se `OPENALEX_API_KEY` existe em Settings → Secrets and variables → Actions. Não inclua a chave em arquivos, URLs públicas ou logs.
 3. Envie as alterações à branch `main`. O workflow **Publicar protótipo SerCiente** roda no push ou por `workflow_dispatch`. Ele instala as dependências, executa as suítes curricular, OpenAlex e frontend, gera os dois JSONs, disponibiliza o relatório de revisão e publica o GitHub Pages. Os JSONs são gerados no runner, não precisam ser commitados.
-4. Após o primeiro deploy, acesse a aba Currículo e produção científica no perfil gestor. Os quatro docentes fictícios devem permanecer sem consulta externa; nenhuma chamada à API será efetuada para eles. O catálogo externo deve informar que a consulta não está habilitada.
+4. Após o primeiro deploy, acesse a aba Currículo e produção científica no perfil gestor. Os quatro docentes fictícios devem permanecer sem consulta externa. Marcelo (REAL-06), autorizado, tem consulta habilitada; sem ID ou ORCID confirmado, a primeira execução pesquisa candidatos e gera relatório para revisão.
 
 ## Inclusão de cada docente real — próxima etapa
 
@@ -42,3 +42,9 @@ node "Protótipo/tests/serciente.test.cjs"
 Resultado desta preparação: 9 testes do coletor passaram com respostas simuladas, e a suíte de regressão de frontend passou, incluindo leitura dos JSONs, cards, paginação e cenário inconclusivo. A suíte curricular não pôde ser executada localmente porque o registry npm não resolveu DNS (EAI_AGAIN); a verificação sintática foi realizada e o workflow exige os testes curriculares antes de publicar. A conexão real autenticada e a aparência em navegador ainda não foram validadas. Não há registros reais nem autorização presumida neste ZIP.
 
 Referências: [API](https://help.openalex.org/api/), [paginação](https://help.openalex.org/api/paging/), [corpus](https://help.openalex.org/data/works/corpus/), [filtros](https://help.openalex.org/api/filtering/).
+
+## Atualização: primeiro currículo autorizado (30/11/2026)
+
+Marcelo Bezerra de Alcântara (REAL-06) foi incorporado após confirmação de autorização pelo responsável pelo protótipo. Gabriel permanece fora da base. Esperam-se 5 currículos, 6 formações e 16 produções curriculares (9 do docente real). O XML deriva da página curricular institucional, não de exportação oficial. A instituição de graduação, ORCID e DOI permanecem ausentes; não há ID OpenAlex confirmado. O atributo opcional natureza da produção é preservado no JSON; os três artigos com natureza RESUMO são rotulados como Artigo (resumo). Os demais CDUs permanecem demonstrativos.
+
+Execute o deploy e baixe o artefato revisao-openalex. Para Marcelo (idDocente 6), examine candidatos, ou estado nao_localizado/inconclusivo/falha; não atribua ID sem evidências suficientes. Se uma identidade for confirmada, adicione openalexId ao registro REAL-06 e execute novamente. Nenhuma falha foi induzida para demonstração.

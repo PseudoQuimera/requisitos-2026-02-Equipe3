@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Representação derivada do currículo institucional. Publicação autorizada, conforme confirmação do responsável pelo protótipo em 30/11/2026. Não é exportação oficial do Lattes. -->
+<!-- Fonte: https://www2.unifor.br/controle_pesquisa/pesquisarprofessor.do?actionParameter=prepareUpdate&cdPesquisador=704595683&p_tp_ambiente=2&p_tp_apresentacao=1&p_tp_chamada=1 -->
+<CURRICULO-VITAE SISTEMA-ORIGEM-XML="SERCIENTE-DERIVADO-AUTORIZADO" NUMERO-IDENTIFICADOR="REAL-06" DATA-ATUALIZACAO="26062026">
+  <DADOS-GERAIS NOME-COMPLETO="Marcelo Bezerra de Alcântara" NOME-EM-CITACOES-BIBLIOGRAFICAS="ALCANTARA, M. B.">
+    <FORMACAO-ACADEMICA-TITULACAO>
+      <MESTRADO NOME-INSTITUICAO="UFC" NOME-CURSO="Ciências da Computação" STATUS-DO-CURSO="CONCLUIDO" ANO-DE-INICIO="1997" ANO-DE-CONCLUSAO="2000"/>
+      <GRADUACAO NOME-CURSO="Bacharelado Em Computação" ANO-DE-INICIO="1993" ANO-DE-CONCLUSAO="1996"/>
+    </FORMACAO-ACADEMICA-TITULACAO>
+  </DADOS-GERAIS>
+  <PRODUCAO-BIBLIOGRAFICA>
+    <TRABALHOS-EM-EVENTOS>
+      <TRABALHO-EM-EVENTOS SEQUENCIA-PRODUCAO="1">
+        <DADOS-BASICOS-DO-TRABALHO TITULO-DO-TRABALHO="Web e Banco de Dados" ANO-DO-TRABALHO="1999" PAIS-DO-EVENTO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="Curso de Férias do Instituto do Softeware do Ceará" CLASSIFICACAO-DO-EVENTO="Nacional"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="CASTRO, J. M." NOME-PARA-CITACAO="CASTRO, J. M."/>
+      </TRABALHO-EM-EVENTOS>
+      <TRABALHO-EM-EVENTOS SEQUENCIA-PRODUCAO="2">
+        <DADOS-BASICOS-DO-TRABALHO TITULO-DO-TRABALHO="Montagem e configuração de Redes ATM" ANO-DO-TRABALHO="1999" PAIS-DO-EVENTO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="Workshop Cearense de Redes de Alta Velocidade"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+      </TRABALHO-EM-EVENTOS>
+      <TRABALHO-EM-EVENTOS SEQUENCIA-PRODUCAO="3">
+        <DADOS-BASICOS-DO-TRABALHO TITULO-DO-TRABALHO="Minicurso de montagem e configuração de Redes Alta Velocidade" ANO-DO-TRABALHO="2000" PAIS-DO-EVENTO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="III Simpósio Brasileiro de Redes de Computadores" CLASSIFICACAO-DO-EVENTO="Nacional"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="SOUZA, J. N." NOME-PARA-CITACAO="SOUZA, J. N."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="VASCONCELOS, M. A. F." NOME-PARA-CITACAO="VASCONCELOS, M. A. F."/>
+      </TRABALHO-EM-EVENTOS>
+      <TRABALHO-EM-EVENTOS SEQUENCIA-PRODUCAO="4">
+        <DADOS-BASICOS-DO-TRABALHO TITULO-DO-TRABALHO="IMPLEMENTAÇÃO DE UM AMBIENTE INTEGRADO PARA GESTÃO DE PROJETOS" ANO-DO-TRABALHO="2006" PAIS-DO-EVENTO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="Congresso SERPRO 2006" CLASSIFICACAO-DO-EVENTO="Nacional"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+      </TRABALHO-EM-EVENTOS>
+      <TRABALHO-EM-EVENTOS SEQUENCIA-PRODUCAO="5">
+        <DADOS-BASICOS-DO-TRABALHO TITULO-DO-TRABALHO="Geocodificação e Sistema de Informação Geográfica" ANO-DO-TRABALHO="2006" PAIS-DO-EVENTO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="Iniciação Cientifica da Faculdade 7 de Setembro" CLASSIFICACAO-DO-EVENTO="Local"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Maia, Evertonildo" NOME-PARA-CITACAO="Maia, Evertonildo"/>
+      </TRABALHO-EM-EVENTOS>
+      <TRABALHO-EM-EVENTOS SEQUENCIA-PRODUCAO="6">
+        <DADOS-BASICOS-DO-TRABALHO TITULO-DO-TRABALHO="Especificação de Caso de Uso através de Diagrama de Atividades" ANO-DO-TRABALHO="2008" PAIS-DO-EVENTO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-TRABALHO NOME-DO-EVENTO="Congresso SERPRO" CLASSIFICACAO-DO-EVENTO="Nacional"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+      </TRABALHO-EM-EVENTOS>
+    </TRABALHOS-EM-EVENTOS>
+    <ARTIGOS-PUBLICADOS>
+      <ARTIGO-PUBLICADO SEQUENCIA-PRODUCAO="7">
+        <DADOS-BASICOS-DO-ARTIGO TITULO-DO-ARTIGO="Adaptações do Algoritmo de Dijkstra para variações do problema de caminho mínimo" ANO-DO-ARTIGO="1994" NATUREZA="RESUMO" PAIS-DE-PUBLICACAO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-ARTIGO TITULO-DO-PERIODICO-OU-REVISTA="XIII Encontro Universitário de Iniciação à Pesquisa e do II Encontro de Pós Graduação"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="LINHARES, A. C." NOME-PARA-CITACAO="LINHARES, A. C."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="MARINHO, F. G." NOME-PARA-CITACAO="MARINHO, F. G."/>
+      </ARTIGO-PUBLICADO>
+      <ARTIGO-PUBLICADO SEQUENCIA-PRODUCAO="8">
+        <DADOS-BASICOS-DO-ARTIGO TITULO-DO-ARTIGO="Implementações do Algoritmo de Dijkstra para variações do problema de caminho mínimo" ANO-DO-ARTIGO="1995" NATUREZA="RESUMO" PAIS-DE-PUBLICACAO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-ARTIGO TITULO-DO-PERIODICO-OU-REVISTA="XIV Encontro Universitário de Iniciação à Pesquisa e do III Encontro de Pós Graduação"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="LINHARES, A. C." NOME-PARA-CITACAO="LINHARES, A. C."/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="MARINHO, F. G." NOME-PARA-CITACAO="MARINHO, F. G."/>
+      </ARTIGO-PUBLICADO>
+      <ARTIGO-PUBLICADO SEQUENCIA-PRODUCAO="9">
+        <DADOS-BASICOS-DO-ARTIGO TITULO-DO-ARTIGO="Modificações do Algoritmo de Caminho Mínimo Devido a Dijkstra" ANO-DO-ARTIGO="1996" NATUREZA="RESUMO" PAIS-DE-PUBLICACAO="Brasil" IDIOMA="Português"/>
+        <DETALHAMENTO-DO-ARTIGO TITULO-DO-PERIODICO-OU-REVISTA="XV Encontro Universitário de Iniciação à Pesquisa e do IV Encontro de Pós Graduação"/>
+        <AUTORES NOME-COMPLETO-DO-AUTOR="Marcelo Bezerra de Alcântara" NOME-PARA-CITACAO="ALCANTARA, M. B."/>
+      </ARTIGO-PUBLICADO>
+    </ARTIGOS-PUBLICADOS>
+  </PRODUCAO-BIBLIOGRAFICA>
+</CURRICULO-VITAE>

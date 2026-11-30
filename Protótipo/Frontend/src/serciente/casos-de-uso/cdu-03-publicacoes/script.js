@@ -30,7 +30,7 @@ function renderPublicacoesCurriculo(ids) {
     </div>
     <div class="box">
         ${tb(['Título', 'Docente', 'Tipo', 'Ano', 'Periódico/editora', 'Instituições e países identificados'],
-            l.map(p => [esc(p.t), esc(p.docente||dn(p.d)), esc(p.tp), esc(p.a),
+            l.map(p => [esc(p.t), esc(p.docente||dn(p.d)), esc(p.tp)+(p.natureza?.toUpperCase()==='RESUMO'?' (resumo)':''), esc(p.a),
                 p.v ? esc(p.v) : '<span class="tag w">ausente</span>',
                 (dadosCurriculares ? (p.afiliacoes||[]).map(a=>esc(typeof a==='string'?a:JSON.stringify(a))).join('; ') : C.filter(c => c[4] === 'P'+p.id && c[0] === p.d).map(c => esc(c[1])+' — '+esc(c[2])).join('; ')) || 'Metadados indisponíveis']),
             disponiveis.length ? 'Nenhuma publicação corresponde aos filtros.' : 'Nenhuma publicação disponível na fonte.')}

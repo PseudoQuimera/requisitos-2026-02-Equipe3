@@ -1,6 +1,6 @@
 {
-  "dadosSinteticos": true,
-  "fonte": "Cadastro institucional simulado",
+  "dadosSinteticos": false,
+  "fonte": "Cadastro institucional misto (demonstrativo e autorizado)",
   "docentes": [
     {
       "id": 1,
@@ -29,6 +29,16 @@
       "nome": "Rafael Ponte",
       "area": "Medicina",
       "titulacao": "Doutor"
+    },
+    {
+      "id": 6,
+      "idCurriculo": "REAL-06",
+      "nome": "Marcelo Bezerra de Alcântara",
+      "area": "Ciência da Computação",
+      "titulacao": "Mestre",
+      "dadosSinteticos": false,
+      "publicacaoAutorizada": true,
+      "consultaOpenAlex": true
     }
   ]
 }

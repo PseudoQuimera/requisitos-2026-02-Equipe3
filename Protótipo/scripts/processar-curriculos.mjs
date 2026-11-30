@@ -41,7 +41,7 @@ function producoes(root) {
         const b = filho(n, 'DADOS-BASICOS-DO-' + t.b), d = filho(n, 'DETALHAMENTO-DO-' + t.b);
         const id = inteiro(attr(n, 'SEQUENCIA-PRODUCAO')), titulo = attr(b, t.titulo);
         exigir(id > 0 && titulo, 'Produção sem sequência ou título válido');
-        return { id, titulo, tipo: t.tipo, ano: inteiro(attr(b, t.ano)), veiculo: attr(d, t.veiculo),
+        return { id, titulo, tipo: t.tipo, natureza: attr(b, 'NATUREZA'), ano: inteiro(attr(b, t.ano)), veiculo: attr(d, t.veiculo),
             paisPublicacao: attr(b, 'PAIS-DE-PUBLICACAO'), paisEvento: attr(b, 'PAIS-DO-EVENTO'),
             abrangenciaEvento: attr(d, 'CLASSIFICACAO-DO-EVENTO'), idioma: attr(b, 'IDIOMA'), doi: attr(b, 'DOI'),
             autores: filhos(n, 'AUTORES').map(a => ({ nome: attr(a, 'NOME-COMPLETO-DO-AUTOR') })).filter(a => a.nome),

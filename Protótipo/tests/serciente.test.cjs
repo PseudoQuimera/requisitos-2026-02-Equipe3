@@ -77,12 +77,12 @@ function ambiente(perfil, storage = new Map(), dados = {}) {
     assert.match(gestor.el('#mn').innerHTML,/Telemedicina no Nordeste/);
     console.log('OK: consulta unificada, seleção, filtros, dados ausentes e restrição demonstrativa.');
     // Dados de teste independentes, não publicados no catálogo.
-    const curriculos={curriculos:[{id:1,nome:'Docente fictício',fonte:'Lattes simulado',formacao:[],producoes:[]},{id:5,nome:'Docente teste A',fonte:'Lattes (representação autorizada)',formacao:[{nivel:'Doutorado',instituicao:'Instituição teste',pais:'Portugal'}],producoes:[]},{id:6,nome:'Docente teste B',fonte:'Lattes (representação autorizada)',formacao:[],producoes:[]}]};
+    const curriculos={curriculos:[{id:1,nome:'Docente fictício',fonte:'Lattes simulado',formacao:[],producoes:[]},{id:5,nome:'Docente teste A',fonte:'Lattes (representação autorizada)',formacao:[{nivel:'Doutorado',instituicao:'Instituição teste',pais:'Portugal'}],producoes:[{id:1,titulo:'Resumo de teste',tipo:'Artigo',natureza:'RESUMO',ano:2020,afiliacoesIdentificadas:[]}]},{id:6,nome:'Docente teste B',fonte:'Lattes (representação autorizada)',formacao:[],producoes:[]}]};
     const producoes=Array.from({length:13},(_,i)=>({id:'https://openalex.org/W'+(i+1),titulo:'Publicação teste '+(i+1),tipo:'Artigo',ano:2025,linkOriginal:'https://example.org/artigo',linkAberto:'https://example.org/texto.pdf',acessoAberto:true,autores:[{nome:'Autor teste',instituicoes:[{nome:'Instituição teste',pais:'PT'}]}]}));
     const oa={fonte:'OpenAlex',docentes:[{idDocente:1,estado:'nao_habilitado',producoes:[]},{idDocente:5,estado:'sucesso',producoes},{idDocente:6,estado:'inconclusivo',producoes:[]}]};
     const fixtures={'data/curriculos.json':curriculos,'data/openalex.json':oa};
     const ext=ambiente(2,new Map(),fixtures);await new Promise(setImmediate);
-    ext.run('sd=5;go()');assert.match(ext.el('#mn').innerHTML,/Docente teste A/);assert.match(ext.el('#mn').innerHTML,/13 de 13/);assert.match(ext.el('#mn').innerHTML,/Versão de acesso aberto/);assert.match(ext.el('#mn').innerHTML,/Portugal/);assert.doesNotMatch(ext.el('#mn').innerHTML,/Publicação teste 13</);
+    ext.run('sd=5;go()');assert.match(ext.el('#mn').innerHTML,/Docente teste A/);assert.match(ext.el('#mn').innerHTML,/Artigo \(resumo\)/);assert.match(ext.el('#mn').innerHTML,/13 de 13/);assert.match(ext.el('#mn').innerHTML,/Versão de acesso aberto/);assert.match(ext.el('#mn').innerHTML,/Portugal/);assert.doesNotMatch(ext.el('#mn').innerHTML,/Publicação teste 13</);
     ext.run('filtroOpenAlex.pagina=2');assert.match(ext.run('resultadosOpenAlex()'),/Publicação teste 13/);
     ext.run("filtroOpenAlex.busca='inexistente'");assert.match(ext.run('resultadosOpenAlex()'),/Nenhuma produção disponível/);
     ext.run('sd=6;limparOpenAlex()');assert.match(ext.el('#mn').innerHTML,/Identificação inconclusiva/);assert.doesNotMatch(ext.el('#mn').innerHTML,/Publicação teste 1</);

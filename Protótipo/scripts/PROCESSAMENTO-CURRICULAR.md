@@ -1,5 +1,7 @@
 # Processamento curricular — implementação parcial
 
+> Registro histórico da primeira versão sintética. Para a execução atual, consulte INTEGRACAO-OPENALEX.md (contrato v1.1, base mista, 5 currículos, 6 formações e 16 produções). O workflow atual de revisão chama-se Processar currículos e produz curriculos-revisao; o deploy publica os JSONs após os testes.
+
 O workflow `curriculos.yml` executa em Node.js 24 pelo GitHub Actions. As entradas são os XMLs e os dois JSONs sintéticos já versionados em `scripts/fontes/curriculos/`. Não há acesso ao CNPq, scraping ou coleta de dados reais. O parser SAXES 6.0.0 verifica a boa formação XML e rejeita DOCTYPE. Não valida o XSD oficial do Lattes.
 
 ## Execução no GitHub

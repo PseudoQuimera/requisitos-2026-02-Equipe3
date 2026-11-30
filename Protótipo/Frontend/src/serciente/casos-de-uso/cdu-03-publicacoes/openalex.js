@@ -22,7 +22,7 @@ function docentesCurriculares() {
 }
 function publicacoesCurriculares(ids) {
     if(!dadosCurriculares) return ps().filter(p=>ids.includes(p.d));
-    return dadosCurriculares.curriculos.filter(c=>ids.includes(c.id)&&(cur===2||c.id===1)).flatMap(c=>c.producoes.map(p=>({id:p.id,d:c.id,t:p.titulo,tp:p.tipo,a:p.ano,v:p.veiculo,afiliacoes:p.afiliacoesIdentificadas,fonte:p.fonte,docente:c.nome,autores:p.autores,doi:p.doi})));
+    return dadosCurriculares.curriculos.filter(c=>ids.includes(c.id)&&(cur===2||c.id===1)).flatMap(c=>c.producoes.map(p=>({id:p.id,d:c.id,t:p.titulo,tp:p.tipo,natureza:p.natureza,a:p.ano,v:p.veiculo,afiliacoes:p.afiliacoesIdentificadas,fonte:p.fonte,docente:c.nome,autores:p.autores,doi:p.doi})));
 }
 function linkCientifico(v) {try {const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password ? u.href : null;}catch{return null;}}
 function ancoraCientifica(v,rotulo) {const u=linkCientifico(v);return u?`<a class="opp-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(rotulo)} ↗</a>`:'';}
