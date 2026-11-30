@@ -1,5 +1,5 @@
 # SerCiente — roteiro preliminar de fala
-Equipe 03 · 2026.2 · duração sugerida: 9min30s (incluindo transições)
+Equipe 03 · 2026.2 · duração sugerida: 9min45s (incluindo transições)
 
 As falas entre aspas identificadas como originais foram fornecidas pelo apresentador. As demais são sugestões provisórias. O roteiro acompanha os oito tópicos do HTML.
 
@@ -26,32 +26,45 @@ Fala sugerida: “Um dos requisitos é obter os currículos por meio de uma inte
 ### 04 — XML (complemento das premissas)
 [Avançar para o slide XML e, se necessário, rolar até os blocos de formação e produção bibliográfica.] Mostrar o formato de referência usado no protótipo. Trata-se de representação derivada do currículo institucional, não de exportação oficial do Lattes. Explicar brevemente que o tratamento do XML será abordado no tópico 05. Usar parte dos 50s previstos para as premissas.
 
-## 05 — Abrangência, funcionalidades e automações (4min10s, incluindo demonstração)
-[Slide introdutório — cerca de 20s.] Introduzir o que a aplicação abrange: currículo e produção científica, oportunidades internacionais e apoio à gestão. As automações sustentam essas consultas. O administrador é um apêndice.
+## 05 — Abrangência, funcionalidades e automações (cerca de 4min30s, incluindo demonstração)
 
-### 05 — Currículo e produção científica (40s)
-[No iframe, perfil Gestor, selecionar Marcelo Dias Ponte ou Átila Girão de Oliveira. Mostrar formação e produção bibliográfica oriunda do XML.]
-Fala sugerida: “Aqui a gente já consegue ver as informações que foram tratadas a partir do XML, separadas por docente.” Não afirmar que a integração institucional para obtenção do XML existe.
+### 05 — Da produção científica à atuação internacional (15s)
+Introduzir os três eixos: currículos e produção científica, oportunidades internacionais e relatórios. As automações sustentam essas consultas; o administrador é um apêndice.
 
-### 05 — Produção científica — fonte externa (50s)
-[No iframe, selecionar Átila Girão de Oliveira; rolar até “Produção científica — fonte externa”. Mostrar uma publicação, filtros, afiliações ou link original. Se houver tempo, alternar para Marcelo Dias Ponte.]
-Fala sugerida: “Além do que vem do currículo, a gente tem uma fonte externa, o OpenAlex. A gente consegue buscar as produções e exibir os dados de cada publicação.”
-Os dois docentes foram indicados pelo apresentador como exemplos com produções externas. O ZIP contém os respectivos XMLs autorizados e habilitação de consulta. O JSON publicado não foi acessível nesta revisão; conferir a presença das obras e o estado da coleta antes do pitch. Não inventar contagens nem afirmar que a identificação de todos os docentes funciona. Afiliação não comprova convênio; acesso ao texto depende da fonte original. As duas fontes são exibidas separadamente, sem deduplicação consolidada.
+### 05 — Proposta de integração ao AVA (15s)
+Fala sugerida: “A ideia é que o SerCiente fique dentro do próprio AVA, num ambiente que os professores já usam. A gente pensou em colocar uma aba ali pra facilitar o acesso. No protótipo, a gente simulou como seria isso.” A autenticação e a integração institucionais reais não estão implementadas.
 
-### 05 — Oportunidades internacionais (35s)
-[No iframe, perfil Docente, clicar em Oportunidades internacionais no menu lateral. Mostrar a busca ou um filtro e um programa.] Explicar que o catálogo é coletado do EURAXESS. Os programas não são necessariamente vagas abertas.
+### 05 — Acesso ao AVA / SerCiente no AVA (20s, dois slides)
+[Mostrar o login simulado e os acessos de teste. Avançar para o ambiente Minhas Disciplinas, já autenticado como Gestor. Apontar a aba SerCiente na navegação. Avançar para a aba já aberta.] O pitch automatiza as transições da demonstração; a simulação original continua interativa. Não utilizar credenciais reais.
 
-### 05 — Relatórios (35s)
-[No iframe, perfil Gestor, clicar em Relatórios. Demonstrar um filtro e, se oportuno, a exportação CSV.] Realização parcial do CDU-11, conforme Relatório 6. Não prometer funcionalidades ausentes.
+### 05 — Currículo e produção científica (20s)
+[O slide abre o CDU-01/03 no perfil Gestor, com Marcelo Bezerra de Alcântara selecionado. Mostrar formação e produção bibliográfica; rolar se necessário.] “Aqui a gente já consegue ver as informações que foram tratadas a partir do XML, separadas por docente.”
 
-### 05 — Suporte administrativo (25s)
-[No iframe, perfil Administrador, mostrar brevemente Usuários e permissões ou Periodicidade das coletas.] Retomar a fala original do momento 03: é um apêndice. Controles demonstrativos, sem acionamento dos workflows reais e sem autenticação institucional implementada.
+### 05 — Tratamento do XML (15s)
+[Apontar o fluxo XML → extração e normalização → curriculos.json → SerCiente.] No projeto, o processamento é feito em Node.js com SAXES. Relembrar que a integração institucional para obtenção dos XMLs não foi implementada.
 
-### 05 — Fontes de dados e automações (45s)
-[Apontar as três linhas e o fluxo para JSON.] Fala sugerida: “A gente trabalhou essas três fontes de formas diferentes. No currículo, a gente trata o XML e converte os dados em JSON. No OpenAlex, a gente usa a própria API pra identificar o autor e recuperar as publicações. Já no EURAXESS, a gente faz web scraping da página permitida, extraindo as informações do HTML. Esses processos rodam pelo GitHub Actions, e o frontend lê os arquivos JSON.”
-Detalhes de apoio: currículo com Node.js e SAXES; OpenAlex com identificação por evidências curriculares (nome e obras, títulos/anos ou DOI) e coleta paginada; EURAXESS com Node.js e Cheerio, apenas /jobs. Workflows sem periodicidade configurada; deploy em push na main ou disparo manual. Não declarar integração institucional nem validação de todos os casos reais.
+### 05 — Produção científica — fonte externa (30s, dois slides)
+[Primeiro Átila Girão de Oliveira; depois Marcelo Dias Ponte. O pitch seleciona os docentes e posiciona a tela na seção OpenAlex.] Mostrar uma publicação, filtros, afiliações ou link original quando o catálogo carregar. “Além do que vem do currículo, a gente tem uma fonte externa, o OpenAlex.” Os exemplos foram indicados pelo apresentador; o ZIP contém os XMLs autorizados e a habilitação das consultas. A presença das obras publicadas não foi confirmada nesta revisão. Se o catálogo não carregar, utilizar o botão Importar openalex.json com o arquivo real publicado pelo projeto ou explicar o fluxo sem inventar resultados.
 
-**Operação da demonstração:** as telas são iframes da aplicação publicada. O perfil é selecionado pela URL; os casos de uso e o docente são selecionados manualmente, pois o código atual não oferece navegação direta por URL para eles. Se a página não carregar, tentar “Abrir protótipo” e conferir a conexão/publicação. Depois de interagir no iframe, clicar nas setas do rodapé do pitch para avançar. Não depender de teclas capturadas pelo iframe. Se os novos dados externos estiverem indisponíveis, explicar o fluxo e não substituir por dados fictícios.
+### 05 — Coleta OpenAlex (20s)
+[Apontar o fluxo identificação → API REST → JSON → SerCiente.] Identificação por evidências curriculares (nome, obras, títulos/anos ou DOI), coleta de metadados e links. O navegador lê o JSON; não consulta diretamente a API. A cobertura pode ser incompleta; afiliação não comprova convênio. As fontes permanecem separadas.
+
+### 05 — Oportunidades internacionais (20s)
+[CDU-08 abre automaticamente no perfil Gestor. Mostrar busca, filtros e um programa.] Também disponível ao docente.
+
+### 05 — Coleta EURAXESS (15s)
+[Apontar o fluxo /jobs → extração do HTML → oportunidades.json → SerCiente.] Web scraping com Node.js e Cheerio na página permitida, respeitando restrições. Catálogo de programas não equivale a vagas abertas.
+
+### 05 — Relatórios / Geração de relatórios (35s, dois slides)
+[CDU-11 abre automaticamente no perfil Gestor; mostrar um filtro e, se oportuno, exportação CSV. Avançar para o fluxo dados → filtros e consolidação → CSV.] Realização parcial, conforme Relatório 6. A geração no frontend não é coleta externa.
+
+### 05 — Suporte administrativo / Configuração das coletas (25s, dois slides)
+[O pitch passa automaticamente ao perfil Administrador, CDU-17, e depois CDU-20.] Retomar a fala do momento 03: “...eu botei mais como apêndice...” Mostrar usuários e periodicidade. Controles demonstrativos; não acionam os workflows reais.
+
+### 05 — Execução das automações (20s)
+[Apontar GitHub Actions → arquivos JSON → GitHub Pages.] Workflows independentes; a interface não configura a periodicidade real. O deploy ocorre em push na main ou disparo manual.
+
+**Operação da demonstração:** usar as setas do pitch para avançar; o iframe compartilhado utiliza as telas originais do frontend do ZIP, incorporadas ao HTML com uma ponte de navegação específica do pitch. Não exige alterar nem publicar JS no repositório. Os currículos são normalizados a partir dos XMLs do ZIP usando as regras do processador adaptadas ao DOMParser do navegador; o catálogo EURAXESS é o do ZIP. O OpenAlex tenta carregar o JSON público do GitHub Pages e permite importar manualmente um JSON real se necessário. Não foram fabricados dados externos. O link “Abrir AVA publicado” abre a versão remota para comparação. O teste visual no ambiente de trabalho foi impedido pelo bloqueio do navegador; conferir a navegação e as obras externas no navegador da apresentação. Os outros tópicos continuam com sua numeração original.
 
 ## 06 — Engenharia de requisitos, evolução e GitHub (1min35s)
 [Mostrar o repositório; navegar por Doc, CDUs, UML, issues e milestones, conforme o tempo.]
@@ -65,7 +78,7 @@ Ajuste técnico para a última frase: o GitHub Pages hospeda o protótipo e o Gi
 Evitar afirmar que todas as issues estão fechadas ou que todo o backlog está documentado: README registra ausência de backlog em documento separado.
 
 ## 07 — Benefícios e impacto (55s)
-O benefício principal é conseguir acompanhar a produção científica e oportunidades internacionais mais facilmente. A integração futura ao AVA poderia tornar o acesso ainda mais conveniente, por estar mais próximo da rotina dos docentes. Não declarar benefícios medidos ou integração realizada.
+O benefício principal é conseguir acompanhar a produção científica e oportunidades internacionais mais facilmente. O protótipo já demonstra como seria o acesso pela aba SerCiente no AVA simulado. Uma integração real ao AVA poderia tornar o acesso ainda mais conveniente, por estar mais próximo da rotina dos docentes. Não declarar benefícios medidos ou integração institucional realizada.
 
 ## 08 — Encerramento (15s)
 Agradecer e deixar o repositório acessível.
