@@ -16,12 +16,14 @@
 | Responsável pela elaboração | Grupo 3 |
 | Responsável pela aprovação formal | Direção da DRI |
 | Nome do responsável pela aprovação | A confirmar |
-| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.7 — proposta de consolidação |
+| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.8 — consolidação da visão e delimitação do protótipo |
 | Referencial de especificação | IEEE 830-1998 e ISO/IEC/IEEE 29148:2011 |
 | Processo de ciclo de vida | ISO/IEC 12207 |
-| Versão do SRS | 0.6 |
-| Data | 28/11/2026 |
-| Situação | Rascunho consolidado para revisão e validação; não aprovado institucionalmente |
+| Versão do SRS | 0.7 |
+| Protótipo de referência | v1.5 — Sprint 3 / M3 |
+| Data de referência técnica | 29/11/2026 |
+| Data da revisão | 30/11/2026 |
+| Situação | Rascunho consolidado para revisão acadêmica e validação; não aprovado institucionalmente |
 
 * * *
 
@@ -35,9 +37,9 @@
 | 08/11/2026 | 0.2 | Atualização da identificação institucional, definição da DRI como área solicitante, inclusão do interlocutor de negócio, atualização dos contatos e correção da responsabilidade pela aprovação formal. Revisão da governança, do gerenciamento de mudanças e da consistência geral do documento. | Grupo 3 |
 | 25/11/2026 | 0.3 | Consolidação das decisões M01–M07; atualização da rastreabilidade RF/CDU; proposta preliminar de atores, níveis de acesso e critérios de aceitação; registro explícito das pendências institucionais. | Grupo 3 |
 | 28/11/2026 | 0.4 | Delimitação das permissões do AT-02 como consulta, acompanhamento e relatórios; remoção de associações a operações de cadastro, classificação, registro e configuração/manutenção; preservação dos IDs dos requisitos. | Grupo 3 |
-
 | 28/11/2026 | 0.5 | Consolidação do escopo inicial, atores, automações, permissões e rastreabilidade. | Grupo 3 — revisão acadêmica |
 | 28/11/2026 | 0.6 | Incorporação de RF-06 ao RF-03 e redução de abrangência. | Grupo 3 — revisão acadêmica |
+| 30/11/2026 | 0.7 | Revisão integral com base na VD 1.8 e no protótipo 1.5; separação entre escopo, realização e verificação; atualização de interfaces, dados, integrações, restrições, indicadores, rastreabilidade e artefatos; preservação dos requisitos e decisões anteriores. | Proposta de revisão para o Grupo 3 |
 
 ## Convenção de versionamento
 
@@ -115,7 +117,7 @@ O documento deverá servir como referência para:
 -   Acompanhamento da evolução dos requisitos.
 -   Verificação da conformidade do software com as necessidades institucionais aprovadas.
 
-A elaboração desta versão é conduzida pelo Grupo 3, considerando a Visão da Demanda (VD) do SerCiente, versão 1.1, e as informações institucionais apresentadas na identificação deste documento.
+A elaboração desta versão é conduzida pelo Grupo 3, considerando a Visão da Demanda (VD) do SerCiente, versão 1.8, e as informações institucionais apresentadas na identificação deste documento.
 
 Os requisitos aqui apresentados possuem caráter preliminar e deverão ser discutidos e validados com os representantes da DRI e demais áreas institucionais envolvidas.
 
@@ -130,6 +132,12 @@ O escopo inicial acadêmico contempla RF-01, RF-02, RF-03, RF-07, RF-08, RF-10, 
 O SerCiente não terá como objetivo substituir a Plataforma Lattes, as bases oficiais de publicações científicas ou os sistemas acadêmicos institucionais.
 
 A obtenção automática de informações dependerá da disponibilidade de mecanismos autorizados de integração, da viabilidade técnica e da aprovação institucional.
+
+### Delimitação da entrega acadêmica
+
+O escopo inicial acima descreve o **sistema pretendido**, e não uma declaração de implementação integral. O protótipo v1.5 é uma demonstração navegável estática, com AVA e login fictícios, três perfis humanos e dez telas de CDU; os CDUs 18 e 19 representam processos, não telas independentes. A única alimentação real externa identificada na implementação é a coleta parcial de programas do EURAXESS, independente da configuração administrativa demonstrativa. A conclusão da implementação do protótipo no escopo acadêmico não implica homologação institucional nem conclusão dos requisitos de produção.
+
+A M1 abrange elicitação, requisitos, backlog e UML inicial; a M2, SRS, consistência, UML atualizado, wireframes e protótipo navegável; a M3, apresentação e demonstração do projeto. A revisão documental é posterior ao marco de referência de 29/11/2026 e não comprova entrega tempestiva, aprovação ou encerramento de issues.
 
 ### 1.2.1 Objetivos do sistema
 
@@ -190,6 +198,15 @@ Qualquer ampliação desses limites deverá ser submetida à análise de impacto
 | IND | Indicador. |
 | INT | Requisito de Integração. |
 | TBD | To Be Determined — informação ainda a determinar. |
+| AVA | Ambiente Virtual de Aprendizagem; sua representação no protótipo é fictícia. |
+| EURAXESS | Fonte externa de programas e iniciativas internacionais consultada pelo coletor. |
+| JSON | Formato de intercâmbio de dados; utilizado no catálogo estático e na serialização das preferências locais. |
+| LocalStorage | Armazenamento do navegador associado à origem; não é persistência central nem configuração do GitHub. |
+| Workflow | Fluxo de execução definido no GitHub Actions. |
+| Agendamento periódico | Disparo de um processo em intervalos configurados; distinto de execução automatizada sob demanda. |
+| Simulação | Representação interativa de comportamento, sem realizar a operação externa correspondente. |
+| Snapshot | Conjunto de dados registrado em determinado momento; não garante vigência atual. |
+| robots.txt | Arquivo de diretivas para rastreamento automatizado; não constitui licença de reprodução ou reutilização. |
 
 ## 1.4 Referências
 
@@ -198,9 +215,13 @@ Qualquer ampliação desses limites deverá ser submetida à análise de impacto
 | REF-01 | IEEE Std 830-1998 — IEEE Recommended Practice for Software Requirements Specifications. |
 | REF-02 | ISO/IEC 12207 — Software Life Cycle Processes. |
 | REF-03 | ISO/IEC/IEEE 29148:2011 — Systems and Software Engineering: Life Cycle Processes — Requirements Engineering. |
-| REF-04 | Visão da Demanda — Gestão da Produção Científica e Internacionalização Docente (SerCiente), versão 1.7, 28/11/2026. |
+| REF-04 | [Visão da Demanda — SerCiente](Vis%C3%A3o%20de%20Demanda.md), versão 1.8, 30/11/2026; versão 1.7 de 28/11/2026 preservada no histórico. |
 | REF-05 | Documento de propostas de projetos de sistemas — Internacionalização e ENADE, semestre 2026.2, Eixo I, proposta 2. |
 | REF-06 | Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD). |
+
+**Referências complementares da revisão:** [Relatório Inicial de Levantamento de Informações do Projeto v0.1](Relatorios/Relat%C3%B3rio%20Inicial%20de%20Levantamento%20de%20Informa%C3%A7%C3%B5es%20do%20Projeto.md), [relatórios técnicos](Relatorios/), relatório de transferência de conhecimento técnico e acadêmico v1.5 (29/11/2026, fornecido à equipe para esta revisão), código e testes do protótipo, Descrição das Entregas da disciplina e repositório LAPIS como referência complementar. As fontes do EURAXESS são indicadas na seção 3.8.
+
+**Nota bibliográfica:** mantém-se a referência ISO/IEC/IEEE 29148:2011 utilizada na linha de base acadêmica. O levantamento inicial cita a edição de 2018; a diferença de edição fica registrada, sem declarar equivalência entre versões, atualização normativa obrigatória ou conformidade certificada. A definição da edição a adotar deverá seguir a orientação da disciplina. A estrutura IEEE 830 é mantida conforme a exigência de M2.
 
 ## 1.5 Organização do documento
 
@@ -329,6 +350,20 @@ Como proposta inicial, considera-se:
 
 Tecnologias, sistemas operacionais, navegadores homologados e infraestrutura permanecem como informações a determinar.
 
+### 2.4.1 Ambiente efetivamente utilizado no protótipo v1.5
+
+| Elemento | Implementação e limite |
+|---|---|
+| Navegador | HTML, CSS e JavaScript; AVA/login demonstrativos e página única SerCiente com módulos por CDU e recursos compartilhados. |
+| Dados de demonstração | Objetos e arrays JavaScript, estado em memória; não há banco de dados institucional. |
+| Preferências de coleta | LocalStorage na mesma origem/navegador, sem sincronização, identidade autenticada ou acesso pelo runner. |
+| Catálogo de oportunidades | JSON versionado, consultado por HTTP pelo CDU-08; não há API própria. |
+| Extração externa | Node.js 24 no workflow e Cheerio 1.1.2; execução em runner temporário do GitHub Actions. |
+| Publicação | GitHub Pages, raiz `Protótipo/Frontend/src`; caminho de publicação condicional pós-coleta implementado, ainda sem validação completa. |
+| Testes | Suíte Node.js offline com mocks; não equivale a teste em navegador ou à homologação do ambiente institucional. |
+
+Não há backend Java, servidor de aplicação permanente, banco de dados dedicado, API de configuração, autenticação institucional ou agendador periódico implementados. As propostas de arquitetura registradas em relatórios anteriores permanecem como histórico, não como descrição vigente. A execução local do catálogo requer servidor HTTP (não apenas abertura por `file://`).
+
 ## 2.5 Restrições de projeto
 
 As restrições de projeto estabelecem condições que deverão ser observadas durante a concepção, o desenvolvimento e a implantação do SerCiente.
@@ -350,6 +385,8 @@ As restrições deverão ser consideradas na definição da arquitetura, das int
 -   Os critérios de internacionalização e indicadores serão definidos com as áreas responsáveis.
 -   As definições institucionais deverão ser registradas antes da aprovação da linha de base dos requisitos.
 
+As premissas acima dizem respeito ao sistema pretendido; sua realização não foi homologada. As menções P-03 (metodologia dos indicadores) e P-05 (autorização/viabilidade das integrações) nas telas do protótipo são referências legadas, sem numeração correspondente explícita nesta versão do SRS. O conteúdo está tratado nas premissas, em RF-10/RNF-14 e em RPD-02/RPD-03/INT-01 a INT-08. Não se atribuem novos identificadores a essas premissas sem recuperar sua origem histórica.
+
 ### 2.6.2 Dependências
 
 -   Disponibilidade de informações curriculares.
@@ -361,6 +398,8 @@ As restrições deverão ser consideradas na definição da arquitetura, das int
 -   Disponibilidade de infraestrutura institucional.
 -   Validação das necessidades pela DRI.
 -   Aprovação formal pela Direção da DRI.
+
+Para o protótipo v1.5, a disponibilidade do catálogo depende do JSON publicado; novas extrações dependem da estrutura HTML, disponibilidade e condições de acesso do EURAXESS e da execução autorizada no GitHub. A reutilização do conteúdo permanece sem confirmação formal. A disponibilidade de Erasmus+ e DAAD como fontes reais não foi verificada.
 
 ## 2.7 Distribuição e priorização dos requisitos
 
@@ -391,7 +430,7 @@ Cada requisito deverá possuir:
 -   Critério de aceitação ou verificação.
 -   Situação de validação.
 
-A expressão "O sistema deverá" representa uma capacidade esperada, sujeita à aprovação dos interessados.
+A expressão "O sistema deverá" representa uma capacidade esperada, sujeita à aprovação dos interessados. As tabelas e observações de realização do protótipo são descritivas e não alteram automaticamente o requisito pretendido. Distinguem-se situação de escopo (inicial, futuro, excluído, suspenso, incorporado ou governança pendente), realização (demonstrativa, parcial ou não implementada), verificação (inspeção, teste offline, relato anterior ou pendente) e validação (acadêmica ou institucional). A aprovação institucional permanece pendente.
 
 ## 3.1 INTERFACES EXTERNAS
 
@@ -470,6 +509,8 @@ As integrações deverão utilizar mecanismos de comunicação autorizados e doc
 Verificação: inspeção dos contratos e testes de integração.
 
 Os protocolos, formatos e mecanismos de autenticação ainda deverão ser definidos.
+
+**Cobertura das interfaces no protótipo:** RI-01 a RI-05 são representadas por login fictício, menus por perfil, consultas, filtros, mensagens e indicadores provisórios. RI-06 a RI-08 não possuem integração real. RI-09 e RI-11 possuem realização técnica parcial: o coletor obtém HTML por HTTPS de `/jobs` e o CDU-08 lê JSON do próprio site; não há consulta direta ao EURAXESS no navegador. RI-10 permanece pendente de teste nos dispositivos e navegadores homologados. A cobertura não substitui os critérios de verificação acima.
 
 * * *
 
@@ -565,8 +606,6 @@ AT-01 consulta somente informações próprias; AT-02 consulta institucionalment
 
 **Origem:** NEC-03 / F-04.
 
-**Situação:** Excluído.
-
 
 #### RF-05 — Consultar histórico da produção científica
 
@@ -636,8 +675,6 @@ Consultar editais, chamadas, mobilidade, prazos e disponibilidade fornecidos por
 **Situação:** Excluído. Identificador histórico preservado; sem atores ativos, implementação ou aceitação na versão inicial.
 
 **Origem:** NEC-09 / F-09.
-
-**Situação:** Excluído.
 
 
 ### 3.2.5 Módulo M05 — Indicadores e Relatórios
@@ -739,8 +776,6 @@ Cada versão deverá possuir, no mínimo:
 **Situação:** Suspenso. Identificador histórico preservado; sem atores ativos, implementação ou aceitação na versão inicial. A identificação de possíveis duplicidades permanece em RF-18 e RF-19.
 
 **Origem:** NEC-07 / F-14.
-
-**Situação:** Suspenso.
 
 
 #### RF-15 — Registrar origem e atualização dos dados
@@ -846,7 +881,7 @@ Coletar e atualizar editais, chamadas, programas de mobilidade, prazos e disponi
 
 **Origem:** NEC-09, NEC-07.
 
-**Critério de aceitação:** Com fonte autorizada, executar atualização independente, refletir dados fornecidos, sinalizar possíveis duplicidades e registrar resultado ou falha.
+**Critério de aceitação:** Com fonte autorizada, executar atualização independente na periodicidade definida em RF-20, refletir dados fornecidos, sinalizar possíveis duplicidades e registrar resultado ou falha.
 
 **Verificação:** Teste funcional e inspeção.
 
@@ -862,11 +897,50 @@ Permitir ao AT-05 configurar independentemente a periodicidade de RF-18 e RF-19,
 
 **Origem:** NEC-07.
 
-**Critério de aceitação:** Alterar a periodicidade de um processo sem alterar a do outro; impedir configuração por AT-01 e AT-02.
+**Critério de aceitação:** Alterar a periodicidade de um processo sem alterar a do outro, verificar que a execução real respeita a configuração autorizada e impedir configuração por AT-01 e AT-02.
 
 **Verificação:** Teste funcional e inspeção.
 
 **Situação:** Escopo inicial; validação institucional pendente.
+
+### 3.2.9 Situação de realização dos requisitos no protótipo v1.5
+
+As descrições a seguir registram a cobertura técnica observada, sem modificar a situação de escopo ou aprovação dos requisitos da seção 3.2. Os critérios de aceitação do sistema pretendido não são substituídos pelos testes do protótipo.
+
+| RF / CDU | Realização | Comportamento observado e lacunas |
+|---|---|---|
+| RF-01 / CDU-01 | Demonstrativa | Consulta de dados curriculares fictícios; AT-01 vê dados próprios do perfil de exemplo e AT-02 seleciona docentes de exemplo. Sem integração institucional. |
+| RF-02 / CDU-01 | Demonstrativa | Consulta de formação, titulação, instituições e países fictícios; mantém incorporação de CDU-02. |
+| RF-03 / CDU-03 | Demonstrativa | Publicações de exemplo; filtros por docente (gestor), tipo e ano. Periódico/editora aparece como coluna, não filtro. Exibe instituições e países associados; não apresenta nomes de coautores. Ausência de metadados não implica ausência de colaboração. |
+| RF-04 / CDU-04 | Não aplicável | Excluído; identificação histórica preservada. |
+| RF-05 / CDU-05 | Não implementado como CDU próprio | Evolução futura; filtros temporais de outros CDUs não reativam o requisito. |
+| RF-06 / CDU-06 | Incorporado | Cobertura registrada em RF-03, sem implementação independente. |
+| RF-07 / CDU-07 | Demonstrativa | Missões fictícias, consulta própria ou institucional; sem registro/manutenção. Origem e responsável institucional pendentes. |
+| RF-08 / CDU-08 | Parcial, dados reais | Catálogo EURAXESS em JSON; busca por título, descrição e país, filtros por país/região e grupo, paginação de 12 registros, links de origem e estados de carregamento/erro. Não há filtros estruturados de área, modalidade ou prazo, nem garantia de inscrições abertas. |
+| RF-09 / CDU-09 | Não aplicável | Excluído; não há manutenção de oportunidades pela interface. |
+| RF-10 / CDU-10 | Demonstrativa | Indicadores IND-01, IND-02, IND-05, IND-06, IND-07 e IND-09 calculados sobre dados fictícios; limitações no Apêndice A. |
+| RF-11 / CDU-11 | Demonstrativa | Relatório de produções de exemplo com filtro por tipo; botão CSV apenas exibe mensagem. O cabeçalho possui seis colunas e as linhas cinco valores, omitindo instituições/países; correção de código não realizada. |
+| RF-12 / CDU-12 | Não implementado | Governança pendente. |
+| RF-13 / CDU-13 | Não implementado | Governança pendente. |
+| RF-14 / CDU-14 | Não aplicável | Suspenso; verificações de duplicidade das coletas não o reativam. |
+| RF-15 / CDU-15 | Demonstrativa na interface; metadados reais parciais fora dela | Tabela de exemplos e histórico simulado em memória. O JSON real possui fonte e data de coleta, mas não alimenta automaticamente o histórico do CDU-15. |
+| RF-16 / CDU-16 | Demonstrativa | Situação de integrações institucionais de exemplo; simulação de execução e falha. Sem consulta aos logs do GitHub ou monitoramento real. A mensagem genérica de ausência de integrações na tela não contempla o coletor externo independente. |
+| RF-17 / CDU-17 | Demonstrativa | Habilitação, perfil e ativação/desativação de usuários fictícios, com registro em memória; não modifica autenticação ou permissões reais. |
+| RF-18 / CDU-18 | Demonstrativa | Simulação de coleta científica em CDU-16/20, sem acesso a AT-07/08, sem agendamento real. |
+| RF-19 / CDU-19 | Parcial, coleta real sob demanda | Coletor EURAXESS independente, disparado manualmente via GitHub Actions; publicação condicional implementada, ainda não validada de ponta a ponta. Sem agendamento. A execução na interface é exclusivamente simulada. |
+| RF-20 / CDU-20 | Demonstrativa | Preferências independentes em horas/dias, salvas no LocalStorage; escolha de fontes de oportunidades e coleta manual simulada. Não altera a execução real nem o cron (inexistente). |
+
+#### Configuração e execução simulada (RF-18, RF-19 e RF-20)
+
+- AT-05 informa quantidade inteira positiva e unidade horas/dias para cada processo, sem periodicidade efetiva inicial. O exemplo de sete dias é apenas placeholder; o limite superior é técnico (inteiro seguro do JavaScript).
+- No CDU-19, é possível selecionar uma, várias ou todas as fontes ilustradas: EURAXESS, Erasmus+ e DAAD. Apenas EURAXESS dispõe de coletor real, independente da seleção; as duas outras não foram confirmadas como fontes autorizadas ou integradas. CDU-18 não permite seleção individual de bases.
+- A configuração só é aplicada ao estado demonstrativo após validação e sucesso de gravação local. Preferências inválidas não substituem as válidas; não há envio a servidor, Git ou workflow.
+- Após salvar, o botão **Coletar agora** no CDU-20 e **Simular execução** no CDU-16 iniciam a mesma simulação. CDU-16 oferece **Simular falha**. A interface indica carregamento indeterminado durante aproximadamente 1,8 segundo, bloqueia repetição do mesmo processo e permite execução simultânea dos dois processos. A origem é capturada no início da simulação.
+- Ao concluir, o resultado e a contagem demonstrativa de possíveis duplicidades por título normalizado são exibidos; o histórico é consultável nos CDUs 15/16. Falhas são simuladas. Não há importação, atualização do catálogo, auditoria persistente, cancelamento ou comunicação com logs reais. Estado e histórico se perdem ao recarregar, enquanto preferências válidas permanecem na mesma origem/navegador.
+
+As escolhas de interface acima são decisões de prototipação, não novas regras de negócio ou requisitos homologados. A eventual incorporação da seleção de fontes e execução manual real à especificação definitiva depende de validação e gerenciamento de mudanças. Não se cria RF ou CDU adicional nesta revisão.
+
+As especificações detalhadas dos 12 casos de uso ativos serão elaboradas em [CDUs/](CDUs/README.md), preservando os títulos, atores e associações da seção 5.1. O SRS permanece a referência dos requisitos, regras, restrições e critérios de aceitação; os CDUs detalharão seus fluxos e exceções.
 
 ## 3.3 REQUISITOS DE DADOS
 
@@ -924,6 +998,19 @@ Os atributos candidatos incluem:
 
 * * *
 
+### 3.3.6 Dados efetivamente utilizados no protótipo
+
+| Conjunto | Estrutura e limite |
+|---|---|
+| Currículos, publicações, missões, usuários e metadados de exemplo | Arrays/objetos JavaScript e estado de sessão; não correspondem a registros institucionais consultados em produção. |
+| Catálogo EURAXESS | `oportunidades.json` contém `fonte`, `coletadoEm` e `registros`; cada registro possui `titulo`, `pais` (nulo para programas europeus), `descricao`, `link`, `grupo` e `fonte`. Grupos: `nacional-regional` e `europeu`. |
+| Preferências de coleta | Chave `serciente:configuracao-coletas:v1` no LocalStorage; processos 18 e 19 inicialmente sem configuração, com `quantidade`, `unidade` e, apenas para 19, `fontes`. |
+| Histórico de execuções simuladas | Estado em memória com processo, origem, data/hora local e resultado; não contém usuário autenticado nem constitui trilha de auditoria. |
+
+O snapshot de 29/11/2026 contém 120 programas (117 nacionais/regionais e 3 europeus), não 120 vagas abertas. Seu campo `coletadoEm` contém apenas a data; o coletor escreve data/hora ISO quando executado. Não há prazo, área ou modalidade estruturados nem controle de vigência no catálogo. As descrições permanecem no idioma original.
+
+RD-01 a RD-05, RD-08 a RD-12 e RD-14/15 não possuem persistência institucional comprovada; RD-07 permanece fora do escopo inicial. RD-06 é representado pela rejeição de chaves duplicadas no coletor e por contagem simulada de títulos; RD-13 tem realização parcial nos metadados do JSON e representação demonstrativa nas telas. Os requisitos de dados pretendidos permanecem inalterados.
+
 ## 3.4 REQUISITOS DE DESEMPENHO
 
 Os valores quantitativos deverão ser definidos após levantamento da quantidade de usuários, volume de dados, infraestrutura e carga esperada.
@@ -958,6 +1045,8 @@ Verificação: análise técnica e teste de capacidade.
 
 * * *
 
+**Situação de verificação na v1.5:** não foram estabelecidos ou medidos limites institucionais de desempenho, carga, concorrência ou escalabilidade. A duração programada da simulação (1,8 s) não é métrica de tempo de coleta; o bloqueio de repetição por processo no navegador não comprova controle de concorrência multiusuário ou do runner.
+
 ## 3.5 RESTRIÇÕES DE PROJETO
 
 **RPD-01 — Não substituição de fontes oficiais:** O sistema não deverá substituir plataformas oficiais responsáveis pela manutenção de currículos e publicações científicas.
@@ -977,6 +1066,8 @@ Verificação: análise técnica e teste de capacidade.
 **Verificação:** Inspeção documental, análise técnica e testes de conformidade, conforme a natureza de cada restrição.
 
 * * *
+
+**Aplicação de RPD-01 a RPD-03 no protótipo:** a extração limita-se à página pública EURAXESS `/jobs`, sem navegação recursiva ou acesso a `/jobs/search`; não há mecanismos de contorno de autenticação, restrições ou bloqueios. As diretivas de rastreamento foram verificadas durante o desenvolvimento, mas a autorização legal de reutilização não está formalmente confirmada. Detalhamento e referências na seção 3.8. A finalidade acadêmica não dispensa a avaliação das condições legais. RPD-06 e RPD-07 não possuem homologação institucional comprovada.
 
 ## 3.6 ATRIBUTOS DE QUALIDADE
 
@@ -1080,6 +1171,25 @@ Verificação: inspeção e testes de acessibilidade.
 
 * * *
 
+### 3.6.9 Evidências de qualidade e lacunas do protótipo
+
+| Requisitos | Evidência disponível e limite |
+|---|---|
+| RNF-01 a RNF-03 | Telas, filtros, mensagens e feedback de carregamento; avaliação de usabilidade com usuários reais pendente. |
+| RNF-04 a RNF-07 | Menu e validação lógica por perfil, HTTPS do fluxo externo, token restrito ao runner; não há autorização no servidor, identidade real, auditoria durável nem teste de segurança abrangente. |
+| RNF-08 a RNF-10 | Dados acadêmicos de exemplo; política de tratamento de dados pessoais reais e conformidade institucional não validadas. |
+| RNF-11 | Validações de extração, escrita temporária seguida de renomeação do JSON, validação de preferências locais; não comprova integridade transacional central, backup ou recuperação. |
+| RNF-12 | Rejeição de duplicatas pela chave `grupo/pais/titulo` no coletor e contagem simulada por título; critérios institucionais de deduplicação pendentes. |
+| RNF-13 | Metadados reais do JSON e histórico demonstrativo em memória; rastreabilidade de produção incompleta. |
+| RNF-14 | Fórmulas demonstrativas, sem homologação; divergências detalhadas no Apêndice A. |
+| RNF-15 | Dependência do GitHub e fontes externas; SLA e monitoramento de disponibilidade não definidos. |
+| RNF-16 | Modularização por CDU e recursos compartilhados, suíte offline de regressão; não comprova ausência de defeitos ou manutenção de dados de produção. |
+| RNF-17 | Relatórios, código e documentação técnica existentes, em atualização. |
+| RNF-18 | Compatibilidade e regressão visual em navegador real pendentes. |
+| RNF-19 | Campos com rótulos, status/progresso e preferência por movimento reduzido; avaliação de acessibilidade completa pendente. |
+
+A inspeção dos mecanismos existentes não substitui os métodos de verificação de cada RNF.
+
 ## 3.7 REQUISITOS DE SEGURANÇA E PRIVACIDADE
 
 Esta seção complementa os requisitos de qualidade relacionados à proteção das informações.
@@ -1102,6 +1212,8 @@ Esta seção complementa os requisitos de qualidade relacionados à proteção d
 
 * * *
 
+**Limitações de segurança do protótipo (RSP-01 a RSP-08):** a entrada AVA e o login são fictícios, com credenciais públicas de exemplo, mensagens entre iframes e perfis selecionáveis por hash. Os controles JavaScript não impedem a manipulação do estado pelo visitante. O histórico de usuários e de coletas é volátil; preferências locais não representam dados isolados por conta autenticada. Não há autenticação institucional, RBAC no servidor, auditoria persistente, política de retenção homologada ou exportação efetiva de relatórios. Não inserir dados pessoais ou credenciais institucionais reais no protótipo público. O token de publicação é administrado no ambiente GitHub Actions, não no frontend; esse cuidado não comprova conformidade de segurança do sistema.
+
 ## 3.8 REQUISITOS DE INTEGRAÇÃO
 
 Integrações condicionadas à autorização e viabilidade técnica.
@@ -1118,6 +1230,33 @@ Integrações condicionadas à autorização e viabilidade técnica.
 | INT-08 | Registrar a data da última atualização dos dados externos. | RF-15, RF-16, RF-18, RF-19 |
 
 Verificação: testes com fontes autorizadas ou simuladas, distinguindo evidência de protótipo de integração real.
+
+### 3.8.1 Realização das integrações na v1.5
+
+| INT | Realização e lacunas |
+|---|---|
+| INT-01 | Não implementada; mecanismo institucional de acesso ao Lattes ainda não confirmado. |
+| INT-02 | Não implementada; bases científicas e autorizações a definir. |
+| INT-03 | Não implementada; vínculo indireto com RF-01 preservado, sem CDU direto. |
+| INT-04 | Parcial: coletor EURAXESS sob demanda e catálogo estático; fontes adicionais, agendamento e autorização de reutilização pendentes. |
+| INT-05 | Não implementada; login AVA é fictício. |
+| INT-06 | Resultados técnicos do coletor e artifact; interface administrativa simula resultados, sem comunicação com registros reais. |
+| INT-07 | Erros técnicos interrompem o coletor; não há monitoramento administrativo integrado. Falhas na interface são simuladas. |
+| INT-08 | Data de coleta e fonte no JSON real; histórico integrado e persistente não realizado. |
+
+### 3.8.2 Integração parcial com EURAXESS (INT-04)
+
+O coletor existente em `Protótipo/scripts/coletor.mjs` utiliza Node.js e Cheerio para extrair programas das seções nacionais/regionais e europeias da página pública. Em execução normal realiza uma requisição HTTPS, sem seguir redirecionamentos automaticamente, com timeout de 30 segundos, valida resposta HTML, seções, contagem, campos obrigatórios, links HTTP(S) sem credenciais e chaves duplicadas. Em caso de falha, interrompe a execução; somente dados validados são escritos em arquivo temporário e renomeados para o JSON de destino. Existe modo local de leitura de captura HTML. Não há retry automático, rastreamento recursivo ou deduplicação aproximada.
+
+O workflow `.github/workflows/coletor.yml` é acionado exclusivamente por `workflow_dispatch`, com `publicar=false` por padrão. O job de coleta disponibiliza um artifact para revisão. Quando `publicar=true` e a execução ocorre na `main`, o job condicional pode gravar o JSON alterado, efetuar commit/push e solicitar o workflow `deploy.yml`; não há commit ou solicitação de deploy se o JSON não mudar. A cadeia de publicação pós-coleta ainda não foi validada de ponta a ponta. O GitHub Pages hospeda arquivos estáticos; o CDU-08 carrega o JSON do próprio site, sem requisição direta à fonte. Não existe `schedule` ou cron nem ligação entre LocalStorage e Actions. Um sucesso de execução real anterior foi relatado, não reproduzido nesta revisão documental.
+
+### 3.8.3 Conformidade de acesso e condições legais (RPD-02, RPD-03, RI-09, RI-11)
+
+Conforme a análise de viabilidade de 29/11/2026 e o relatório de transferência v1.5, a coleta automatizada foi desenvolvida em conformidade com as diretivas do `robots.txt` verificadas durante o desenvolvimento. A página `/jobs` estava autorizada para rastreamento nas diretivas analisadas; os caminhos restritos, incluindo `/jobs/search`, não são utilizados pelo coletor. Não há mecanismos para contornar restrições de acesso, autenticação ou bloqueios. A extração é limitada à página pública selecionada, sem navegação recursiva. O SerCiente identifica EURAXESS como fonte e disponibiliza links para os programas originais.
+
+O protótipo possui finalidade exclusivamente acadêmica, experimental e não comercial. A equipe optou por não solicitar autorização formal de reutilização nesta etapa. **A conformidade histórica com as diretivas de rastreamento não equivale à autorização legal de reprodução e reutilização do conteúdo.** A segunda permanece sem confirmação formal; a atribuição da fonte e a finalidade acadêmica não constituem licença. O snapshot existente no repositório tampouco comprova essa autorização. Antes de habilitar novas publicações ou uso recorrente, revisar permissões de reutilização, termos, direitos, atribuição e condições de acesso; o próprio workflow condiciona a publicação a essa revisão. Não foi feita nova auditoria externa das diretivas ou dos termos nesta revisão documental.
+
+Fontes: [página EURAXESS](https://euraxess.ec.europa.eu/jobs) e [diretivas de rastreamento](https://euraxess.ec.europa.eu/robots.txt). Erasmus+ e DAAD são exemplos de interface, sem coletor ou autorização confirmada.
 
 ## 3.9 REGRAS DE NEGÓCIO
 
@@ -1137,6 +1276,8 @@ As regras a seguir representam definições necessárias para o funcionamento da
 | RN-10 | As missões internacionais deverão possuir campos e critérios de registro definidos pelas áreas responsáveis. | A definir |
 
 * * *
+
+**Observações de realização:** RN-01 e RN-02 mantêm seu caráter histórico; RN-03 não está homologada pela comparação de títulos da simulação nem pela chave técnica do coletor. RN-04 a RN-06 permanecem propostas, com indicadores de exemplo e cobertura parcial de período/origem. RN-07 depende de critérios temporais institucionais; RN-08 é demonstrada apenas por perfis fictícios; RN-09 e RN-10 aguardam definição das fontes e responsabilidades. As validações de campos e a duração do carregamento do CDU-20 não são novas regras de negócio. Nenhuma regra foi aprovada institucionalmente nesta revisão.
 
 # 4\. REQUISITOS DE VERIFICAÇÃO E VALIDAÇÃO
 
@@ -1181,8 +1322,24 @@ A aprovação formal da especificação deverá ser realizada pela Direção da 
 | RF-16 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
 | RF-17 | Teste e inspeção conforme critério de aceitação da seção 3.2; verificar limites do perfil |
 | RF-18 | Com fontes autorizadas e dados de teste, executar coleta na periodicidade configurada, registrar resultado e sinalizar possíveis duplicidades; falhas são registradas. |
-| RF-19 | Com fonte autorizada, executar atualização independente, refletir dados fornecidos, sinalizar possíveis duplicidades e registrar resultado ou falha. |
-| RF-20 | Alterar a periodicidade de um processo sem alterar a do outro; impedir configuração por AT-01 e AT-02. |
+| RF-19 | Com fonte autorizada, executar atualização independente na periodicidade definida em RF-20, refletir dados fornecidos, sinalizar possíveis duplicidades e registrar resultado ou falha. |
+| RF-20 | Alterar a periodicidade de um processo sem alterar a do outro, verificar que a execução real respeita a configuração autorizada e impedir configuração por AT-01 e AT-02. |
+
+### 4.3.1 Evidências de verificação do protótipo
+
+A matriz acima descreve a aceitação pretendida. A suíte `Protótipo/tests/serciente.test.cjs` executa scripts em ambiente Node.js com mocks de DOM, LocalStorage, fetch e temporizadores; não acessa a rede e não realiza navegação visual. O relatório de transferência registra execução bem-sucedida da versão final em Node.js v22.16.0 e checagem de sintaxe JavaScript, além da execução anterior da suíte v1.4 relatada pelo usuário. Os resultados são evidências de regressão lógica, não homologação.
+
+| RF / aspecto | Verificação disponível | Limite / próxima verificação |
+|---|---|---|
+| RF-01, RF-02, RF-03, RF-07, RF-10, RF-11, RF-17 | Associação perfil/CDU e geração de cabeçalho verificadas offline | Testar fluxos completos, campos, filtros, cálculos, exportação e permissões; dados fictícios. |
+| RF-08 | JSON local via fetch simulado, geração de cards, busca sem resultado e limpeza | Testar aparência, paginação, links, demais filtros, erro, responsividade e catálogo publicado. |
+| RF-15, RF-16, RF-18, RF-19 | Histórico demonstrativo, falha simulada, carregamento e conclusão | Não prova importação real nem monitoramento; validar publicação do coletor e rastreabilidade real separadamente. |
+| RF-20 | Rejeição de perfis indevidos, intervalos/fontes inválidos, seleção geral/parcial, independência, persistência mockada, recuperação de JSON corrompido, execução concorrente por processo e bloqueio de repetição | Testar formulários e armazenamento em navegador real, inclusive falha de gravação; aplicação a um agendador real não implementada. |
+| RNF-16 | Testes de regressão e inspeção da modularização | Expandir cobertura; não existe CI de testes na versão final. |
+
+Comando de regressão offline a partir da raiz: `node "Protótipo/tests/serciente.test.cjs"`. A suíte não requer Cheerio; a dependência pertence ao coletor. Para testar a interface localmente: `python -m http.server 8000 --directory "Protótipo/Frontend/src"` e acessar `http://localhost:8000/`.
+
+Continuam pendentes: evidência de deploy da v1.5 no Pages, teste visual completo de login e navegação, responsividade/acessibilidade, comportamento real do LocalStorage, verificação de segurança e desempenho, revisão das permissões de reutilização e validação do fluxo completo de publicação após coleta. O sucesso anterior relatado da coleta e o deploy de versão anterior não comprovam esses resultados. O plano de testes e a matriz de rastreabilidade deverão registrar evidências, versão/ambiente, resultado e limitações sem marcar aceitação institucional indevidamente.
 
 ## 4.4 Validação com os interessados
 
@@ -1245,20 +1402,22 @@ A aprovação da especificação como um todo deverá ser registrada formalmente
 | NEC-09, NEC-07 | — | RF-19 | CDU-19 | AT-10 | Inicial |
 | NEC-07 | — | RF-20 | CDU-20 | AT-05 | Inicial |
 
-CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.7. Não há renumeração dos requisitos.
+CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.8 (preservando o catálogo da 1.7). Não há renumeração dos requisitos. O [diagrama de casos de uso](UML/Diagrama%20de%20Casos%20de%20Uso.puml) existente conserva as 18 associações AT × CDU previstas; sua revisão é etapa posterior. Os 13 RFs iniciais correspondem a 12 CDUs ativos, dos quais dez possuem tela no protótipo.
 
 ## 5.2 Rastreabilidade dos requisitos não funcionais
 
 | Categoria | Requisitos | Necessidade relacionada |
 | --- | --- | --- |
-| Usabilidade | RNF-01 a RNF-03 | NEC-01 a NEC-08 |
+| Usabilidade | RNF-01 a RNF-03 | NEC-01 a NEC-09 |
 | Segurança | RNF-04 a RNF-07 | NEC-08 |
 | Privacidade | RNF-08 a RNF-10 | NEC-07 e NEC-08 |
 | Integridade | RNF-11 a RNF-14 | NEC-07 |
-| Disponibilidade | RNF-15 | NEC-01 a NEC-08 |
+| Disponibilidade | RNF-15 | NEC-01 a NEC-09 |
 | Manutenibilidade | RNF-16 e RNF-17 | NEC-07 |
-| Compatibilidade | RNF-18 | NEC-01 a NEC-08 |
-| Acessibilidade | RNF-19 | NEC-01 a NEC-08 |
+| Compatibilidade | RNF-18 | NEC-01 a NEC-09 |
+| Acessibilidade | RNF-19 | NEC-01 a NEC-09 |
+
+A inclusão de NEC-09 nas categorias transversais de usabilidade, disponibilidade, compatibilidade e acessibilidade nesta versão explicita sua aplicação à consulta de oportunidades, já presente no escopo; não cria nova necessidade. A correspondência de qualidade com requisitos específicos será aprofundada na matriz final.
 
 ## 5.3 Rastreabilidade reversa
 
@@ -1285,6 +1444,8 @@ A matriz deverá ser ampliada durante o projeto para contemplar:
 
 * * *
 
+A [matriz de rastreabilidade](Matriz_de_Rastreabilidade.md) v0.6 permanece como base histórica de correspondências. Sua revisão deverá incorporar a realização registrada na seção 3.2.9, as evidências da seção 4.3.1, os CDUs detalhados e os diagramas técnicos. A ausência de INT direto em uma linha não elimina dependências indiretas (por exemplo RF-08 depende de RF-19). Os estados de escopo, realização, verificação e validação devem ser mantidos separados.
+
 # 6\. APÊNDICES
 
 ## APÊNDICE A — Indicadores preliminares
@@ -1304,6 +1465,22 @@ Os indicadores abaixo são propostas para discussão com a DRI e demais áreas e
 | IND-09 | Cobertura e qualidade dos dados curriculares | Percentual de registros completos e atualizados. |
 
 A utilização desses indicadores dependerá da disponibilidade dos dados e da aprovação das respectivas fórmulas, critérios de inclusão e exclusão e períodos de referência.
+
+### Representação dos indicadores no CDU-10
+
+| Indicador | Demonstração na v1.5 e limite |
+|---|---|
+| IND-01 | Conta docentes de exemplo com formação em país diferente de Brasil; não é filtrado pelo ano de referência. |
+| IND-02 | Conta artigos de exemplo marcados como estrangeiros; considera o filtro de ano das publicações. |
+| IND-03 | Não exibido. |
+| IND-04 | Não exibido. |
+| IND-05 | Conta registros de produções no ano selecionado (ou todos); não comprova deduplicação ou série histórica institucional. |
+| IND-06 | Conta missões fictícias; não considera o filtro de ano. |
+| IND-07 | Conta registros de colaboração com país diferente de Brasil associados às publicações filtradas; metodologia e unicidade não homologadas. |
+| IND-08 | Não exibido, em reavaliação; catálogo de programas não comprova oportunidades vigentes. |
+| IND-09 | Conta docentes com algum registro de formação, com barra proporcional ao total; não equivale ao percentual de registros completos e atualizados definido acima. Não considera o ano. |
+
+A interface apresenta período de referência também para medidas não filtradas por ano. Essa limitação e a divergência do IND-09 são registradas para avaliação posterior; os indicadores pretendidos permanecem inalterados. Não houve alteração do código ou aprovação de fórmulas nesta revisão.
 
 ## APÊNDICE B — Questões em aberto
 
@@ -1325,19 +1502,43 @@ A utilização desses indicadores dependerá da disponibilidade dos dados e da a
 | PQ-14 | Quais sistemas institucionais estarão disponíveis para integração? | Arquitetura. |
 | PQ-15 | Como serão tratadas produções anteriores ao vínculo institucional? | Regras de negócio. |
 
+### Correspondência com as questões em aberto da Visão v1.8
+
+Os códigos PQ são preservados em seus documentos de origem, pois não são integralmente equivalentes. Ao citar uma questão, identificar se pertence à VD ou ao SRS.
+
+| PQ do SRS | PQ da VD | Correspondência / situação |
+|---|---|---|
+| PQ-01 a PQ-08 | PQ-01 a PQ-08 | Temas próximos: aprovação, fontes, periodicidade, qualidade, metodologia, indicadores e permissões; continuam pendentes. |
+| PQ-09 | Sem equivalente direto | Privacidade; relacionada às restrições da VD. |
+| PQ-10 | PQ-09 (parcial) | Escrita docente e conciliação de dados importados/manuais. |
+| PQ-11 | PQ-10 | Dados e responsabilidade por registro de missões. |
+| PQ-12 | PQ-11 | Fontes externas; EURAXESS parcialmente integrado, reutilização não confirmada; outras fontes a validar. |
+| PQ-13 | PQ-12 (parcial) | Configuração e painel de indicadores. |
+| PQ-14 | PQ-02 e seção 8.4 (relacionadas, não equivalentes) | Disponibilidade dos sistemas institucionais. |
+| PQ-15 | PQ-13 (parcial) | Produções anteriores ao vínculo e docentes inativos. |
+| Sem equivalente direto | PQ-14 | Representantes das áreas participantes da validação. |
+
+A configuração demonstrativa não resolve PQ-04; critérios e limites reais permanecem a definir. Nenhuma das questões é encerrada apenas por haver uma representação no protótipo.
+
 ## APÊNDICE C — Artefatos complementares previstos
 
 | Artefato | Identificador proposto | Situação |
 | --- | --- | --- |
-| Diagrama geral de casos de uso | DCU-SerCiente | A elaborar |
-| Casos de uso detalhados | CDU-01 a CDU-17 | A elaborar |
+| [Diagrama geral de casos de uso](UML/Diagrama%20de%20Casos%20de%20Uso.puml) | DCU-SerCiente | Existente, base v0.6; revisão pendente |
+| [Casos de uso detalhados](CDUs/README.md) | CDU-01 a CDU-20 (12 ativos; históricos preservados) | Índice existente; especificações a elaborar |
+| Diagrama de componentes | — | Obrigatório M1/M2; a elaborar ou recuperar em UML/ |
+| Diagrama de implantação | — | Obrigatório M1/M2; a elaborar ou recuperar em UML/ |
 | Modelo conceitual de dados | MCD-SerCiente | A elaborar |
 | Modelo de processos | MP-SerCiente | A elaborar |
-| Protótipos de interface | PT-SerCiente | A elaborar |
-| Catálogo de regras de negócio | RN-SerCiente | Preliminar |
+| [Protótipo navegável](../Prot%C3%B3tipo/SerCiente%20-%20Prot%C3%B3tipo%20naveg%C3%A1vel.md) | PT-SerCiente | Código v1.5 existente; documentação e evidências visuais a atualizar |
+| Wireframes | — | Obrigatório M2; não localizados no snapshot |
+| Backlog priorizado | — | Prioridades no SRS; consolidação pendente |
+| Roteiro e resultados de entrevistas | — | Obrigatório M1; recuperar evidências reais, sem inventar resultados |
+| Catálogo de regras de negócio | RN-SerCiente | Preliminar, mantido na seção 3.9 |
 | Catálogo de indicadores | IND-SerCiente | A validar |
-| Especificação das integrações | INT-SerCiente | A elaborar |
-| Plano de testes | PTST-SerCiente | A elaborar |
+| Especificação das integrações | INT-SerCiente | Seção 3.8 revisada; complementação nos relatórios técnicos |
+| Plano de testes | PTST-SerCiente | Cenários e evidências na seção 4; consolidação pendente |
+| Pitch final | — | Slides PDF, demonstração e roteiro de 8–10 minutos; não localizados no snapshot |
 
 ## APÊNDICE D — Governança e gerenciamento de mudanças
 
@@ -1404,17 +1605,17 @@ As alterações que impliquem ampliação significativa do escopo deverão ser a
 
 ## 8.1 Situação da especificação
 
-**Versão 0.6 — Rascunho consolidado para revisão e validação.**
+**Versão 0.7 — Rascunho consolidado para revisão acadêmica e validação.**
 
 Esta versão apresenta a especificação de requisitos de software do Sistema de Gestão da Produção Científica e Internacionalização Docente (SerCiente), proposto para a Universidade de Fortaleza (Unifor), tendo como área solicitante a Diretoria de Relações Internacionais (DRI).
 
-O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.7, e nas informações institucionais registradas na identificação deste documento.
+O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.8, e nas informações institucionais registradas na identificação deste documento.
 
 A interlocução de negócio está atribuída ao Prof. Marcelo Ponte, Supervisor de Apoio Docente, por meio dos contatos institucionais informados.
 
-Os requisitos funcionais foram organizados a partir das funcionalidades F-01 a F-17 e complementados por RF-18 a RF-20 nesta versão. Os requisitos não funcionais, de interface, dados, integração, segurança e desempenho foram propostos como complementos necessários à especificação.
+Os requisitos funcionais foram organizados a partir das funcionalidades F-01 a F-17 e complementados por RF-18 a RF-20 em revisões anteriores, cujos identificadores e escopo são preservados. Os requisitos não funcionais, de interface, dados, integração, segurança e desempenho foram propostos como complementos necessários à especificação.
 
-As definições ainda não confirmadas foram mantidas como propostas, dependências ou informações a determinar.
+As definições ainda não confirmadas foram mantidas como propostas, dependências ou informações a determinar. A cobertura da v1.5 foi registrada separadamente; não implica aceitação dos requisitos de produção. A revisão da matriz, dos CDUs e dos diagramas será realizada incrementalmente.
 
 A aprovação formal do documento compete à Direção da DRI, permanecendo pendente a identificação nominal do representante responsável.
 
@@ -1433,7 +1634,9 @@ Antes da aprovação da linha de base, deverão ser realizadas as seguintes ativ
 -   [ ] Validar critérios metodológicos dos indicadores, sem reintroduzir RF-04.
 -   [ ] Homologar os indicadores e suas fórmulas.
 -   [ ] Definir as regras de negócio.
--   [ ] Validar as necessidades de integração.
+-   [ ] Validar as necessidades de integração e confirmar autorização de acesso e reutilização das fontes, inclusive EURAXESS.
+-   [ ] Confirmar a responsabilidade pelos processos reais de coleta e os critérios de periodicidade.
+-   [ ] Recuperar registros autênticos de elicitação e validação com interessados, caso existentes.
 -   [ ] Definir os requisitos de desempenho quantitativos.
 -   [ ] Definir as metas de disponibilidade.
 -   [ ] Validar os requisitos de segurança e privacidade.
@@ -1465,9 +1668,9 @@ O Prof. Marcelo Ponte atua como interlocutor de negócio e contato indicado para
 
 **FIM DO DOCUMENTO**
 
-**SRS-SerCiente — Versão 0.6**
+**SRS-SerCiente — Versão 0.7**
 
-**Data: 28/11/2026**
+**Data: 30/11/2026**
 
 **Instituição: Universidade de Fortaleza (Unifor)**
 
