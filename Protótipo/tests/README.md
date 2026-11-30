@@ -1,6 +1,6 @@
 # Testes e evidências — SerCiente v1.5
 
-Este diretório contém a suíte de regressão offline do protótipo. Os critérios formais de aceitação do sistema pretendido permanecem no [SRS v0.7](../../Doc/Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), seção 4, e nas [especificações dos CDUs](../../Doc/CDUs/README.md).
+Este diretório contém a suíte de regressão offline do protótipo. Os critérios formais de aceitação do sistema pretendido permanecem no [SRS v0.8](../../Doc/Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), seção 4, e nas [especificações dos CDUs](../../Doc/CDUs/README.md).
 
 ## 1. Execução
 
@@ -65,11 +65,38 @@ Não há workflow automatizado de testes no snapshot. Os workflows de coleta e d
 
 ## 5. Referências
 
-- [SRS v0.7](../../Doc/Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md) — seções 3.2.9, 3.6.9 e 4.
+- [SRS v0.8](../../Doc/Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md) — seções 3.2.9, 3.6.9 e 4.
 - [Documentação do protótipo](../SerCiente%20-%20Prot%C3%B3tipo%20naveg%C3%A1vel.md) — roteiro de demonstração e limitações.
 - [Relatório de organização por CDU e configuração das coletas](../../Doc/Relatorios/2026-11-29/04-organizacao-por-cdu-configuracao-coleta.md) — evolução das versões 1.4 e 1.5 e testes históricos.
-- [Matriz de rastreabilidade](../../Doc/Matriz_de_Rastreabilidade.md) — relacionamentos entre requisitos e casos de uso; revisão posterior prevista.
+- [Matriz de rastreabilidade](../../Doc/Matriz_de_Rastreabilidade.md) — relacionamentos entre requisitos e casos de uso; v0.8.
 
-## Ampliação OpenAlex (30/11/2026)
+## Ampliação OpenAlex (30/11/2026) — protótipo v1.6
 
 A suíte foi ampliada para verificar o carregamento dos dois JSONs, cards, filtros, paginação e identificação inconclusiva. Consulte [integração OpenAlex](../scripts/INTEGRACAO-OPENALEX.md) para evidências e limitações da nova execução. Os registros históricos acima referem-se à versão anterior.
+
+### Reexecução local nesta revisão
+
+Ambiente Node.js v22.16.0; snapshot `requisitos-2026-02-Equipe3.zip`, sem chamadas externas ou alteração de código.
+
+| Comando | Resultado |
+| --- | --- |
+| `node --test "Protótipo/scripts/coletar-openalex.test.mjs"` | 9 testes, 9 aprovados, 0 falhas, saída 0; respostas simuladas. |
+| `node "Protótipo/tests/serciente.test.cjs"` | Saída 0; sete mensagens OK. |
+| `node --test "Protótipo/scripts/processar-curriculos.test.mjs"` | Saída 1; bloqueado por ERR_MODULE_NOT_FOUND (SAXES); não avalia as asserções. |
+| `node --check` nos scripts SerCiente e scripts de processamento/testes | Aprovado. |
+
+Saída da regressão frontend:
+
+```text
+OK: perfil 1 e CDUs 1, 7, 8
+OK: perfil 2 e CDUs 1, 7, 8, 10, 11, 15
+OK: perfil 5 e CDUs 15, 16, 17, 20
+OK: consulta unificada, seleção, filtros, dados ausentes e restrição demonstrativa.
+OK: catálogo OpenAlex, JSON curricular, paginação, filtros, identificação inconclusiva e perfis.
+OK: coleta manual simulada, carregamento, bloqueio de duplicidade, navegação e conclusão.
+OK: validação, seleção de fontes, persistência simulada, independência e histórico.
+```
+
+O coletor verifica bloqueio de sintéticos, pesquisa sem associação automática, ORCID confirmado, ID revisado, cursor/deduplicação, campos ausentes, distinção de estados, descarte de lote parcial, cursor repetido, links inseguros e retry HTTP 429 com mocks. Não prova comunicação ou recuperação real. O workflow exige testes curriculares e OpenAlex antes do relatório de revisão; não inferir número de testes curriculares nem sucesso do deploy sem logs.
+
+Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy. Consulte [registro de evidência](../../Doc/Relatorios/2026-11-30/03-identificacao-pesquisadores.md). Teste de identidade real confirmada, obras e links reais, acesso aberto, afiliações, interface visual, segurança e homologação continuam pendentes.

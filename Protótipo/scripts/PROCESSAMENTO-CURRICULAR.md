@@ -29,3 +29,7 @@ A suíte `processar-curriculos.test.mjs` é executada antes da geração. Verifi
 ## Ampliação OpenAlex
 
 Consulte [INTEGRACAO-OPENALEX.md](INTEGRACAO-OPENALEX.md) para o contrato v1.1, a publicação do JSON e a preparação dos currículos reais autorizados. Esta ampliação não modifica o SRS nem o RF-04.
+
+## Situação documental de 30/11/2026
+
+Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício. Consulte [relatório curricular](../../Doc/Relatorios/2026-11-30/01-processamento-curricular.md) para quantitativos e limitações. Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. O contrato v1.0 e instruções originais acima são históricos; o workflow vigente é **Processar currículos**, artefato `curriculos-revisao`.

@@ -4,13 +4,13 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 
 
-' Referência: VD 1.8, SRS 0.7 e CDUs 0.1.
+' Referência: VD 1.9, SRS 0.8 e CDUs 0.1/0.2.
 ' Revisão acadêmica de 30/11/2026.
 ' Escopo inicial; validação institucional pendente.
 
 title
   SerCiente — Casos de uso do sistema pretendido
-  Escopo inicial — SRS v0.7
+  Escopo inicial — SRS v0.8
 end title
 
 actor "AT-01\nDocente" as AT01
@@ -64,9 +64,11 @@ legend bottom
   CDU-15: consulta de metadados; registro automático previsto no RF-15.
   AT-09: sistemas acadêmicos (INT-03); associação direta a CDU pendente no SRS.
   Integração institucional com Lattes: premissa acadêmica; viabilidade técnica a validar.
-  Protótipo v1.5: dez CDUs navegáveis; autenticação e administração demonstrativas.
-  CDU-18: coleta simulada. CDU-19: integração parcial real com EURAXESS, sob demanda.
-  CDU-20: preferências locais e coleta simulada, sem efeito sobre o coletor real.
+  Protótipo v1.6: dez CDUs de interface em nove entradas; CDU-01/03 compartilham aba.
+  CDU-18: processamento XML e OpenAlex parciais; identificação inconclusiva evidenciada.
+  CDU-19: integração parcial real com EURAXESS, sob demanda.
+  AT-08: OpenAlex é concretização técnica parcial; nenhuma nova associação.
+  CDU-20: preferências locais e coleta simulada, sem efeito sobre os coletores reais.
   O diagrama representa requisitos pretendidos, não comprovação de implementação.
 endlegend
 @enduml

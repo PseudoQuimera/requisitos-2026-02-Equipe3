@@ -1,9 +1,9 @@
 @startuml
-' SerCiente: arquitetura efetivamente implementada no protótipo v1.5.
-' Referências: VD v1.8, SRS v0.7, CDUs v0.1 e relatório de transferência v1.5.
+' SerCiente: arquitetura efetivamente implementada no protótipo v1.6.
+' Referências: VD v1.9, SRS v0.8, CDUs v0.1/0.2 e relatório de transferência v1.5.
 ' Revisão acadêmica: 30/11/2026. As dependências não significam homologação.
 
-title SerCiente — Diagrama de Componentes (protótipo v1.5)
+title SerCiente — Diagrama de Componentes (protótipo v1.6)
 left to right direction
 skinparam componentStyle uml2
 skinparam packageStyle rectangle
@@ -15,7 +15,8 @@ package "Frontend estático — executado no navegador" {
   component "Login demonstrativo\nlogin-ava/" as LOGIN
   component "Shell SerCiente\nserciente/index.html\nHTML, CSS e JavaScript" as SHELL
   component "Navegação e inicialização\nnavegacao.js\ninicializacao.js" as NAV
-  component "Consultas de dados acadêmicos\nCDU-01, 03, 07, 10 e 11" as CONSULTAS
+  component "Currículo e produção científica\nCDU-01 e CDU-03" as CURR
+  component "Consultas demonstrativas\nCDU-07, 10 e 11" as CONSULTAS
   component "Catálogo de oportunidades\nCDU-08" as CDU08
   component "Origem e situação das integrações\nCDU-15 e 16" as HIST
   component "Usuários e permissões\nCDU-17" as USERS
@@ -30,6 +31,8 @@ package "Frontend estático — executado no navegador" {
 package "Infraestrutura GitHub" {
   component "GitHub Pages\nHospedagem de arquivos estáticos" as PAGES
   artifact "Catálogo publicado\noportunidades.json" as JSONPUB
+  artifact "Currículo público\ncurriculos.json (v1.1)" as CURJSON
+  artifact "Catálogo científico\nopenalex.json (v1.0)" as OAJSON
   component "Repositório Git\nmain e arquivos versionados" as REPO
   package "GitHub Actions" {
     component "Workflow coletor.yml\nDisparo manual" as WORK
@@ -37,8 +40,18 @@ package "Infraestrutura GitHub" {
     artifact "Artifact JSON\npara revisão" as ART
     component "Job publicar\nCondicional" as PUB
     component "Workflow deploy.yml" as DEPLOY
+    component "Workflow curriculos.yml\nDisparo manual para revisão" as WCR
+    component "Processador curricular\nNode.js 24 / SAXES 6.0.0" as PROC
+    artifact "XMLs curriculares + cadastro\n+ catálogo de instituições" as FONTES
+    artifact "JSON curricular intermediário" as INTER
+    component "Coletor OpenAlex" as OA
+    component "Processador de publicação\nremove campos internos" as SAN
+    artifact "revisao-openalex\nArtifact (3 dias)" as REV
+    component "GitHub Actions Secrets\nOPENALEX_API_KEY" as SECRET
   }
 }
+
+component "OpenAlex\nAPI REST" as EXT <<fonte externa>>
 
 component "EURAXESS\nPágina pública /jobs" as EUR <<fonte externa>>
 
@@ -46,6 +59,10 @@ AVA ..> LOGIN : iframe / postMessage
 AVA ..> SHELL : iframe / hash do perfil
 SHELL ..> NAV : carrega scripts
 SHELL ..> CSS : carrega estilos
+NAV ..> CURR : renderização compartilhada
+CURR ..> CURJSON : fetch HTTP(S)
+CURR ..> OAJSON : fetch HTTP(S)
+CURR ..> MOCK : fallback curricular
 NAV ..> CONSULTAS : renderização
 NAV ..> CDU08 : renderização
 NAV ..> HIST : renderização
@@ -71,6 +88,22 @@ PUB ..> REPO : commit / push se alterado
 PUB ..> DEPLOY : dispatch se alterado
 DEPLOY ..> REPO : checkout
 DEPLOY ..> PAGES : publica Frontend/src
+REPO ..> FONTES : fontes versionadas
+DEPLOY ..> PROC : executa
+WCR ..> PROC : revisão isolada
+PROC ..> FONTES : lê
+PROC ..> INTER : gera
+DEPLOY ..> OA : executa
+OA ..> INTER : identifica docentes
+OA ..> SECRET : usa chave no runner
+OA ..> EXT : HTTPS / JSON
+OA ..> OAJSON : gera
+OA ..> REV : relatório de revisão
+DEPLOY ..> SAN : executa
+SAN ..> INTER : lê
+SAN ..> CURJSON : gera
+PAGES ..> CURJSON : disponibiliza
+PAGES ..> OAJSON : disponibiliza
 
 note bottom of PUB
   Executado somente com publicar=true na main,
@@ -86,9 +119,10 @@ end note
 
 legend bottom
   Setas tracejadas: dependências e interações entre componentes.
-  CDU-18/19 não possuem telas próprias; CDU-19 tem coletor real independente.
+  CDU-18/19 não possuem telas próprias; coletores reais independentes dos controles simulados.
   Login e permissões são demonstrativos. Não há backend, API, banco dedicado ou agendador real.
-  Lattes, bases científicas e sistemas acadêmicos não integrados; Erasmus+ e DAAD são exemplos.
+  Lattes institucional e sistemas acadêmicos não integrados; OpenAlex real parcialmente validado.
+  Navegador não consulta API OpenAlex; identificação inconclusiva real, recuperação real pendente.
   A reutilização do conteúdo EURAXESS permanece sem autorização formal confirmada.
   O diagrama descreve a implementação existente, não a arquitetura definitiva do sistema pretendido.
 endlegend

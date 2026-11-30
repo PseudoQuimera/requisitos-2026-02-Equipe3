@@ -2,18 +2,19 @@
 
 **Projeto:** SerCiente — Sistema de Gestão da Produção Científica e Internacionalização Docente  
 **Equipe:** Grupo 3 — Requisitos e Modelagem de Sistemas — 2026.2  
-**Versão:** 0.1  
+**Versão:** 0.2  
 **Módulo:** M01 — Docentes e Currículos  
 **Prioridade:** Essencial (RF-01 e RF-02)  
 **Escopo:** Inicial  
 **Situação:** Especificação preliminar; validação institucional pendente.  
-**Referências de versão:** Visão da Demanda v1.8, SRS v0.7 e protótipo v1.5.
+**Referências de versão:** Visão da Demanda v1.9, SRS v0.8 e protótipo v1.6.
 
 ## Histórico de versões
 
 | Data | Versão | Descrição | Responsável |
 | --- | --- | --- | --- |
 | 30/11/2026 | 0.1 | Elaboração da especificação detalhada com base nos requisitos existentes e na inspeção do protótipo v1.5. | Equipe 3 (minuta para revisão) |
+| 30/11/2026 | 0.2 | Atualização de realização e verificação na evolução curricular/OpenAlex. | Minuta para revisão da Equipe 3 |
 
 ## 1. Objetivo
 
@@ -114,25 +115,25 @@ Aplicam-se especialmente RNF-01 a RNF-03 (usabilidade e mensagens), RNF-04 a RNF
 
 As definições, metas e critérios de verificação permanecem no SRS; esta seleção indica aplicabilidade ao CDU, sem criar requisitos ou alterar a matriz vigente.
 
-## 8. Representação no protótipo v1.5
+## 8. Representação no protótipo v1.6
 
-**Situação de realização:** demonstrativa (RF-01 e RF-02). Não há consulta curricular real ao Lattes/CNPq nem aos sistemas acadêmicos da Unifor.
+**Situação de realização:** parcial. Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. CDU-01 e CDU-03 compartilham a aba Currículo e produção científica, sem fusão formal. Nove entradas de navegação representam dez CDUs de interface; CDU-18 e CDU-19 são processos.
 
 | Elemento | Implementação observada |
 | --- | --- |
-| Menu | `CDU-01 Currículo e formação`, disponível para os perfis demonstrativos AT-01 e AT-02. |
-| Tela | `Currículo, formação e titulação`. |
-| Seleção de docente | Campo `Docente`; AT-01 recebe uma única opção própria de exemplo; AT-02 recebe os quatro docentes fictícios. |
-| Resumo | Nome, titulação e área/curso de exemplo (`d.c`). |
-| Formação acadêmica | Tabela com nível, instituição e país. |
-| Formação ausente | Mensagem: `Formação indisponível na fonte. Nenhum dado foi preenchido.` |
-| Dados | Array `D` em JavaScript, com registros fictícios; não há recuperação de fonte externa. |
-| Navegação | A mudança de seleção atualiza `sd` e chama `go()` para renderizar a tela novamente. |
-| Permissões | Menu por perfil e filtragem lógica pela função `ds()`; não constituem autorização efetiva no servidor. |
+| Menu e tela | Currículo e produção científica; seção curricular compartilhada com CDU-03. |
+| Seleção | AT-01: docente de exemplo próprio; AT-02: seleção compartilhada dos docentes disponíveis. |
+| Dados | JSON curricular v1.1; base esperada 5 docentes, 6 formações e 16 produções curriculares. |
+| Formação e titulação | Nível, curso, instituição, país, anos e situação conforme disponibilidade; titulação curricular ou cadastral identificada. |
+| Ausência de dados | Preserva lacunas e origem; fallback demonstrativo se JSON indisponível. |
+| Permissões | Simulação no navegador; dados publicados não são protegidos por autorização real. |
 
-O exemplo sem registros de formação mantém o resumo curricular, inclusive a titulação de exemplo já registrada. Não são inferidos novos registros de formação. O protótipo não apresenta toda a trajetória curricular, os metadados reais de origem curricular, nem mecanismos de tratamento de falha de fonte externa ou ausência total de docentes. O perfil AT-05 não possui acesso a esta tela pelo menu normal. Os dados fictícios e as funções de acesso estão em JavaScript público; não se deve utilizar informação pessoal ou credencial institucional real nesse ambiente.
+JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício.
 
 ### 8.1 Referências de implementação
+
+- [Processador curricular](../../Prot%C3%B3tipo/scripts/processar-curriculos.mjs).
+- [Workflow de deploy](../../.github/workflows/deploy.yml).
 
 - [Script do CDU-01](../../Prot%C3%B3tipo/Frontend/src/serciente/casos-de-uso/cdu-01-curriculo/script.js).
 - [Dados demonstrativos](../../Prot%C3%B3tipo/Frontend/src/serciente/compartilhado/js/dados-demonstrativos.js).
@@ -151,12 +152,12 @@ Os critérios normativos de RF-01 e RF-02 permanecem no SRS: AT-02 deve consulta
 | Consulta por AT-02 | Permite selecionar docentes e exibe as respectivas informações disponíveis. | Seletor e renderização constatados no código; teste de todas as seleções em navegador pendente. |
 | Formação disponível | Nível, instituição, país e titulação são apresentados conforme os registros disponíveis. | Estrutura da tela e dados de exemplo inspecionados; verificação detalhada pendente. |
 | Formação indisponível | Preserva dados disponíveis e sinaliza ausência de formação. | Ramo de tabela vazia e exemplo correspondente constatados no código; teste específico pendente. |
-| Consulta sem registros ou falha de recuperação | Informa a indisponibilidade sem preencher dados inexistentes. | Tratamento pretendido; ausência total de registros e falha de fonte externa não representadas na tela atual. |
+| Consulta sem registros ou falha de recuperação | Informa a indisponibilidade sem preencher dados inexistentes. | Tratamento pretendido; fallback demonstrativo explicitado; falhas de integração institucional ainda pendentes. |
 | Operações de manutenção | Nenhum comando de inclusão, edição ou exclusão é disponibilizado na consulta. | Inspeção da tela gerada pelo código; verificação de autorização real pendente. |
 | Perfil sem autorização | Impede acesso à funcionalidade e aos dados restritos. | Restrição de menu demonstrativa; autorização efetiva pendente. |
-| Origem dos dados | É possível identificar a fonte curricular autorizada, conforme RD-03 e RNF-13. | Sem origem curricular real no protótipo; integração e teste pendentes. |
+| Origem dos dados | É possível identificar a fonte curricular autorizada, conforme RD-03 e RNF-13. | Origem curricular registrada no contrato; integração Lattes oficial e validação de produção pendentes. |
 
-**Evidência existente:** a suíte `serciente.test.cjs` verifica os conjuntos de CDUs disponíveis aos perfis 1, 2 e 5 e a geração de cabeçalho das telas acessíveis. O relatório de transferência registra a execução offline bem-sucedida da suíte v1.5. A suíte não contém asserções específicas de seleção dos quatro docentes, conteúdo curricular, formação vazia ou autorização efetiva. Nenhum novo teste foi executado para esta especificação.
+**Evidência atual:** Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. A suíte frontend inclui asserções de seleção, consulta unificada, formação ausente e restrição demonstrativa. A origem do XML autorizado é institucional, mas não se trata de exportação oficial do CNPq.
 
 ## 10. Pendências e validação
 
@@ -169,8 +170,8 @@ Os critérios normativos de RF-01 e RF-02 permanecem no SRS: AT-02 deve consulta
 
 ## 11. Referências documentais
 
-- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.8 — NEC-01 e escopo inicial.
-- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.7 — seções 3.1, 3.2.1, 3.2.9, 3.3.1, 3.5 a 3.9, 4, 5 e Apêndice B.
-- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.6 — correspondências existentes, atualização posterior prevista.
+- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.9 — NEC-01 e escopo inicial.
+- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.8 — seções 3.1, 3.2.1, 3.2.9, 3.3.1, 3.5 a 3.9, 4, 5 e Apêndice B.
+- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.8 — relações e evidências atualizadas.
 - [Diagrama de Casos de Uso](../UML/Diagrama%20de%20Casos%20de%20Uso.puml) — associações de AT-01 e AT-02 ao CDU-01.
 - Relatório de transferência de conhecimento técnico e acadêmico v1.5 — evidências e limitações do protótipo, documento fornecido à revisão.

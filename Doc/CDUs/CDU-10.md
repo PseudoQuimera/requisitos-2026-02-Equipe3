@@ -2,18 +2,19 @@
 
 **Projeto:** SerCiente — Sistema de Gestão da Produção Científica e Internacionalização Docente  
 **Equipe:** Grupo 3 — Requisitos e Modelagem de Sistemas — 2026.2  
-**Versão:** 0.1  
+**Versão:** 0.2  
 **Módulo:** M05 — Indicadores e Relatórios  
 **Prioridade:** Essencial (RF-10)  
 **Escopo:** Inicial  
 **Situação:** Especificação preliminar; validação institucional pendente.  
-**Referências de versão:** Visão da Demanda v1.8, SRS v0.7 e protótipo v1.5.
+**Referências de versão:** Visão da Demanda v1.9, SRS v0.8 e protótipo v1.6.
 
 ## Histórico de versões
 
 | Data | Versão | Descrição | Responsável |
 | --- | --- | --- | --- |
 | 30/11/2026 | 0.1 | Elaboração da especificação detalhada com base nos requisitos existentes e na inspeção do protótipo v1.5. | Equipe 3 (minuta para revisão) |
+| 30/11/2026 | 0.2 | Atualização de realização e verificação na evolução curricular/OpenAlex. | Minuta para revisão da Equipe 3 |
 
 ## 1. Objetivo
 
@@ -88,7 +89,7 @@ RNF-01 a RNF-04, RNF-11, RNF-13, RNF-14, RNF-15, RNF-16, RNF-18 e RNF-19; RNP co
 
 A seleção acima indica aplicabilidade proposta. Definições, critérios normativos e metas permanecem no SRS; não altera a matriz vigente.
 
-## 8. Representação no protótipo v1.5
+## 8. Representação no protótipo v1.6
 
 **Situação de realização:** demonstrativa.
 A tela usa `D`, `P`, `MS`, `C`, filtro `fl.ia` e cartões com contagem e barra proporcional. O ano (2022–2025 ou todos) filtra publicações e afeta IND-02, IND-05 e IND-07; não afeta IND-01, IND-06 e IND-09, embora seja exibido nos cartões.
@@ -98,6 +99,8 @@ A tela usa `D`, `P`, `MS`, `C`, filtro `fl.ia` e cartões com contagem e barra p
 - IND-09: docentes com algum registro de formação, não o percentual de registros completos e atualizados previsto no SRS.
 - IND-03, IND-04 e IND-08 não exibidos (IND-08 em reavaliação).
 Os cartões dizem versão provisória; a referência legada P-03 não tem correspondência direta no SRS atual. Não existe comprovação de metodologia oficial ou impacto mensurado.
+
+**Impacto da evolução curricular:** Os indicadores permanecem na base demonstrativa anterior; não consomem os JSONs curriculares/OpenAlex nem inferem internacionalização pelas afiliações.
 
 ### 8.1 Referências de implementação
 
@@ -112,7 +115,7 @@ Não há nova captura de tela anexada. A documentação visual será tratada na 
 
 O critério normativo permanece no RF-10 do SRS. Os cenários seguintes detalham sua verificação e distinguem inspeção, asserções offline e lacunas.
 
-| Cenário | Resultado esperado | Evidência e situação na v1.5 |
+| Cenário | Resultado esperado | Evidência e situação na v1.6 |
 | --- | --- | --- |
 | Acesso gestor | Apenas AT-02 consulta indicadores. | Suíte verifica menu e cabeçalho; autorização efetiva pendente. |
 | Cálculo e período | Resultados coerentes com medidas, período e critérios aprovados. | Código inspecionado; divergências de período e IND-09 documentadas; teste numérico específico pendente. |
@@ -130,9 +133,9 @@ A suíte offline utiliza VM, mocks de DOM, armazenamento e fetch, e temporizador
 
 ## 11. Referências documentais
 
-- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.8 — necessidades e escopo.
-- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.7 — 3.2.5, 3.3.4 e Apêndice A, seções 4 e 5 e Apêndice B.
-- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.6 — atualização posterior prevista.
+- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.9 — necessidades e escopo.
+- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.8 — 3.2.5, 3.3.4 e Apêndice A, seções 4 e 5 e Apêndice B.
+- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.8 — realização e evidências atualizadas.
 - [Diagrama de Casos de Uso](../UML/Diagrama%20de%20Casos%20de%20Uso.puml) — associações vigentes.
 - [Índice dos CDUs](README.md) — especificações relacionadas.
 - Relatório de transferência de conhecimento técnico e acadêmico v1.5 — documento fornecido à revisão; não se presume que esteja arquivado no repositório.

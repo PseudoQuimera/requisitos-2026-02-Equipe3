@@ -2,18 +2,19 @@
 
 **Projeto:** SerCiente — Sistema de Gestão da Produção Científica e Internacionalização Docente  
 **Equipe:** Grupo 3 — Requisitos e Modelagem de Sistemas — 2026.2  
-**Versão:** 0.1  
+**Versão:** 0.2  
 **Módulo:** M06 — Qualidade e Integrações  
 **Prioridade:** Importante (RF-16)  
 **Escopo:** Inicial  
 **Situação:** Especificação preliminar; validação institucional pendente.  
-**Referências de versão:** Visão da Demanda v1.8, SRS v0.7 e protótipo v1.5.
+**Referências de versão:** Visão da Demanda v1.9, SRS v0.8 e protótipo v1.6.
 
 ## Histórico de versões
 
 | Data | Versão | Descrição | Responsável |
 | --- | --- | --- | --- |
 | 30/11/2026 | 0.1 | Elaboração da especificação detalhada com base nos requisitos existentes e na inspeção do protótipo v1.5. | Equipe 3 (minuta para revisão) |
+| 30/11/2026 | 0.2 | Atualização de realização e verificação na evolução curricular/OpenAlex. | Minuta para revisão da Equipe 3 |
 
 ## 1. Objetivo
 
@@ -88,11 +89,13 @@ RNF-01, RNF-03 a RNF-07, RNF-11, RNF-13, RNF-15 a RNF-19; RSP-02, RSP-04 e RSP-0
 
 A seleção acima indica aplicabilidade proposta. Definições, critérios normativos e metas permanecem no SRS; não altera a matriz vigente.
 
-## 8. Representação no protótipo v1.5
+## 8. Representação no protótipo v1.6
 
 **Situação de realização:** demonstrativa.
 A tabela lista Lattes/CNPq, bases científicas, sistemas acadêmicos e autenticação institucional como Não configurada, com última execução ausente. A frase da interface “Nenhuma integração foi implementada neste protótipo” é imprecisa para o projeto completo: existe o coletor externo EURAXESS, mas não há integração real com os controles desta tela. A referência legada P-05 não identifica premissa numerada no SRS atual.
 Os controles compartilhados permitem Simular execução e Simular falha para CDU-18/19 após salvar a configuração local no CDU-20. São extensões demonstrativas: não acessam fontes nem logs reais. Durante aproximadamente 1,8 s exibem progresso indeterminado e bloqueiam repetição do mesmo processo; processos distintos podem coexistir. A origem é capturada no início; o histórico `runs` é atualizado ao final, compartilhado com CDU-15, e perdido na recarga. Uma falha simulada não prova uma falha de rede. O estado técnico real de Actions não é consultado.
+
+**Impacto da evolução curricular:** O processamento curricular e o coletor OpenAlex executam no Actions; o artefato de revisão não é acessível pela tela CDU-16. Monitoramento persistente não implementado.
 
 ### 8.1 Referências de implementação
 
@@ -108,7 +111,7 @@ Não há nova captura de tela anexada. A documentação visual será tratada na 
 
 O critério normativo permanece no RF-16 do SRS. Os cenários seguintes detalham sua verificação e distinguem inspeção, asserções offline e lacunas.
 
-| Cenário | Resultado esperado | Evidência e situação na v1.5 |
+| Cenário | Resultado esperado | Evidência e situação na v1.6 |
 | --- | --- | --- |
 | Acesso administrativo | Somente AT-05 consulta situação técnica. | Suíte verifica menu/cabeçalho; autenticação e autorização reais pendentes. |
 | Identificação de situação e falhas | Consultar histórico real e distinguir resultados. | Tabela e histórico simulados; suíte verifica falha simulada no CDU-16. |
@@ -127,9 +130,9 @@ A suíte offline utiliza VM, mocks de DOM, armazenamento e fetch, e temporizador
 
 ## 11. Referências documentais
 
-- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.8 — necessidades e escopo.
-- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.7 — 3.2.6, 3.3.5 e 3.8, seções 4 e 5 e Apêndice B.
-- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.6 — atualização posterior prevista.
+- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.9 — necessidades e escopo.
+- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.8 — 3.2.6, 3.3.5 e 3.8, seções 4 e 5 e Apêndice B.
+- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.8 — realização e evidências atualizadas.
 - [Diagrama de Casos de Uso](../UML/Diagrama%20de%20Casos%20de%20Uso.puml) — associações vigentes.
 - [Índice dos CDUs](README.md) — especificações relacionadas.
 - Relatório de transferência de conhecimento técnico e acadêmico v1.5 — documento fornecido à revisão; não se presume que esteja arquivado no repositório.

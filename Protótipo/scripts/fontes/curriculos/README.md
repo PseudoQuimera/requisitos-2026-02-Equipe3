@@ -1,4 +1,6 @@
-# Fonte curricular sintética — SerCiente
+# Fontes curriculares — SerCiente
+
+> As seções iniciais registram a preparação histórica da base sintética. A situação vigente é a base mista descrita na atualização ao final.
 
 Simulação de documentos fornecidos por uma eventual integração institucional UNIFOR/Lattes. Não são exportações autênticas, não incluem dados pessoais reais e não comprovam acesso ao Extrator Lattes. Estrutura baseada na documentação XSD publicada pelo CNPq: https://memoria.cnpq.br/documents/313759/265384ab-853a-4959-bbeb-fccac2639a7e . A versão XSD indicada na página oficial de extração não pôde ser baixada diretamente; a conformidade integral com ela não foi validada.
 
@@ -17,3 +19,7 @@ Os arquivos devem ficar fora da pasta publicada pelo GitHub Pages. O processamen
 Os países e idiomas adicionados aos três artigos e os dados do Congresso LGPD são valores inteiramente fictícios para testar a extração. Não são afirmações verificadas sobre os periódicos, autores ou eventos mencionados. Não foram derivados de uma classificação automática. O livro, o capítulo e o trabalho de Rafael mantêm metadados adicionais ausentes para testar tratamento de lacunas. A abrangência NACIONAL é um atributo sintético do evento, não uma classificação produzida pelo SerCiente. RF-04 permanece excluído. As afiliações demonstrativas existentes no frontend não foram atribuídas aos XMLs, pois sua origem não está comprovada na estrutura simulada.
 
 A unificação de interface não implica, por si só, alteração formal dos casos de uso. Este pacote não modifica o frontend, os documentos de requisitos, o workflow ou o repositório remoto.
+
+## Atualização: base mista (30/11/2026)
+
+Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. O XML REAL-06 é representação derivada autorizada, não exportação oficial. Cadastro distingue dados sintéticos, autorização e habilitação para OpenAlex; os quatro DEMO não são consultados. Base esperada: 5 docentes, 6 formações e 16 produções curriculares. Não inventar DOI, ORCID ou instituição ausente. Não incluir o segundo docente antes de autorização. Os XMLs permanecem fora da pasta Pages; o JSON público pode ser acessível sem login real. Consulte [integração OpenAlex](../../INTEGRACAO-OPENALEX.md) e [processamento curricular](../../PROCESSAMENTO-CURRICULAR.md).

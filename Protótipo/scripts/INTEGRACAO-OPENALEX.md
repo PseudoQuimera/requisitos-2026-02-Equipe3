@@ -1,6 +1,6 @@
-# Integração OpenAlex — preparação do protótipo
+# Integração OpenAlex — implementação parcial e evidências
 
-Implementação técnica de 30/11/2026. O RF-04 permanece fora do escopo. Nenhuma mudança nos requisitos formais ou diagramas UML foi realizada. Os demais CDUs continuam com seus dados demonstrativos; os indicadores e relatórios ainda não usam o novo catálogo.
+Registro técnico histórico da implementação de 30/11/2026. RF-04 permanece excluído. A revisão acadêmica posterior está na VD 1.9, SRS 0.8 e UML atualizado. Os demais CDUs continuam com seus dados demonstrativos; os indicadores e relatórios ainda não usam o novo catálogo.
 
 ## Publicação
 
@@ -39,7 +39,7 @@ node --test "Protótipo/scripts/coletar-openalex.test.mjs"
 node "Protótipo/tests/serciente.test.cjs"
 ```
 
-Resultado desta preparação: 9 testes do coletor passaram com respostas simuladas, e a suíte de regressão de frontend passou, incluindo leitura dos JSONs, cards, paginação e cenário inconclusivo. A suíte curricular não pôde ser executada localmente porque o registry npm não resolveu DNS (EAI_AGAIN); a verificação sintática foi realizada e o workflow exige os testes curriculares antes de publicar. A conexão real autenticada e a aparência em navegador ainda não foram validadas. Não há registros reais nem autorização presumida neste ZIP.
+Resultado desta preparação: 9 testes do coletor passaram com respostas simuladas, e a suíte de regressão de frontend passou, incluindo leitura dos JSONs, cards, paginação e cenário inconclusivo. A suíte curricular não pôde ser executada localmente porque o registry npm não resolveu DNS (EAI_AGAIN); a verificação sintática foi realizada e o workflow exige os testes curriculares antes de publicar. Na preparação inicial, a conexão real autenticada e a aparência em navegador ainda não haviam sido validadas; aquela base era sintética. A inclusão autorizada e a execução posterior estão registradas abaixo.
 
 Referências: [API](https://help.openalex.org/api/), [paginação](https://help.openalex.org/api/paging/), [corpus](https://help.openalex.org/data/works/corpus/), [filtros](https://help.openalex.org/api/filtering/).
 
@@ -48,3 +48,7 @@ Referências: [API](https://help.openalex.org/api/), [paginação](https://help.
 Marcelo Bezerra de Alcântara (REAL-06) foi incorporado após confirmação de autorização pelo responsável pelo protótipo. Gabriel permanece fora da base. Esperam-se 5 currículos, 6 formações e 16 produções curriculares (9 do docente real). O XML deriva da página curricular institucional, não de exportação oficial. A instituição de graduação, ORCID e DOI permanecem ausentes; não há ID OpenAlex confirmado. O atributo opcional natureza da produção é preservado no JSON; os três artigos com natureza RESUMO são rotulados como Artigo (resumo). Os demais CDUs permanecem demonstrativos.
 
 Execute o deploy e baixe o artefato revisao-openalex. Para Marcelo (idDocente 6), examine candidatos, ou estado nao_localizado/inconclusivo/falha; não atribua ID sem evidências suficientes. Se uma identidade for confirmada, adicione openalexId ao registro REAL-06 e execute novamente. Nenhuma falha foi induzida para demonstração.
+
+## Evidência recebida após a primeira execução (30/11/2026)
+
+Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy. Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. O artefato tem retenção de três dias conforme deploy.yml. O resultado não exige alterar o mecanismo ou forçar associação nesta etapa. O fluxo principal ainda aguarda validação real. Consulte [relatório de identificação](../../Doc/Relatorios/2026-11-30/03-identificacao-pesquisadores.md). As seções de preparação acima são históricas, não a situação vigente de integração.

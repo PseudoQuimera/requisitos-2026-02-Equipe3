@@ -2,18 +2,19 @@
 
 **Projeto:** SerCiente — Sistema de Gestão da Produção Científica e Internacionalização Docente  
 **Equipe:** Grupo 3 — Requisitos e Modelagem de Sistemas — 2026.2  
-**Versão:** 0.1  
+**Versão:** 0.2  
 **Módulo:** Automações — transversal a M02 e M06  
 **Prioridade:** Essencial (proposta) (RF-18)  
 **Escopo:** Inicial  
 **Situação:** Especificação preliminar; validação institucional pendente.  
-**Referências de versão:** Visão da Demanda v1.8, SRS v0.7 e protótipo v1.5.
+**Referências de versão:** Visão da Demanda v1.9, SRS v0.8 e protótipo v1.6.
 
 ## Histórico de versões
 
 | Data | Versão | Descrição | Responsável |
 | --- | --- | --- | --- |
 | 30/11/2026 | 0.1 | Elaboração da especificação detalhada com base nos requisitos existentes e na inspeção do protótipo v1.5. | Equipe 3 (minuta para revisão) |
+| 30/11/2026 | 0.2 | Atualização de realização e verificação na evolução curricular/OpenAlex. | Minuta para revisão da Equipe 3 |
 
 ## 1. Objetivo
 
@@ -74,6 +75,10 @@ Impedir atualização inválida, preservar integridade, registrar resultado/falh
 
 Não presumir frequência institucional; tratamento de ausência de configuração deve ser validado.
 
+### 5.5 Identidade de pesquisador e dados externos
+
+Quando a fonte exige identificação do pesquisador, usar identificador revisado ou ORCID previamente confirmado com correspondência única. Busca nominal gera candidatos para revisão; não vincular automaticamente. Sem confirmação, não recuperar produções. Distinguir não habilitado, não localizado, inconclusivo, sem produções, falha e sucesso. Em erro de paginação, descartar lote parcial; retenção do catálogo anterior permanece pendente.
+
 ## 6. Pós-condições
 
 - Em caso de sucesso, os registros são atualizados conforme as regras aprovadas, com vínculos e metadados preservados.
@@ -97,12 +102,20 @@ RNF-05, RNF-08 a RNF-13, RNF-15 a RNF-17; RNP-03 e RNP-04 para processamento e c
 
 A seleção acima indica aplicabilidade proposta. Definições, critérios normativos e metas permanecem no SRS; não altera a matriz vigente.
 
-## 8. Representação no protótipo v1.5
+## 8. Representação no protótipo v1.6
 
-**Situação de realização:** processo simulado, sem coletor real.
-Não há tela própria CDU-18. AT-05 pode salvar a preferência local independente no CDU-20 e acionar Coletar agora ou Simular execução/falha no CDU-16. `simularColeta(18)` usa o array fictício `P`; apresenta origem AT-07 / AT-08, temporizador de 1800 ms, progresso indeterminado e contagem de possíveis duplicidades por título normalizado (trim e minúsculas). Não remove duplicados, não importa produções, não consulta Lattes/bases e não altera os registros. A conclusão ou falha simulada entra em `runs`, consultável nos CDUs 15/16 até recarregar. A preferência é local e não controla scheduler; a seleção individual de bases científicas não existe na tela. O AT-05 apenas demonstra o processo, não assume o papel de fonte externa.
+**Situação de realização:** parcial. Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. Os workflows são independentes quanto às coletas; deploy.yml executa processamento curricular e coleta OpenAlex a cada push na main ou disparo manual, sem agendamento. Os controles administrativos continuam simulados e não acionam workflows.
+
+No runner, processar XML, consultar OpenAlex para docentes habilitados após confirmação de identidade, paginar obras por autor e deduplicar por ID da obra dentro do docente. Gerar JSON externo e relatório de revisão; publicar JSON curricular sem identificadores internos de pesquisa. Sem retenção automática do catálogo anterior em caso de falha. Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy.
+
+A simulação administrativa preserva os arrays demonstrativos, carregamento de 1800 ms, contagem por título e histórico volátil; não aciona o pipeline real. A revisão de candidatos é técnica pelo artefato, sem tela própria.
 
 ### 8.1 Referências de implementação
+
+- [Processador curricular](../../Prot%C3%B3tipo/scripts/processar-curriculos.mjs).
+- [Workflow de deploy](../../.github/workflows/deploy.yml).
+- [Coletor OpenAlex](../../Prot%C3%B3tipo/scripts/coletar-openalex.mjs).
+- [Integração OpenAlex](../../Prot%C3%B3tipo/scripts/INTEGRACAO-OPENALEX.md).
 
 - [Recurso compartilhado — coletas-simuladas.js](../../Prot%C3%B3tipo/Frontend/src/serciente/compartilhado/js/coletas-simuladas.js).
 - [Recurso compartilhado — dados-demonstrativos.js](../../Prot%C3%B3tipo/Frontend/src/serciente/compartilhado/js/dados-demonstrativos.js).
@@ -116,14 +129,14 @@ Não há nova captura de tela anexada. A documentação visual será tratada na 
 
 O critério normativo permanece no RF-18 do SRS. Os cenários seguintes detalham sua verificação e distinguem inspeção, asserções offline e lacunas.
 
-| Cenário | Resultado esperado | Evidência e situação na v1.5 |
+| Cenário | Resultado esperado | Evidência e situação na v1.6 |
 | --- | --- | --- |
-| Coleta periódica autorizada | Executar na frequência própria e atualizar dados de teste. | Não implementada; suíte verifica somente configuração e simulação. |
-| Duplicidades e titularidade | Identificar possíveis duplicidades e preservar associações docentes. | Contagem por título inspecionada; regra e importação reais pendentes. |
+| Coleta periódica autorizada | Executar na frequência própria e atualizar dados de teste. | Execução real por deploy/push; periodicidade configurável não implementada. |
+| Duplicidades e titularidade | Identificar possíveis duplicidades e preservar associações docentes. | Deduplicação por ID por docente testada com mocks; identificação inconclusiva real; consolidação pendente. |
 | Registro de resultados/falhas | Registrar origem, data e resultado em histórico consultável. | Suíte verifica falha simulada de CDU-18 durante execução de CDU-19 e dois registros ao concluir. |
-| Independência | Não alterar periodicidade ou estado do outro processo. | Suíte verifica preferências separadas e concorrência simulada; execução real pendente. |
+| Independência | Não alterar periodicidade ou estado do outro processo. | Suíte verifica preferências separadas e concorrência simulada; coletor EURAXESS independente; agendamento real pendente. |
 
-A suíte offline utiliza VM, mocks de DOM, armazenamento e fetch, e temporizadores controlados. O relatório de transferência registra execução bem-sucedida; as asserções citadas são as existentes no código. Nenhum novo teste foi executado para esta especificação. Testes offline não comprovam navegação visual, segurança ou integração institucional real.
+**Evidência atual:** Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy. Consulte [testes e evidências](../../Prot%C3%B3tipo/tests/README.md).
 
 ## 10. Pendências e validação
 
@@ -135,9 +148,9 @@ A suíte offline utiliza VM, mocks de DOM, armazenamento e fetch, e temporizador
 
 ## 11. Referências documentais
 
-- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.8 — necessidades e escopo.
-- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.7 — 3.2.8, 3.2.9, 3.3.2 e 3.8, seções 4 e 5 e Apêndice B.
-- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.6 — atualização posterior prevista.
+- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.9 — necessidades e escopo.
+- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.8 — 3.2.8, 3.2.9, 3.3.2 e 3.8, seções 4 e 5 e Apêndice B.
+- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.8 — realização e evidências atualizadas.
 - [Diagrama de Casos de Uso](../UML/Diagrama%20de%20Casos%20de%20Uso.puml) — associações vigentes.
 - [Índice dos CDUs](README.md) — especificações relacionadas.
 - Relatório de transferência de conhecimento técnico e acadêmico v1.5 — documento fornecido à revisão; não se presume que esteja arquivado no repositório.

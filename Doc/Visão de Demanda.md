@@ -20,10 +20,10 @@
 | Representante responsável pela aprovação | A confirmar |
 | Documento de origem | Visão da Demanda (VD) — SerCiente |
 | Referenciais | IEEE 830-1998; ISO/IEC/IEEE 29148:2011; ISO/IEC 12207 |
-| Versão | 1.8 — consolidação da visão e delimitação do protótipo v1.5 |
-| Documento relacionado | SRS — versão 0.6 (base da revisão) |
-| Protótipo de referência | v1.5 — Sprint 3 / M3 |
-| Data de referência | 29/11/2026 (estado do protótipo) |
+| Versão | 1.9 — evolução curricular e científica com OpenAlex |
+| Documento relacionado | SRS — versão 0.8 |
+| Protótipo de referência | v1.6 — evolução de 30/11/2026 |
+| Data de referência | 30/11/2026 (estado do protótipo) |
 | Data da revisão | 30/11/2026 |
 | Situação | Proposta de revisão acadêmica; validação pela equipe e aprovação institucional pendentes |
 
@@ -42,6 +42,7 @@
 | 28/11/2026 | 1.6 | Consolidação do escopo inicial, atores, automações e rastreabilidade; incorporação dos adendos anteriores. | Grupo 3 — proposta de revisão |
 | 28/11/2026 | 1.7 | Incorporação das colaborações às publicações, com redução de escopo. | Grupo 3 — revisão acadêmica |
 | 30/11/2026 | 1.8 | Consolidação documental da elicitação, distinção entre escopo pretendido e protótipo v1.5, atualização das integrações, entregas, riscos e referências, preservando os identificadores. | Proposta de revisão para o Grupo 3 |
+| 30/11/2026 | 1.9 | Evolução curricular XML/JSON, base mista, OpenAlex e acesso externo às publicações; atualização de realização e riscos, sem homologação. | Proposta de revisão para o Grupo 3 |
 
 ## 1. Objetivo
 
@@ -51,7 +52,7 @@ O SerCiente deverá contemplar informações curriculares, formação e titulaç
 
 A solução deverá apoiar os docentes na consulta de informações relacionadas à própria trajetória acadêmica e científica e os gestores institucionais no acompanhamento da produção, das colaborações e das atividades internacionais, por meio de consultas, indicadores e relatórios.
 
-A versão inicial pretendida prevê dois processos automáticos independentes: coleta de produções científicas e atualização de oportunidades internacionais. A manutenção manual de dados próprios pelo docente permanece condicionada à definição de requisitos e permissões. O protótipo acadêmico v1.5 demonstra esses processos, sem realizar agendamento periódico. A integração técnica parcial com o EURAXESS é descrita nas seções 6.4 e 8.4.
+A versão inicial pretendida prevê dois processos automáticos independentes. Os workflows são independentes quanto às coletas; deploy.yml executa processamento curricular e coleta OpenAlex a cada push na main ou disparo manual, sem agendamento. Os controles administrativos continuam simulados e não acionam workflows. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real.
 
 ## 2. Contexto, problema e descrição da demanda
 
@@ -104,7 +105,7 @@ A documentação atual identifica a DRI como área solicitante e Marcelo Ponte c
 | [Relatório Inicial de Levantamento de Informações do Projeto](Relatorios/Relat%C3%B3rio%20Inicial%20de%20Levantamento%20de%20Informa%C3%A7%C3%B5es%20do%20Projeto.md), v0.1 | Levantamento preliminar de possíveis fontes curriculares (ambiente associado a www2 da Unifor e Lattes), hipóteses e questões de investigação. | Endereço, mecanismos de acesso e viabilidade institucional não confirmados nesse levantamento. |
 | Histórico da Visão v1.0–v1.7, SRS v0.6 e matriz v0.6 | Refinamento acadêmico de escopo, atores, necessidades, requisitos e decisões. | Não substitui validação com as partes interessadas. |
 | Relatórios técnicos de 28 e 29/11/2026 e relatório de transferência v1.5 | Evolução da arquitetura, evidências técnicas e decisões de prototipação. | Não constitui evidência de entrevista ou de aprovação institucional. |
-| Código e testes do protótipo v1.5 | Evidência de implementação, simulação e regressão offline. | Não comprova atendimento integral dos requisitos de produção. |
+| Código e testes do protótipo v1.6 | Evidência de implementação, simulação e regressão offline. | Não comprova atendimento integral dos requisitos de produção. |
 
 O relatório inicial é preservado em sua forma histórica. Os registros disponíveis permitem consolidar o problema e os limites da proposta acadêmica, mas não comprovar a realização de entrevistas, suas respostas ou a homologação da demanda. Roteiros e resultados de entrevistas deverão ser recuperados ou elaborados/registrados conforme sua efetiva realização; as questões em aberto da seção 10 orientam essa atividade. Os logs de prompts registram apoio à elaboração documental, e não atas de entrevistas.
 
@@ -165,7 +166,7 @@ As seções 6.1 a 6.3 descrevem o sistema pretendido, não uma relação de func
 ### 6.1. Incluído no escopo inicial
 
 - Consulta curricular, formação e titulação (RF-01 e RF-02).
-- Consulta e filtragem de produções científicas nacionais e internacionais (RF-03).
+- Consulta e filtragem de produções científicas nacionais e internacionais (RF-03), com identificação da fonte e acesso por endereço externo quando disponível (proposta de refinamento).
 - Consulta de colaborações identificáveis nas publicações (RF-03) e de missões e oportunidades internacionais (RF-07 e RF-08).
 - Consulta de indicadores e geração de relatórios (RF-10 e RF-11).
 - Registro automático e consulta de origem e atualização dos dados (RF-15).
@@ -210,9 +211,9 @@ O projeto acadêmico compreende as entregas previstas na disciplina, sem pressup
 
 O repositório deve ser mantido atualizado, com issues da disciplina, commits organizados por sprint, entregáveis versionados e link informado nas atividades. O acesso do professor (`marcelobezerra-dotcom`), o encerramento das issues e a realização das entregas no AVA dependem de evidências próprias; não são considerados confirmados nesta Visão.
 
-**Delimitação do protótipo v1.5.** O protótipo é uma aplicação web estática, com AVA e login fictícios, três perfis humanos, dez CDUs navegáveis e dois processos de coleta representados sem telas próprias. Currículos, publicações, missões, indicadores, relatórios, usuários e permissões são demonstrados com dados e operações ilustrativos. A exportação de relatórios é simulada.
+**Delimitação do protótipo v1.6.** CDU-01 e CDU-03 compartilham a aba Currículo e produção científica, sem fusão formal. Nove entradas de navegação representam dez CDUs de interface; CDU-18 e CDU-19 são processos. Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. Missões, indicadores, relatórios, usuários e permissões mantêm dados/operações demonstrativos.
 
-O CDU-08 consulta um catálogo real de programas EURAXESS armazenado em JSON; o coletor externo associado ao RF-19 é executável sob demanda, separado da interface. Não há coleta periódica real, coletor de produções científicas, autenticação institucional, API própria ou banco de dados dedicado. No CDU-20, as configurações dos dois processos são independentes e demonstrativas, armazenadas no navegador; o botão de coleta imediata e os estados de execução/falha são simulados. O histórico das execuções simuladas é volátil.
+O CDU-08 consulta o catálogo real de programas EURAXESS em JSON; seu coletor sob demanda permanece independente. Os workflows são independentes quanto às coletas; deploy.yml executa processamento curricular e coleta OpenAlex a cada push na main ou disparo manual, sem agendamento. Os controles administrativos continuam simulados e não acionam workflows. Não há servidor dedicado, API própria, banco institucional ou autenticação real.
 
 A redução do escopo da configuração administrativa real para demonstração interativa foi decisão acadêmica registrada durante o desenvolvimento. Ela não exclui RF-18, RF-19 ou RF-20 do sistema pretendido. A modularização por CDU e os testes de regressão offline estão registrados no relatório de transferência; testes completos em navegador e validação da publicação pós-coleta permanecem pendentes.
 
@@ -254,7 +255,7 @@ As necessidades abaixo derivam da proposta institucional e da análise inicial. 
 | NEC-09, NEC-07 | RF-19 | CDU-19 | AT-10 | Inicial proposto |
 | NEC-07 | RF-20 | CDU-20 | AT-05 | Inicial proposto |
 
-CDU-02 permanece incorporado ao CDU-01. AT-09 relaciona-se à alimentação cadastral (INT-03); sua associação a um CDU permanece a definir. A matriz expressa a proposta acadêmica refletida no SRS 0.6 e no UML 0.6; validação institucional pendente. A coluna Situação indica escopo, não atendimento técnico. A realização demonstrativa, parcial ou não implementada será detalhada no SRS, nos CDUs e na matriz de rastreabilidade durante suas revisões.
+CDU-02 permanece incorporado ao CDU-01. AT-09 relaciona-se à alimentação cadastral (INT-03); sua associação a um CDU permanece a definir. A matriz expressa a proposta acadêmica refletida no SRS 0.8 e no UML vigente; validação institucional pendente. A coluna Situação indica escopo, não atendimento técnico. A realização demonstrativa, parcial ou não implementada será detalhada no SRS, nos CDUs e na matriz de rastreabilidade durante suas revisões.
 
 ## 8. Visão geral da solução
 
@@ -264,7 +265,7 @@ O SerCiente é concebido como uma plataforma de consulta e acompanhamento, com i
 
 A coleta de produções científicas pretendida (RF-18) deverá utilizar AT-07 e AT-08 e identificar coautorias e afiliações quando disponíveis; a atualização de oportunidades internacionais (RF-19) deverá utilizar AT-10 e contemplar editais, chamadas, prazos e disponibilidade conforme a fonte. Os processos deverão ser independentes e ter periodicidades configuráveis separadamente pelo AT-05 (RF-20), sem frequência fixa. AT-09 é fonte prevista de dados cadastrais e vínculos. A manutenção manual de dados próprios permanece a especificar.
 
-Na v1.5, RF-18 é simulado. RF-19 possui coletor real parcial, acionado manualmente no GitHub Actions. RF-20 é demonstrado por preferências locais em horas ou dias; não altera o workflow nem a frequência real. A seleção de fontes e a coleta imediata simulada são extensões da demonstração, não novos requisitos institucionais aprovados.
+Na v1.6, RF-18 possui realização parcial: Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. Os workflows são independentes quanto às coletas; deploy.yml executa processamento curricular e coleta OpenAlex a cada push na main ou disparo manual, sem agendamento. Os controles administrativos continuam simulados e não acionam workflows. RF-20 mantém preferências locais em horas/dias.
 
 ### 8.2. Qualidade, origem e histórico de atualização
 
@@ -276,16 +277,16 @@ O sistema deverá apoiar consultas à produção científica nacional e internac
 
 ### 8.4. Fontes e integrações previstas e situação no protótipo
 
-| INT | Finalidade proposta | Situação na v1.5 |
+| INT | Finalidade proposta | Situação na v1.6 |
 |---|---|---|
-| INT-01 | Integração institucional com Lattes/CNPq (AT-07). | Não implementada. |
-| INT-02 | Bases de publicações científicas (AT-08). | Não implementada. |
+| INT-01 | Integração institucional com Lattes/CNPq (AT-07). | Parcial: XML processado; acesso institucional não realizado. |
+| INT-02 | Bases científicas autorizadas (AT-08). | API OpenAlex real; identificação inconclusiva evidenciada; recuperação real de obras pendente. |
 | INT-03 | Sistemas acadêmicos institucionais (AT-09). | Não implementada. |
 | INT-04 | Fontes de oportunidades internacionais (AT-10). | Parcial: coletor EURAXESS sob demanda e catálogo JSON. |
 | INT-05 | Autenticação institucional. | Não implementada; login fictício. |
-| INT-06 | Registro de resultados das integrações. | Histórico demonstrativo na interface; resultado técnico do coletor separado. |
-| INT-07 | Identificação e registro de falhas. | Falhas simuladas na interface; tratamento de erros do coletor separado. |
-| INT-08 | Registro da última atualização. | Data de coleta no JSON EURAXESS; demais informações demonstrativas. |
+| INT-06 | Registro de resultados. | Artefato de revisão e estados técnicos; interface administrativa demonstrativa. |
+| INT-07 | Identificação e registro de falhas. | Tratamento técnico nos coletores; monitoramento persistente pendente. |
+| INT-08 | Registro da última atualização. | Fonte/data EURAXESS e OpenAlex, sem histórico central. |
 
 A infraestrutura institucional de integração com o Lattes é premissa acadêmica, não fato verificado. Interfaces, autorizações e disponibilidade permanecem sujeitas à avaliação técnica.
 
@@ -332,7 +333,7 @@ A proposta preserva o controle por perfis (RBAC), menor privilégio e rastreabil
 | Dependência | Aprovação formal depende da apreciação da Direção da DRI. | Pendente. |
 | Restrição | Coleta EURAXESS limitada à página pública `/jobs`, sem navegação recursiva ou contorno de restrições. | Diretivas verificadas durante o desenvolvimento; autorização de reutilização não confirmada. |
 | Restrição | Protótipo exclusivamente acadêmico, experimental e não comercial, sem dados pessoais ou credenciais institucionais reais nas telas demonstrativas. | Aplicável ao protótipo; não equivale à conformidade legal integral. |
-| Limitação do protótipo | Configuração e execução administrativa demonstrativas, sem agendamento real, persistência central, integração institucional ou auditoria durável. | Delimitação da v1.5; requisitos do sistema definitivo preservados. |
+| Limitação do protótipo | Configuração e execução administrativa demonstrativas, sem agendamento real, persistência central, integração institucional ou auditoria durável. | Delimitação da v1.6; requisitos do sistema definitivo preservados. |
 | Dependência | Catálogo real depende da estrutura HTML e disponibilidade do EURAXESS e da avaliação das condições de reutilização. | Realização parcial; publicação pós-coleta ainda não validada. |
 
 ## 10. Riscos e questões em aberto
@@ -354,11 +355,11 @@ A proposta preserva o controle por perfis (RBAC), menor privilégio e rastreabil
 | PQ-13 | Como serão considerados docentes inativos e produções anteriores ao vínculo com a Unifor? | Definir critérios temporais e institucionais. |
 | PQ-14 | Quais representantes das áreas de pesquisa e internacionalização participarão da validação? | Identificar junto à DRI. |
 
-### 10.1. Correspondência com as questões em aberto do SRS v0.6
+### 10.1. Correspondência com as questões em aberto do SRS v0.8
 
 Os identificadores PQ foram utilizados com significados parcialmente diferentes na Visão e no SRS. Para preservar referências históricas, as questões desta Visão mantêm seus códigos. A correspondência temática abaixo será utilizada na revisão do SRS; ela não representa renumeração ou encerramento de pendências.
 
-| PQ da Visão | PQ do SRS v0.6 | Correspondência |
+| PQ da Visão | PQ do SRS v0.8 | Correspondência |
 |---|---|---|
 | PQ-01 a PQ-08 | PQ-01 a PQ-08 | Temas equivalentes ou próximos: aprovação, fontes, periodicidade, qualidade, indicadores e permissões. |
 | PQ-09 | PQ-10 (parcial) | Conciliação de dados importados e manuais; possibilidade de atualização pelo docente. |
@@ -377,7 +378,7 @@ Os identificadores PQ foram utilizados com significados parcialmente diferentes 
 | Ausência de autorização formal de reutilização do EURAXESS | Incerteza quanto à reprodução e redistribuição do conteúdo. | Registrar limitação; avaliar condições aplicáveis antes de evolução para publicação recorrente ou uso institucional. |
 | Dependência do HTML externo e dos serviços GitHub | Falhas de extração ou indisponibilidade do catálogo/publicação. | Validações do coletor existentes; teste completo da publicação pendente. |
 | Confusão entre protótipo e sistema definitivo | Interpretação indevida de atendimento aos requisitos. | Diferenciar simulação, realização parcial e capacidade pretendida nos documentos e na demonstração. |
-| Perfis fictícios e armazenamento local | Ausência de segurança e auditoria de produção. | Utilizar apenas dados e credenciais demonstrativos; preservar requisitos de segurança. |
+| Perfis fictícios e armazenamento local | Ausência de segurança e auditoria de produção. | Usar somente dados sintéticos ou expressamente autorizados; credenciais demonstrativas. Arquivos Pages podem ser públicos; preservar requisitos de segurança. |
 | Evidência incompleta de testes visuais e de validação institucional | Cobertura e adequação ainda não comprovadas. | Registrar testes offline realizados, recuperar evidências e executar verificações pendentes. |
 
 ## 11. Documentos relacionados e referências
@@ -385,16 +386,16 @@ Os identificadores PQ foram utilizados com significados parcialmente diferentes 
 | Documento | Responsabilidade | Situação |
 |---|---|---|
 | Propostas de Projetos — Internacionalização e ENADE | Contexto e descrição inicial da oportunidade de projeto. | Referência institucional disponível. |
-| Visão da Demanda (VD) — SerCiente | Contexto, objetivos, escopo, partes interessadas e necessidades. | Versão 1.8 — proposta de revisão. |
-| SRS — SerCiente | Especificação dos requisitos funcionais, não funcionais, interfaces e restrições. | Versão 0.6 — revisão acadêmica. |
+| Visão da Demanda (VD) — SerCiente | Contexto, objetivos, escopo, partes interessadas e necessidades. | Versão 1.9 — proposta de revisão. |
+| SRS — SerCiente | Especificação dos requisitos funcionais, não funcionais, interfaces e restrições. | Versão 0.8 — revisão acadêmica. |
 | Regras de negócio | Critérios de classificação, acompanhamento e gestão das informações. | RN-01 a RN-10 no SRS; revisão pendente. |
 | Casos de uso | Fluxos, atores, precondições, exceções e critérios de aceitação. | 12 CDUs ativos; detalhamento previsto em `Doc/CDUs/`. |
 | Catálogo de indicadores | Definições, medidas, fontes, regras de cálculo e periodicidade. | A validar. |
-| Arquitetura e integrações | Definições técnicas e contratos de comunicação com fontes externas. | Relatórios de 28 e 29/11 e relatório de transferência v1.5; consolidação pendente. |
+| Arquitetura e integrações | Definições técnicas e contratos de comunicação com fontes externas. | Relatórios históricos de 28–29/11 e [relatórios de 30/11](Relatorios/README.md). |
 | Glossário | Definições dos termos acadêmicos, científicos e de internacionalização. | Seção 1.3 do SRS; revisão pendente. |
-| Matriz de rastreabilidade | Relações entre necessidades, funcionalidades, RFs, CDUs, atores e integrações. | Versão 0.6; atualização posterior. |
+| Matriz de rastreabilidade | Relações entre necessidades, funcionalidades, RFs, CDUs, atores e integrações. | Versão 0.8; realização e evidências atualizadas. |
 | Diagramas UML | Casos de uso, componentes e implantação. | Casos de uso existente; componentes e implantação a elaborar ou recuperar. Organização prevista em `Doc/UML/`. |
-| Protótipo navegável | Demonstração funcional e integração parcial real. | v1.5; documentação visual e testes em navegador a completar. |
+| Protótipo navegável | Demonstração funcional e integração parcial real. | v1.6; documentação visual e testes em navegador a completar. |
 | Relatório inicial de levantamento | Registro das hipóteses e fontes iniciais. | v0.1; preservado como histórico. |
 | Descrição das Entregas | Exigências acadêmicas M1, M2 e M3. | Referência da disciplina. |
 
@@ -412,7 +413,7 @@ A aplicação desses referenciais deverá observar as orientações acadêmicas 
 
 ### 12.1. Situação da validação
 
-Esta versão consolida a proposta de solução e as decisões acadêmicas documentadas, distinguindo a implementação v1.5 das capacidades pretendidas, mas **não representa aprovação institucional**. As prioridades, integrações, indicadores, regras de negócio e responsabilidades ainda dependem de validação com os representantes da Unifor.
+Esta versão consolida a proposta de solução e as decisões acadêmicas documentadas, distinguindo a implementação v1.6 das capacidades pretendidas, mas **não representa aprovação institucional**. As prioridades, integrações, indicadores, regras de negócio e responsabilidades ainda dependem de validação com os representantes da Unifor.
 
 ### 12.2. Pendências para validação
 
@@ -429,7 +430,7 @@ Esta versão consolida a proposta de solução e as decisões acadêmicas docume
 - Definir perfis, permissões e responsabilidades de cadastro e manutenção.
 - Esclarecer a necessidade e o processo de registro das missões internacionais.
 - Compatibilizar a consulta inicial de oportunidades e as automações com o SRS, sem converter simulações em integrações reais.
-- Verificar o protótipo v1.5 em navegador, sua publicação e o fluxo pós-coleta, registrando resultados efetivamente obtidos.
+- Verificar o protótipo v1.6 em navegador, sua publicação e o fluxo pós-coleta, registrando resultados efetivamente obtidos.
 - Conferir os entregáveis acadêmicos, as issues, milestones e evidências de acesso do professor.
 - Revisar a rastreabilidade entre necessidades, requisitos, casos de uso e diagramas.
 
@@ -444,6 +445,13 @@ Esta versão consolida a proposta de solução e as decisões acadêmicas docume
 | 1.6 | Grupo 3 | 28/11/2026 | Proposta de revisão | Consolidação acadêmica; validação institucional pendente. |
 | 1.7 | Grupo 3 | 28/11/2026 | Proposta de revisão | Redução de colaborações; validação institucional pendente. |
 | 1.8 | Grupo 3 (revisão proposta) | 30/11/2026 | Proposta de revisão | Consolidação acadêmica e técnica; revisão pela equipe e validação institucional pendentes. |
+| 1.9 | Grupo 3 (revisão proposta) | 30/11/2026 | Proposta de revisão | Evolução curricular e OpenAlex; revisão pela equipe e validação institucional pendentes. |
 | A aprovar | Direção da DRI | A preencher | Pendente | Registrar decisão formal, responsável, data e ressalvas. |
 
 **Nota:** a elaboração desta versão não representa aprovação institucional da demanda, nem confirmação de que todas as funcionalidades, regras ou integrações serão implementadas.
+
+### Registro complementar da revisão 1.9
+
+Fontes Lattes e OpenAlex apresentadas separadamente; sem deduplicação consolidada. Links externos para publicação original, versão aberta e registro OpenAlex quando disponíveis; sem hospedagem de textos integrais. Afiliação não equivale a nacionalidade ou parceria institucional. JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício.
+
+Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy. A autorização de uso do currículo relatada não comprova autorização institucional nem conformidade integral com a LGPD. O segundo docente considerado permanece fora da base.

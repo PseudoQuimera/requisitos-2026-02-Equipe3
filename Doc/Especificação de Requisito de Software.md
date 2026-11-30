@@ -16,12 +16,12 @@
 | Responsável pela elaboração | Grupo 3 |
 | Responsável pela aprovação formal | Direção da DRI |
 | Nome do responsável pela aprovação | A confirmar |
-| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.8 — consolidação da visão e delimitação do protótipo |
+| Documento de origem | Visão da Demanda (VD) — SerCiente, versão 1.9 |
 | Referencial de especificação | IEEE 830-1998 e ISO/IEC/IEEE 29148:2011 |
 | Processo de ciclo de vida | ISO/IEC 12207 |
-| Versão do SRS | 0.7 |
-| Protótipo de referência | v1.5 — Sprint 3 / M3 |
-| Data de referência técnica | 29/11/2026 |
+| Versão do SRS | 0.8 |
+| Protótipo de referência | v1.6 — evolução de 30/11/2026 |
+| Data de referência técnica | 30/11/2026 |
 | Data da revisão | 30/11/2026 |
 | Situação | Rascunho consolidado para revisão acadêmica e validação; não aprovado institucionalmente |
 
@@ -40,6 +40,7 @@
 | 28/11/2026 | 0.5 | Consolidação do escopo inicial, atores, automações, permissões e rastreabilidade. | Grupo 3 — revisão acadêmica |
 | 28/11/2026 | 0.6 | Incorporação de RF-06 ao RF-03 e redução de abrangência. | Grupo 3 — revisão acadêmica |
 | 30/11/2026 | 0.7 | Revisão integral com base na VD 1.8 e no protótipo 1.5; separação entre escopo, realização e verificação; atualização de interfaces, dados, integrações, restrições, indicadores, rastreabilidade e artefatos; preservação dos requisitos e decisões anteriores. | Proposta de revisão para o Grupo 3 |
+| 30/11/2026 | 0.8 | Refinamento proposto de RF-03; atualização da realização de RF-01/02/03/18, integrações, dados, segurança e evidências do OpenAlex; identificadores e escopo preservados. | Proposta de revisão para o Grupo 3 |
 
 ## Convenção de versionamento
 
@@ -117,7 +118,7 @@ O documento deverá servir como referência para:
 -   Acompanhamento da evolução dos requisitos.
 -   Verificação da conformidade do software com as necessidades institucionais aprovadas.
 
-A elaboração desta versão é conduzida pelo Grupo 3, considerando a Visão da Demanda (VD) do SerCiente, versão 1.8, e as informações institucionais apresentadas na identificação deste documento.
+A elaboração desta versão é conduzida pelo Grupo 3, considerando a Visão da Demanda (VD) do SerCiente, versão 1.9, e as informações institucionais apresentadas na identificação deste documento.
 
 Os requisitos aqui apresentados possuem caráter preliminar e deverão ser discutidos e validados com os representantes da DRI e demais áreas institucionais envolvidas.
 
@@ -135,7 +136,7 @@ A obtenção automática de informações dependerá da disponibilidade de mecan
 
 ### Delimitação da entrega acadêmica
 
-O escopo inicial acima descreve o **sistema pretendido**, e não uma declaração de implementação integral. O protótipo v1.5 é uma demonstração navegável estática, com AVA e login fictícios, três perfis humanos e dez telas de CDU; os CDUs 18 e 19 representam processos, não telas independentes. A única alimentação real externa identificada na implementação é a coleta parcial de programas do EURAXESS, independente da configuração administrativa demonstrativa. A conclusão da implementação do protótipo no escopo acadêmico não implica homologação institucional nem conclusão dos requisitos de produção.
+O escopo inicial acima descreve o **sistema pretendido**, não uma implementação integral. CDU-01 e CDU-03 compartilham a aba Currículo e produção científica, sem fusão formal. Nove entradas de navegação representam dez CDUs de interface; CDU-18 e CDU-19 são processos. Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. O EURAXESS permanece integração parcial independente; login, administração e controles de coleta são demonstrativos. Não há homologação institucional.
 
 A M1 abrange elicitação, requisitos, backlog e UML inicial; a M2, SRS, consistência, UML atualizado, wireframes e protótipo navegável; a M3, apresentação e demonstração do projeto. A revisão documental é posterior ao marco de referência de 29/11/2026 e não comprova entrega tempestiva, aprovação ou encerramento de issues.
 
@@ -215,7 +216,7 @@ Qualquer ampliação desses limites deverá ser submetida à análise de impacto
 | REF-01 | IEEE Std 830-1998 — IEEE Recommended Practice for Software Requirements Specifications. |
 | REF-02 | ISO/IEC 12207 — Software Life Cycle Processes. |
 | REF-03 | ISO/IEC/IEEE 29148:2011 — Systems and Software Engineering: Life Cycle Processes — Requirements Engineering. |
-| REF-04 | [Visão da Demanda — SerCiente](Vis%C3%A3o%20de%20Demanda.md), versão 1.8, 30/11/2026; versão 1.7 de 28/11/2026 preservada no histórico. |
+| REF-04 | [Visão da Demanda — SerCiente](Vis%C3%A3o%20de%20Demanda.md), versão 1.9, 30/11/2026; versão 1.7 de 28/11/2026 preservada no histórico. |
 | REF-05 | Documento de propostas de projetos de sistemas — Internacionalização e ENADE, semestre 2026.2, Eixo I, proposta 2. |
 | REF-06 | Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD). |
 
@@ -350,17 +351,17 @@ Como proposta inicial, considera-se:
 
 Tecnologias, sistemas operacionais, navegadores homologados e infraestrutura permanecem como informações a determinar.
 
-### 2.4.1 Ambiente efetivamente utilizado no protótipo v1.5
+### 2.4.1 Ambiente efetivamente utilizado no protótipo v1.6
 
 | Elemento | Implementação e limite |
 |---|---|
 | Navegador | HTML, CSS e JavaScript; AVA/login demonstrativos e página única SerCiente com módulos por CDU e recursos compartilhados. |
-| Dados de demonstração | Objetos e arrays JavaScript, estado em memória; não há banco de dados institucional. |
+| Dados curriculares e científicos | XML, cadastro e catálogo complementar; JSON curricular e científico gerados no runner. Fallback e demais módulos demonstrativos. |
 | Preferências de coleta | LocalStorage na mesma origem/navegador, sem sincronização, identidade autenticada ou acesso pelo runner. |
 | Catálogo de oportunidades | JSON versionado, consultado por HTTP pelo CDU-08; não há API própria. |
-| Extração externa | Node.js 24 no workflow e Cheerio 1.1.2; execução em runner temporário do GitHub Actions. |
+| Extração externa | Node.js 24 / SAXES 6.0.0 (currículos); API OpenAlex; Cheerio 1.1.2 (EURAXESS); runners temporários GitHub Actions. |
 | Publicação | GitHub Pages, raiz `Protótipo/Frontend/src`; caminho de publicação condicional pós-coleta implementado, ainda sem validação completa. |
-| Testes | Suíte Node.js offline com mocks; não equivale a teste em navegador ou à homologação do ambiente institucional. |
+| Testes | Testes curriculares, coletor OpenAlex e regressão frontend no deploy; validação visual e institucional pendentes. |
 
 Não há backend Java, servidor de aplicação permanente, banco de dados dedicado, API de configuração, autenticação institucional ou agendador periódico implementados. As propostas de arquitetura registradas em relatórios anteriores permanecem como histórico, não como descrição vigente. A execução local do catálogo requer servidor HTTP (não apenas abertura por `file://`).
 
@@ -399,7 +400,7 @@ As premissas acima dizem respeito ao sistema pretendido; sua realização não f
 -   Validação das necessidades pela DRI.
 -   Aprovação formal pela Direção da DRI.
 
-Para o protótipo v1.5, a disponibilidade do catálogo depende do JSON publicado; novas extrações dependem da estrutura HTML, disponibilidade e condições de acesso do EURAXESS e da execução autorizada no GitHub. A reutilização do conteúdo permanece sem confirmação formal. A disponibilidade de Erasmus+ e DAAD como fontes reais não foi verificada.
+Para o protótipo v1.6, a disponibilidade do catálogo depende do JSON publicado; novas extrações dependem da estrutura HTML, disponibilidade e condições de acesso do EURAXESS e da execução autorizada no GitHub. A reutilização do conteúdo permanece sem confirmação formal. A disponibilidade de Erasmus+ e DAAD como fontes reais não foi verificada.
 
 ## 2.7 Distribuição e priorização dos requisitos
 
@@ -510,7 +511,7 @@ Verificação: inspeção dos contratos e testes de integração.
 
 Os protocolos, formatos e mecanismos de autenticação ainda deverão ser definidos.
 
-**Cobertura das interfaces no protótipo:** RI-01 a RI-05 são representadas por login fictício, menus por perfil, consultas, filtros, mensagens e indicadores provisórios. RI-06 a RI-08 não possuem integração real. RI-09 e RI-11 possuem realização técnica parcial: o coletor obtém HTML por HTTPS de `/jobs` e o CDU-08 lê JSON do próprio site; não há consulta direta ao EURAXESS no navegador. RI-10 permanece pendente de teste nos dispositivos e navegadores homologados. A cobertura não substitui os critérios de verificação acima.
+**Cobertura das interfaces no protótipo:** RI-01 a RI-05 são representadas por login demonstrativo e consultas; RI-06 a RI-08 têm realização parcial por processamento XML e API OpenAlex, sem integração institucional Lattes/sistemas acadêmicos. RI-09/11: EURAXESS e comunicação HTTPS; navegador lê JSON estático. JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício.
 
 * * *
 
@@ -583,13 +584,13 @@ As publicações poderão incluir:
 -   Trabalhos apresentados em eventos.
 -   Outras categorias institucionais aprovadas.
 
-A consulta deverá permitir filtros por docente, tipo de produção, ano, periódico e editora, conforme a disponibilidade dos dados. Deverá apresentar coautorias e afiliações institucionais disponíveis, vinculadas à produção correspondente. Na versão inicial, colaborações científicas limitam-se às coautorias e afiliações institucionais identificáveis nos metadados das produções coletadas. Projetos conjuntos, grupos de pesquisa e outras parcerias sem produção registrada ficam fora do escopo inicial e poderão ser avaliados futuramente. A ausência de registros não implica inexistência de colaboração; a cobertura depende da disponibilidade, completude e qualidade dos metadados. Não haverá cadastro manual de colaborações.
+A consulta deverá permitir filtros por docente, tipo de produção, ano, periódico e editora, conforme a disponibilidade dos dados. Como refinamento proposto nesta revisão, deverá identificar a fonte, permitir consulta por fonte e disponibilizar endereços externos para a publicação original e versão aberta quando informados, sem armazenar textos integrais. Deverá apresentar coautorias e afiliações institucionais disponíveis, vinculadas à produção correspondente. Na versão inicial, colaborações científicas limitam-se às coautorias e afiliações institucionais identificáveis nos metadados das produções coletadas. Projetos conjuntos, grupos de pesquisa e outras parcerias sem produção registrada ficam fora do escopo inicial e poderão ser avaliados futuramente. A ausência de registros não implica inexistência de colaboração; a cobertura depende da disponibilidade, completude e qualidade dos metadados. Não haverá cadastro manual de colaborações.
 
 **Atores:** AT-01, AT-02.
 
 **Prioridade:** Essencial.
 
-**Critério de aceitação:** Dada uma base de publicações cadastradas ou importadas, o usuário deverá conseguir consultar as produções, aplicar os filtros disponíveis e visualizar coautorias e afiliações quando presentes; metadados ausentes devem ser indicados sem inferir inexistência de colaboração.
+**Critério de aceitação:** Dada uma base de publicações cadastradas ou importadas, o usuário deverá conseguir consultar as produções, aplicar os filtros disponíveis e visualizar coautorias e afiliações quando presentes; metadados ausentes devem ser indicados sem inferir inexistência de colaboração. Identificar a fonte, disponibilizar links externos válidos quando existentes e sinalizar sua ausência, sem garantir acesso integral (refinamento proposto).
 
 **Verificação:** Teste funcional.
 
@@ -903,15 +904,15 @@ Permitir ao AT-05 configurar independentemente a periodicidade de RF-18 e RF-19,
 
 **Situação:** Escopo inicial; validação institucional pendente.
 
-### 3.2.9 Situação de realização dos requisitos no protótipo v1.5
+### 3.2.9 Situação de realização dos requisitos no protótipo v1.6
 
 As descrições a seguir registram a cobertura técnica observada, sem modificar a situação de escopo ou aprovação dos requisitos da seção 3.2. Os critérios de aceitação do sistema pretendido não são substituídos pelos testes do protótipo.
 
 | RF / CDU | Realização | Comportamento observado e lacunas |
 |---|---|---|
-| RF-01 / CDU-01 | Demonstrativa | Consulta de dados curriculares fictícios; AT-01 vê dados próprios do perfil de exemplo e AT-02 seleciona docentes de exemplo. Sem integração institucional. |
-| RF-02 / CDU-01 | Demonstrativa | Consulta de formação, titulação, instituições e países fictícios; mantém incorporação de CDU-02. |
-| RF-03 / CDU-03 | Demonstrativa | Publicações de exemplo; filtros por docente (gestor), tipo e ano. Periódico/editora aparece como coluna, não filtro. Exibe instituições e países associados; não apresenta nomes de coautores. Ausência de metadados não implica ausência de colaboração. |
+| RF-01 / CDU-01 | Parcial | Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. Consulta própria ou seleção pelo gestor; fallback demonstrativo. |
+| RF-02 / CDU-01 | Parcial | Formação e titulação normalizadas, com origem da titulação e instituições/países conforme disponibilidade; CDU-02 incorporado. |
+| RF-03 / CDU-03 | Parcial | Fontes Lattes e OpenAlex apresentadas separadamente; sem deduplicação consolidada. Links externos para publicação original, versão aberta e registro OpenAlex quando disponíveis; sem hospedagem de textos integrais. Afiliação não equivale a nacionalidade ou parceria institucional. Busca textual título/autor/veículo, tipo/ano, paginação de 12 no catálogo externo; OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. |
 | RF-04 / CDU-04 | Não aplicável | Excluído; identificação histórica preservada. |
 | RF-05 / CDU-05 | Não implementado como CDU próprio | Evolução futura; filtros temporais de outros CDUs não reativam o requisito. |
 | RF-06 / CDU-06 | Incorporado | Cobertura registrada em RF-03, sem implementação independente. |
@@ -923,10 +924,10 @@ As descrições a seguir registram a cobertura técnica observada, sem modificar
 | RF-12 / CDU-12 | Não implementado | Governança pendente. |
 | RF-13 / CDU-13 | Não implementado | Governança pendente. |
 | RF-14 / CDU-14 | Não aplicável | Suspenso; verificações de duplicidade das coletas não o reativam. |
-| RF-15 / CDU-15 | Demonstrativa na interface; metadados reais parciais fora dela | Tabela de exemplos e histórico simulado em memória. O JSON real possui fonte e data de coleta, mas não alimenta automaticamente o histórico do CDU-15. |
-| RF-16 / CDU-16 | Demonstrativa | Situação de integrações institucionais de exemplo; simulação de execução e falha. Sem consulta aos logs do GitHub ou monitoramento real. A mensagem genérica de ausência de integrações na tela não contempla o coletor externo independente. |
+| RF-15 / CDU-15 | Parcial técnica; interface demonstrativa | Fonte, data e estado nos JSONs e artefato OpenAlex; histórico administrativo volátil não integrado. |
+| RF-16 / CDU-16 | Demonstrativa | Artefato de revisão e estados técnicos externos à interface; sem monitoramento persistente. |
 | RF-17 / CDU-17 | Demonstrativa | Habilitação, perfil e ativação/desativação de usuários fictícios, com registro em memória; não modifica autenticação ou permissões reais. |
-| RF-18 / CDU-18 | Demonstrativa | Simulação de coleta científica em CDU-16/20, sem acesso a AT-07/08, sem agendamento real. |
+| RF-18 / CDU-18 | Parcial | Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. Os workflows são independentes quanto às coletas; deploy.yml executa processamento curricular e coleta OpenAlex a cada push na main ou disparo manual, sem agendamento. Os controles administrativos continuam simulados e não acionam workflows. |
 | RF-19 / CDU-19 | Parcial, coleta real sob demanda | Coletor EURAXESS independente, disparado manualmente via GitHub Actions; publicação condicional implementada, ainda não validada de ponta a ponta. Sem agendamento. A execução na interface é exclusivamente simulada. |
 | RF-20 / CDU-20 | Demonstrativa | Preferências independentes em horas/dias, salvas no LocalStorage; escolha de fontes de oportunidades e coleta manual simulada. Não altera a execução real nem o cron (inexistente). |
 
@@ -1002,14 +1003,16 @@ Os atributos candidatos incluem:
 
 | Conjunto | Estrutura e limite |
 |---|---|
-| Currículos, publicações, missões, usuários e metadados de exemplo | Arrays/objetos JavaScript e estado de sessão; não correspondem a registros institucionais consultados em produção. |
+| Currículos e produção Lattes | `curriculos.json` (v1.1): fonte, natureza, titularidade, formação, produção, dados sintéticos/reais autorizados; XML intermediário normalizado. |
+| Produção OpenAlex | `openalex.json` (v1.0): docente, estado/data, obras, DOI, links, licença, autores, instituições/país/ROR quando disponíveis; nulos/listas vazias. |
+| Missões, indicadores, relatórios, usuários | Dados JavaScript demonstrativos; não migrados para o novo contrato. |
 | Catálogo EURAXESS | `oportunidades.json` contém `fonte`, `coletadoEm` e `registros`; cada registro possui `titulo`, `pais` (nulo para programas europeus), `descricao`, `link`, `grupo` e `fonte`. Grupos: `nacional-regional` e `europeu`. |
 | Preferências de coleta | Chave `serciente:configuracao-coletas:v1` no LocalStorage; processos 18 e 19 inicialmente sem configuração, com `quantidade`, `unidade` e, apenas para 19, `fontes`. |
 | Histórico de execuções simuladas | Estado em memória com processo, origem, data/hora local e resultado; não contém usuário autenticado nem constitui trilha de auditoria. |
 
 O snapshot de 29/11/2026 contém 120 programas (117 nacionais/regionais e 3 europeus), não 120 vagas abertas. Seu campo `coletadoEm` contém apenas a data; o coletor escreve data/hora ISO quando executado. Não há prazo, área ou modalidade estruturados nem controle de vigência no catálogo. As descrições permanecem no idioma original.
 
-RD-01 a RD-05, RD-08 a RD-12 e RD-14/15 não possuem persistência institucional comprovada; RD-07 permanece fora do escopo inicial. RD-06 é representado pela rejeição de chaves duplicadas no coletor e por contagem simulada de títulos; RD-13 tem realização parcial nos metadados do JSON e representação demonstrativa nas telas. Os requisitos de dados pretendidos permanecem inalterados.
+RD-01 a RD-06 e RD-09 possuem realização parcial nos contratos curriculares e científicos, sem persistência institucional. RD-06: deduplicação por ID OpenAlex por docente; sem consolidação entre docentes ou fontes; critérios institucionais pendentes. RD-07 permanece fora do escopo. RD-13 parcial (fonte, estado, data); demais dados institucionais não comprovados. JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício. Consulte [processamento curricular](../Prot%C3%B3tipo/scripts/PROCESSAMENTO-CURRICULAR.md) e [integração OpenAlex](../Prot%C3%B3tipo/scripts/INTEGRACAO-OPENALEX.md).
 
 ## 3.4 REQUISITOS DE DESEMPENHO
 
@@ -1045,7 +1048,7 @@ Verificação: análise técnica e teste de capacidade.
 
 * * *
 
-**Situação de verificação na v1.5:** não foram estabelecidos ou medidos limites institucionais de desempenho, carga, concorrência ou escalabilidade. A duração programada da simulação (1,8 s) não é métrica de tempo de coleta; o bloqueio de repetição por processo no navegador não comprova controle de concorrência multiusuário ou do runner.
+**Situação de verificação na v1.6:** não foram estabelecidos ou medidos limites institucionais de desempenho, carga, concorrência ou escalabilidade. A duração programada da simulação (1,8 s) não é métrica de tempo de coleta; o bloqueio de repetição por processo no navegador não comprova controle de concorrência multiusuário ou do runner.
 
 ## 3.5 RESTRIÇÕES DE PROJETO
 
@@ -1179,7 +1182,7 @@ Verificação: inspeção e testes de acessibilidade.
 | RNF-04 a RNF-07 | Menu e validação lógica por perfil, HTTPS do fluxo externo, token restrito ao runner; não há autorização no servidor, identidade real, auditoria durável nem teste de segurança abrangente. |
 | RNF-08 a RNF-10 | Dados acadêmicos de exemplo; política de tratamento de dados pessoais reais e conformidade institucional não validadas. |
 | RNF-11 | Validações de extração, escrita temporária seguida de renomeação do JSON, validação de preferências locais; não comprova integridade transacional central, backup ou recuperação. |
-| RNF-12 | Rejeição de duplicatas pela chave `grupo/pais/titulo` no coletor e contagem simulada por título; critérios institucionais de deduplicação pendentes. |
+| RNF-12 | Rejeição de duplicatas EURAXESS pela chave `grupo/pais/titulo`; OpenAlex deduplica por ID dentro do docente; contagem simulada por título; critérios institucionais de deduplicação pendentes. |
 | RNF-13 | Metadados reais do JSON e histórico demonstrativo em memória; rastreabilidade de produção incompleta. |
 | RNF-14 | Fórmulas demonstrativas, sem homologação; divergências detalhadas no Apêndice A. |
 | RNF-15 | Dependência do GitHub e fontes externas; SLA e monitoramento de disponibilidade não definidos. |
@@ -1212,7 +1215,7 @@ Esta seção complementa os requisitos de qualidade relacionados à proteção d
 
 * * *
 
-**Limitações de segurança do protótipo (RSP-01 a RSP-08):** a entrada AVA e o login são fictícios, com credenciais públicas de exemplo, mensagens entre iframes e perfis selecionáveis por hash. Os controles JavaScript não impedem a manipulação do estado pelo visitante. O histórico de usuários e de coletas é volátil; preferências locais não representam dados isolados por conta autenticada. Não há autenticação institucional, RBAC no servidor, auditoria persistente, política de retenção homologada ou exportação efetiva de relatórios. Não inserir dados pessoais ou credenciais institucionais reais no protótipo público. O token de publicação é administrado no ambiente GitHub Actions, não no frontend; esse cuidado não comprova conformidade de segurança do sistema.
+**Limitações de segurança do protótipo (RSP-01 a RSP-08):** JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício.  a entrada AVA e o login são fictícios, com credenciais públicas de exemplo, mensagens entre iframes e perfis selecionáveis por hash. Os controles JavaScript não impedem a manipulação do estado pelo visitante. O histórico de usuários e de coletas é volátil; preferências locais não representam dados isolados por conta autenticada. Não há autenticação institucional, RBAC no servidor, auditoria persistente, política de retenção homologada ou exportação efetiva de relatórios. Não inserir dados pessoais ou credenciais institucionais reais no protótipo público. O token de publicação é administrado no ambiente GitHub Actions, não no frontend; esse cuidado não comprova conformidade de segurança do sistema.
 
 ## 3.8 REQUISITOS DE INTEGRAÇÃO
 
@@ -1231,18 +1234,24 @@ Integrações condicionadas à autorização e viabilidade técnica.
 
 Verificação: testes com fontes autorizadas ou simuladas, distinguindo evidência de protótipo de integração real.
 
-### 3.8.1 Realização das integrações na v1.5
+### 3.8.1 Realização das integrações na v1.6
 
 | INT | Realização e lacunas |
 |---|---|
-| INT-01 | Não implementada; mecanismo institucional de acesso ao Lattes ainda não confirmado. |
-| INT-02 | Não implementada; bases científicas e autorizações a definir. |
+| INT-01 | Parcial: processamento de XML; acesso institucional Lattes não realizado. |
+| INT-02 | Parcial: API OpenAlex real, identificação inconclusiva evidenciada; recuperação real pendente. |
 | INT-03 | Não implementada; vínculo indireto com RF-01 preservado, sem CDU direto. |
 | INT-04 | Parcial: coletor EURAXESS sob demanda e catálogo estático; fontes adicionais, agendamento e autorização de reutilização pendentes. |
 | INT-05 | Não implementada; login AVA é fictício. |
-| INT-06 | Resultados técnicos do coletor e artifact; interface administrativa simula resultados, sem comunicação com registros reais. |
-| INT-07 | Erros técnicos interrompem o coletor; não há monitoramento administrativo integrado. Falhas na interface são simuladas. |
-| INT-08 | Data de coleta e fonte no JSON real; histórico integrado e persistente não realizado. |
+| INT-06 | Resultados técnicos dos coletores e artefato de revisão OpenAlex; sem histórico administrativo integrado. |
+| INT-07 | Tratamento de falhas dos coletores; OpenAlex descarta lote parcial em erro de paginação, sem retenção automática anterior; monitoramento persistente pendente. |
+| INT-08 | Fonte/data de coleta no EURAXESS e OpenAlex, quando habilitado; histórico integrado não realizado. |
+
+### 3.8.1.1 Integração científica e processamento curricular (INT-01/02)
+
+Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. OpenAlex: integração real pela API oficial, pesquisa de autores evidenciada; identidade inconclusiva para o docente real, três candidatos não vinculados. Recuperação paginada de produções implementada e testada com respostas simuladas, ainda sem validação real. Os workflows são independentes quanto às coletas; deploy.yml executa processamento curricular e coleta OpenAlex a cada push na main ou disparo manual, sem agendamento. Os controles administrativos continuam simulados e não acionam workflows. Fontes Lattes e OpenAlex apresentadas separadamente; sem deduplicação consolidada. Links externos para publicação original, versão aberta e registro OpenAlex quando disponíveis; sem hospedagem de textos integrais. Afiliação não equivale a nacionalidade ou parceria institucional. JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício.
+
+A identidade exige ID OpenAlex revisado ou ORCID previamente confirmado com correspondência única; pesquisa por nome completo e variantes bibliográficas somente retorna candidatos para revisão. Consulta de obras por autor confirmado, corpus=all, cursor e 100 registros por página, sem filtro prévio por ano ou tipo. Estados: nao_habilitado, nao_localizado, inconclusivo, sem_producoes, falha e sucesso. A ausência de resultado não indica inexistência de produção. Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy.
 
 ### 3.8.2 Integração parcial com EURAXESS (INT-04)
 
@@ -1327,19 +1336,20 @@ A aprovação formal da especificação deverá ser realizada pela Direção da 
 
 ### 4.3.1 Evidências de verificação do protótipo
 
-A matriz acima descreve a aceitação pretendida. A suíte `Protótipo/tests/serciente.test.cjs` executa scripts em ambiente Node.js com mocks de DOM, LocalStorage, fetch e temporizadores; não acessa a rede e não realiza navegação visual. O relatório de transferência registra execução bem-sucedida da versão final em Node.js v22.16.0 e checagem de sintaxe JavaScript, além da execução anterior da suíte v1.4 relatada pelo usuário. Os resultados são evidências de regressão lógica, não homologação.
+A matriz acima descreve a aceitação pretendida. Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy. Consulte [testes e evidências](../Prot%C3%B3tipo/tests/README.md).
 
 | RF / aspecto | Verificação disponível | Limite / próxima verificação |
 |---|---|---|
-| RF-01, RF-02, RF-03, RF-07, RF-10, RF-11, RF-17 | Associação perfil/CDU e geração de cabeçalho verificadas offline | Testar fluxos completos, campos, filtros, cálculos, exportação e permissões; dados fictícios. |
+| RF-01, RF-02, RF-03 | Regressão frontend: consulta unificada, filtros, dados ausentes, paginação e estado inconclusivo com mocks | Validar dados reais, links, identidade confirmada e controle de acesso. |
+| RF-07, RF-10, RF-11, RF-17 | Menus e cabeçalhos | Fluxos, cálculos, exportação e permissões de produção pendentes. |
 | RF-08 | JSON local via fetch simulado, geração de cards, busca sem resultado e limpeza | Testar aparência, paginação, links, demais filtros, erro, responsividade e catálogo publicado. |
-| RF-15, RF-16, RF-18, RF-19 | Histórico demonstrativo, falha simulada, carregamento e conclusão | Não prova importação real nem monitoramento; validar publicação do coletor e rastreabilidade real separadamente. |
+| RF-15, RF-16, RF-18, RF-19 | Histórico/falhas simuladas; 9 testes OpenAlex com mocks e artefato real de identificação inconclusiva | Recuperação real, monitoramento persistente, agendamento e publicação pós-coleta pendentes. |
 | RF-20 | Rejeição de perfis indevidos, intervalos/fontes inválidos, seleção geral/parcial, independência, persistência mockada, recuperação de JSON corrompido, execução concorrente por processo e bloqueio de repetição | Testar formulários e armazenamento em navegador real, inclusive falha de gravação; aplicação a um agendador real não implementada. |
-| RNF-16 | Testes de regressão e inspeção da modularização | Expandir cobertura; não existe CI de testes na versão final. |
+| RNF-16 | Testes de regressão e inspeção da modularização | Expandir cobertura; deploy.yml executa testes antes da publicação; logs completos pendentes. |
 
-Comando de regressão offline a partir da raiz: `node "Protótipo/tests/serciente.test.cjs"`. A suíte não requer Cheerio; a dependência pertence ao coletor. Para testar a interface localmente: `python -m http.server 8000 --directory "Protótipo/Frontend/src"` e acessar `http://localhost:8000/`.
+Comando de regressão offline a partir da raiz: `node "Protótipo/tests/serciente.test.cjs"`. A suíte não requer Cheerio; a dependência pertence ao coletor. Para testar a interface localmente: `npx http-server "Protótipo/Frontend/src" -p 8000` e acessar `http://localhost:8000/`.
 
-Continuam pendentes: evidência de deploy da v1.5 no Pages, teste visual completo de login e navegação, responsividade/acessibilidade, comportamento real do LocalStorage, verificação de segurança e desempenho, revisão das permissões de reutilização e validação do fluxo completo de publicação após coleta. O sucesso anterior relatado da coleta e o deploy de versão anterior não comprovam esses resultados. O plano de testes e a matriz de rastreabilidade deverão registrar evidências, versão/ambiente, resultado e limitações sem marcar aceitação institucional indevidamente.
+Continuam pendentes: evidência de deploy da v1.6 no Pages, teste visual completo de login e navegação, responsividade/acessibilidade, comportamento real do LocalStorage, verificação de segurança e desempenho, revisão das permissões de reutilização e validação do fluxo completo de publicação após coleta. O sucesso anterior relatado da coleta e o deploy de versão anterior não comprovam esses resultados. O plano de testes e a matriz de rastreabilidade deverão registrar evidências, versão/ambiente, resultado e limitações sem marcar aceitação institucional indevidamente.
 
 ## 4.4 Validação com os interessados
 
@@ -1402,7 +1412,7 @@ A aprovação da especificação como um todo deverá ser registrada formalmente
 | NEC-09, NEC-07 | — | RF-19 | CDU-19 | AT-10 | Inicial |
 | NEC-07 | — | RF-20 | CDU-20 | AT-05 | Inicial |
 
-CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.8 (preservando o catálogo da 1.7). Não há renumeração dos requisitos. O [diagrama de casos de uso](UML/Diagrama%20de%20Casos%20de%20Uso.puml) existente conserva as 18 associações AT × CDU previstas; sua revisão é etapa posterior. Os 13 RFs iniciais correspondem a 12 CDUs ativos, dos quais dez possuem tela no protótipo.
+CDU-02 incorporado ao CDU-01. AT-09 fornece dados via INT-03; associação direta a CDU pendente. F-16 e F-17 mantêm correspondências históricas com RF-17 e RF-16. NEC-10 era referência divergente do SRS anterior; a matriz utiliza o catálogo NEC-01 a NEC-09 da Visão 1.9 (preservando o catálogo anterior). Não há renumeração dos requisitos. O [diagrama de casos de uso](UML/Diagrama%20de%20Casos%20de%20Uso.puml) existente conserva as 18 associações AT × CDU previstas; atualizado conforme SRS 0.8. Os 13 RFs iniciais correspondem a 12 CDUs ativos, dez de interface em nove entradas de navegação.
 
 ## 5.2 Rastreabilidade dos requisitos não funcionais
 
@@ -1444,7 +1454,7 @@ A matriz deverá ser ampliada durante o projeto para contemplar:
 
 * * *
 
-A [matriz de rastreabilidade](Matriz_de_Rastreabilidade.md) v0.6 permanece como base histórica de correspondências. Sua revisão deverá incorporar a realização registrada na seção 3.2.9, as evidências da seção 4.3.1, os CDUs detalhados e os diagramas técnicos. A ausência de INT direto em uma linha não elimina dependências indiretas (por exemplo RF-08 depende de RF-19). Os estados de escopo, realização, verificação e validação devem ser mantidos separados.
+A [matriz de rastreabilidade](Matriz_de_Rastreabilidade.md) v0.8 preserva as correspondências históricas e incorpora a realização registrada na seção 3.2.9, as evidências da seção 4.3.1, os CDUs detalhados e os diagramas técnicos. A ausência de INT direto em uma linha não elimina dependências indiretas (por exemplo RF-08 depende de RF-19). Os estados de escopo, realização, verificação e validação devem ser mantidos separados.
 
 # 6\. APÊNDICES
 
@@ -1468,7 +1478,7 @@ A utilização desses indicadores dependerá da disponibilidade dos dados e da a
 
 ### Representação dos indicadores no CDU-10
 
-| Indicador | Demonstração na v1.5 e limite |
+| Indicador | Demonstração na v1.6 e limite |
 |---|---|
 | IND-01 | Conta docentes de exemplo com formação em país diferente de Brasil; não é filtrado pelo ano de referência. |
 | IND-02 | Conta artigos de exemplo marcados como estrangeiros; considera o filtro de ano das publicações. |
@@ -1502,7 +1512,7 @@ A interface apresenta período de referência também para medidas não filtrada
 | PQ-14 | Quais sistemas institucionais estarão disponíveis para integração? | Arquitetura. |
 | PQ-15 | Como serão tratadas produções anteriores ao vínculo institucional? | Regras de negócio. |
 
-### Correspondência com as questões em aberto da Visão v1.8
+### Correspondência com as questões em aberto da Visão v1.9
 
 Os códigos PQ são preservados em seus documentos de origem, pois não são integralmente equivalentes. Ao citar uma questão, identificar se pertence à VD ou ao SRS.
 
@@ -1524,20 +1534,20 @@ A configuração demonstrativa não resolve PQ-04; critérios e limites reais pe
 
 | Artefato | Identificador proposto | Situação |
 | --- | --- | --- |
-| [Diagrama geral de casos de uso](UML/Diagrama%20de%20Casos%20de%20Uso.puml) | DCU-SerCiente | Existente, base v0.6; revisão pendente |
-| [Casos de uso detalhados](CDUs/README.md) | CDU-01 a CDU-20 (12 ativos; históricos preservados) | Índice existente; especificações a elaborar |
-| Diagrama de componentes | — | Obrigatório M1/M2; a elaborar ou recuperar em UML/ |
-| Diagrama de implantação | — | Obrigatório M1/M2; a elaborar ou recuperar em UML/ |
+| [Diagrama geral de casos de uso](UML/Diagrama%20de%20Casos%20de%20Uso.puml) | DCU-SerCiente | Atualizado conforme SRS v0.8; renderização pendente |
+| [Casos de uso detalhados](CDUs/README.md) | CDU-01 a CDU-20 (12 ativos; históricos preservados) | 12 especificações existentes; oito atualizadas para v0.2, quatro mantidas v0.1 |
+| [Diagrama de componentes](UML/Diagrama%20de%20Componentes.puml) | — | Atualizado; renderização pendente |
+| [Diagrama de implantação](UML/Diagrama%20de%20Implanta%C3%A7%C3%A3o.puml) | — | Atualizado; renderização pendente |
 | Modelo conceitual de dados | MCD-SerCiente | A elaborar |
 | Modelo de processos | MP-SerCiente | A elaborar |
-| [Protótipo navegável](../Prot%C3%B3tipo/SerCiente%20-%20Prot%C3%B3tipo%20naveg%C3%A1vel.md) | PT-SerCiente | Código v1.5 existente; documentação e evidências visuais a atualizar |
-| Wireframes | — | Obrigatório M2; não localizados no snapshot |
-| Backlog priorizado | — | Prioridades no SRS; consolidação pendente |
+| [Protótipo navegável](../Prot%C3%B3tipo/SerCiente%20-%20Prot%C3%B3tipo%20naveg%C3%A1vel.md) | PT-SerCiente | Código da evolução v1.6; documentação atualizada, evidências visuais pendentes |
+| [Wireframes v1.5](../Prot%C3%B3tipo/Wireframes%20-%20SerCiente%20v1.5.svg) | — | Reconstrução histórica; esquema atualizado no relatório de frontend, captura real pendente |
+| Backlog priorizado | — | Prioridades no SRS; documento separado não incorporado, exigência acadêmica da M1 permanece |
 | Roteiro e resultados de entrevistas | — | Obrigatório M1; recuperar evidências reais, sem inventar resultados |
 | Catálogo de regras de negócio | RN-SerCiente | Preliminar, mantido na seção 3.9 |
 | Catálogo de indicadores | IND-SerCiente | A validar |
 | Especificação das integrações | INT-SerCiente | Seção 3.8 revisada; complementação nos relatórios técnicos |
-| Plano de testes | PTST-SerCiente | Cenários e evidências na seção 4; consolidação pendente |
+| Plano de testes | PTST-SerCiente | Cenários na seção 4 e [evidências de testes](../Prot%C3%B3tipo/tests/README.md); validações reais pendentes |
 | Pitch final | — | Slides PDF, demonstração e roteiro de 8–10 minutos; não localizados no snapshot |
 
 ## APÊNDICE D — Governança e gerenciamento de mudanças
@@ -1605,17 +1615,17 @@ As alterações que impliquem ampliação significativa do escopo deverão ser a
 
 ## 8.1 Situação da especificação
 
-**Versão 0.7 — Rascunho consolidado para revisão acadêmica e validação.**
+**Versão 0.8 — Rascunho consolidado para revisão acadêmica e validação.**
 
 Esta versão apresenta a especificação de requisitos de software do Sistema de Gestão da Produção Científica e Internacionalização Docente (SerCiente), proposto para a Universidade de Fortaleza (Unifor), tendo como área solicitante a Diretoria de Relações Internacionais (DRI).
 
-O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.8, e nas informações institucionais registradas na identificação deste documento.
+O documento foi elaborado pelo Grupo 3, com base na Visão da Demanda (VD) — SerCiente, versão 1.9, e nas informações institucionais registradas na identificação deste documento.
 
 A interlocução de negócio está atribuída ao Prof. Marcelo Ponte, Supervisor de Apoio Docente, por meio dos contatos institucionais informados.
 
 Os requisitos funcionais foram organizados a partir das funcionalidades F-01 a F-17 e complementados por RF-18 a RF-20 em revisões anteriores, cujos identificadores e escopo são preservados. Os requisitos não funcionais, de interface, dados, integração, segurança e desempenho foram propostos como complementos necessários à especificação.
 
-As definições ainda não confirmadas foram mantidas como propostas, dependências ou informações a determinar. A cobertura da v1.5 foi registrada separadamente; não implica aceitação dos requisitos de produção. A revisão da matriz, dos CDUs e dos diagramas será realizada incrementalmente.
+As definições ainda não confirmadas foram mantidas como propostas, dependências ou informações a determinar. A cobertura da v1.6 foi registrada separadamente; não implica aceitação dos requisitos de produção. A matriz, os CDUs afetados e os diagramas foram revisados; novas evoluções exigirão atualização incremental.
 
 A aprovação formal do documento compete à Direção da DRI, permanecendo pendente a identificação nominal do representante responsável.
 
@@ -1668,7 +1678,7 @@ O Prof. Marcelo Ponte atua como interlocutor de negócio e contato indicado para
 
 **FIM DO DOCUMENTO**
 
-**SRS-SerCiente — Versão 0.7**
+**SRS-SerCiente — Versão 0.8**
 
 **Data: 30/11/2026**
 

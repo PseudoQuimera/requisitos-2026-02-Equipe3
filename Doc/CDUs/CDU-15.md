@@ -2,18 +2,19 @@
 
 **Projeto:** SerCiente — Sistema de Gestão da Produção Científica e Internacionalização Docente  
 **Equipe:** Grupo 3 — Requisitos e Modelagem de Sistemas — 2026.2  
-**Versão:** 0.1  
+**Versão:** 0.2  
 **Módulo:** M06 — Qualidade e Integrações  
 **Prioridade:** Essencial (RF-15)  
 **Escopo:** Inicial  
 **Situação:** Especificação preliminar; validação institucional pendente.  
-**Referências de versão:** Visão da Demanda v1.8, SRS v0.7 e protótipo v1.5.
+**Referências de versão:** Visão da Demanda v1.9, SRS v0.8 e protótipo v1.6.
 
 ## Histórico de versões
 
 | Data | Versão | Descrição | Responsável |
 | --- | --- | --- | --- |
 | 30/11/2026 | 0.1 | Elaboração da especificação detalhada com base nos requisitos existentes e na inspeção do protótipo v1.5. | Equipe 3 (minuta para revisão) |
+| 30/11/2026 | 0.2 | Atualização de realização e verificação na evolução curricular/OpenAlex. | Minuta para revisão da Equipe 3 |
 
 ## 1. Objetivo
 
@@ -94,10 +95,12 @@ RNF-01, RNF-03 a RNF-06, RNF-08 a RNF-11, RNF-13, RNF-15 a RNF-19; RSP-04, RSP-0
 
 A seleção acima indica aplicabilidade proposta. Definições, critérios normativos e metas permanecem no SRS; não altera a matriz vigente.
 
-## 8. Representação no protótipo v1.5
+## 8. Representação no protótipo v1.6
 
 **Situação de realização:** demonstrativa na tela, com metadados reais parciais fora dela.
 A tabela fixa mostra Currículos (importação de exemplo), Publicações (coleta de exemplo) e Vínculos (fonte não informada), com datas e identificações fictícias ou ausentes. O histórico compartilhado de execuções simuladas apresenta processo, origem, data local e resultado, em ordem mais recente primeiro. O array `runs` recebe o resultado ao final da simulação e se perde na recarga; não identifica usuário autenticado. A tela não consulta logs reais do GitHub nem o JSON EURAXESS. O JSON de oportunidades possui fonte e `coletadoEm`, exibidos no CDU-08, mas não constitui histórico integrado ou persistente de auditoria. Não há edição de metadados.
+
+**Impacto da evolução curricular:** O OpenAlex e o catálogo EURAXESS registram origem/data, e a coleta científica produz estado e artefato de revisão. Esses registros não alimentam a tela CDU-15; histórico central pendente.
 
 ### 8.1 Referências de implementação
 
@@ -112,7 +115,7 @@ Não há nova captura de tela anexada. A documentação visual será tratada na 
 
 O critério normativo permanece no RF-15 do SRS. Os cenários seguintes detalham sua verificação e distinguem inspeção, asserções offline e lacunas.
 
-| Cenário | Resultado esperado | Evidência e situação na v1.5 |
+| Cenário | Resultado esperado | Evidência e situação na v1.6 |
 | --- | --- | --- |
 | Consulta por perfil | AT-02 e AT-05 consultam conforme suas permissões. | Suíte verifica menu/cabeçalho; autorização real pendente. |
 | Registro de origem e data | Metadados identificáveis para dados obtidos. | JSON contém fonte/data; tabela CDU-15 é fictícia; registro integrado pendente. |
@@ -130,9 +133,9 @@ A suíte offline utiliza VM, mocks de DOM, armazenamento e fetch, e temporizador
 
 ## 11. Referências documentais
 
-- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.8 — necessidades e escopo.
-- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.7 — 3.2.6, 3.3.5 e 3.8, seções 4 e 5 e Apêndice B.
-- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.6 — atualização posterior prevista.
+- [Visão da Demanda](../Vis%C3%A3o%20de%20Demanda.md), v1.9 — necessidades e escopo.
+- [Especificação de Requisito de Software](../Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md), v0.8 — 3.2.6, 3.3.5 e 3.8, seções 4 e 5 e Apêndice B.
+- [Matriz de Rastreabilidade](../Matriz_de_Rastreabilidade.md), v0.8 — realização e evidências atualizadas.
 - [Diagrama de Casos de Uso](../UML/Diagrama%20de%20Casos%20de%20Uso.puml) — associações vigentes.
 - [Índice dos CDUs](README.md) — especificações relacionadas.
 - Relatório de transferência de conhecimento técnico e acadêmico v1.5 — documento fornecido à revisão; não se presume que esteja arquivado no repositório.
