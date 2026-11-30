@@ -1,0 +1,34 @@
+{
+  "dadosSinteticos": true,
+  "fonte": "Cadastro institucional simulado",
+  "docentes": [
+    {
+      "id": 1,
+      "idCurriculo": "DEMO-01",
+      "nome": "Ana Beatriz Lima",
+      "area": "Direito",
+      "titulacao": "Doutora"
+    },
+    {
+      "id": 2,
+      "idCurriculo": "DEMO-02",
+      "nome": "Carlos Mendes",
+      "area": "Engenharia",
+      "titulacao": "Doutor"
+    },
+    {
+      "id": 3,
+      "idCurriculo": "DEMO-03",
+      "nome": "Beatriz Souza",
+      "area": "Psicologia",
+      "titulacao": "Mestra"
+    },
+    {
+      "id": 4,
+      "idCurriculo": "DEMO-04",
+      "nome": "Rafael Ponte",
+      "area": "Medicina",
+      "titulacao": "Doutor"
+    }
+  ]
+}

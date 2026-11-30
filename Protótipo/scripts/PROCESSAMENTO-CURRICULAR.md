@@ -1,0 +1,25 @@
+# Processamento curricular — implementação parcial
+
+O workflow `curriculos.yml` executa em Node.js 24 pelo GitHub Actions. As entradas são os XMLs e os dois JSONs sintéticos já versionados em `scripts/fontes/curriculos/`. Não há acesso ao CNPq, scraping ou coleta de dados reais. O parser SAXES 6.0.0 verifica a boa formação XML e rejeita DOCTYPE. Não valida o XSD oficial do Lattes.
+
+## Execução no GitHub
+
+1. Adicionar os arquivos desta atualização ao repositório e fazer commit na branch principal.
+2. Em **Actions → Processar currículos sintéticos → Run workflow**, executar o workflow.
+3. Conferir as etapas de testes e geração. Para a base atual, são esperados 4 currículos, 4 formações e 7 produções.
+4. Baixar o artefato `curriculos-sinteticos` ao fim da execução e conferir `curriculos.json`.
+
+Nenhum commit automático ou deploy é feito nesta etapa; o JSON permanece no artefato por sete dias. O coletor EURAXESS e o workflow de deploy não são alterados. O `package.json` compartilhado recebe apenas a dependência SAXES, preservando a versão existente de Cheerio.
+
+## Contrato v1.0
+
+Raiz: `versaoEsquema`, `dadosSinteticos`, `curriculos`. Cada currículo contém `id` institucional, `nome`, `area`, `titulacao`, `origemTitulacao`, `fonte`, `formacao` e `producoes`.
+
+- Formação: `nivel`, `curso`, `instituicao`, `pais`, `anoInicio`, `anoConclusao`, `situacao`. O país é consultado no catálogo, não na nacionalidade do docente. A titulação é confirmada pelo maior nível concluído reconhecido; na ausência deste, usa-se o cadastro com origem explícita. O rótulo de gênero, quando compatível com o nível, é preservado do cadastro.
+- Produção: `id` (sequência **local ao currículo**), `titulo`, `tipo`, `ano`, `veiculo`, `paisPublicacao`, `paisEvento`, `abrangenciaEvento`, `idioma`, `doi`, `autores`, `afiliacoesIdentificadas`, `fonte`. Para identificação global futura, usar o par (id do docente, sequência). Não há deduplicação entre currículos. Os tipos tratados são os quatro presentes no protótipo: artigo, livro, capítulo e trabalho em evento.
+- Valores indisponíveis são `null` ou arrays vazios. Nenhuma classificação nacional/internacional é gerada (RF-04 excluído); a abrangência do evento é reproduzida da fonte. Não há inferência de afiliações. O campo nacionalidade não é exportado.
+- Vínculos entre cadastro e XML são obrigatórios neste lote sintético. A ausência de formação em XML válido é aceita. Falha de processamento impede a geração do artefato. A integração com a interface unificada ocorrerá após a conferência do JSON, preservando os dados demonstrativos dos demais CDUs até sua revisão.
+
+## Limites e testes
+
+A suíte `processar-curriculos.test.mjs` é executada antes da geração. Verifica os registros existentes, os campos ausentes, a origem da titulação, o catálogo, o vínculo e a rejeição de XML inválido e DOCTYPE. O ambiente de preparação não conseguiu acessar o npm; a nova suíte e a geração ainda precisam ser executadas no Actions. A sintaxe dos dois scripts foi verificada e a suíte de regressão existente do frontend passou sem alterações. Não é uma implementação completa do esquema Lattes nem da integração institucional.

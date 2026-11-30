@@ -9,3 +9,11 @@ Base: `Frontend/src/serciente/compartilhado/js/dados-demonstrativos.js` do ZIP d
 Rafael Ponte tem titulação institucional demonstrativa de Doutor, mas formação indisponível na fonte curricular. Por isso o bloco de formação é omitido no XML. O processamento futuro deve preservar essa distinção e não inventar um doutorado.
 
 Os arquivos devem ficar fora da pasta publicada pelo GitHub Pages. O processamento definitivo será implementado em Node.js no GitHub Actions. Esta entrega contém somente as entradas de teste, não o coletor ou o workflow.
+
+## Complementação das fontes para a aba unificada CDU-01/03
+
+`docentes.json` simula o cadastro institucional (INT-03), preservando os IDs, nomes, áreas e titulações do protótipo e vinculando cada registro ao identificador sintético do XML. A titulação cadastral não deve ser apresentada como formação confirmada pelo Lattes quando esta estiver ausente.
+
+Os países e idiomas adicionados aos três artigos e os dados do Congresso LGPD são valores inteiramente fictícios para testar a extração. Não são afirmações verificadas sobre os periódicos, autores ou eventos mencionados. Não foram derivados de uma classificação automática. O livro, o capítulo e o trabalho de Rafael mantêm metadados adicionais ausentes para testar tratamento de lacunas. A abrangência NACIONAL é um atributo sintético do evento, não uma classificação produzida pelo SerCiente. RF-04 permanece excluído. As afiliações demonstrativas existentes no frontend não foram atribuídas aos XMLs, pois sua origem não está comprovada na estrutura simulada.
+
+A unificação de interface não implica, por si só, alteração formal dos casos de uso. Este pacote não modifica o frontend, os documentos de requisitos, o workflow ou o repositório remoto.

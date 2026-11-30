@@ -13,7 +13,7 @@
     <PRODUCAO-BIBLIOGRAFICA>
         <ARTIGOS-PUBLICADOS>
             <ARTIGO-PUBLICADO SEQUENCIA-PRODUCAO="3">
-                <DADOS-BASICOS-DO-ARTIGO TITULO-DO-ARTIGO="Otimização de redes elétricas" ANO-DO-ARTIGO="2024"/>
+                <DADOS-BASICOS-DO-ARTIGO PAIS-DE-PUBLICACAO="Estados Unidos" IDIOMA="Inglês" TITULO-DO-ARTIGO="Otimização de redes elétricas" ANO-DO-ARTIGO="2024"/>
                 <DETALHAMENTO-DO-ARTIGO TITULO-DO-PERIODICO-OU-REVISTA="IEEE Transactions on Power Systems"/>
                 <AUTORES NOME-COMPLETO-DO-AUTOR="Carlos Mendes" NOME-PARA-CITACAO="MENDES, C."/>
             </ARTIGO-PUBLICADO>

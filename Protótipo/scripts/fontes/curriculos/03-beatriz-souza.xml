@@ -13,7 +13,7 @@
     <PRODUCAO-BIBLIOGRAFICA>
         <ARTIGOS-PUBLICADOS>
             <ARTIGO-PUBLICADO SEQUENCIA-PRODUCAO="5">
-                <DADOS-BASICOS-DO-ARTIGO TITULO-DO-ARTIGO="Ansiedade em estudantes universitários" ANO-DO-ARTIGO="2023"/>
+                <DADOS-BASICOS-DO-ARTIGO PAIS-DE-PUBLICACAO="Brasil" IDIOMA="Português" TITULO-DO-ARTIGO="Ansiedade em estudantes universitários" ANO-DO-ARTIGO="2023"/>
                 <DETALHAMENTO-DO-ARTIGO TITULO-DO-PERIODICO-OU-REVISTA="Revista Psicologia em Foco"/>
                 <AUTORES NOME-COMPLETO-DO-AUTOR="Beatriz Souza" NOME-PARA-CITACAO="SOUZA, B."/>
             </ARTIGO-PUBLICADO>

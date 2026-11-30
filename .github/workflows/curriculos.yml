@@ -1,0 +1,27 @@
+name: Processar currículos sintéticos
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  processar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Instalar dependências
+        run: npm install --prefix "Protótipo/scripts" --ignore-scripts --no-audit --no-fund
+      - name: Validar processamento curricular
+        run: node --test "Protótipo/scripts/processar-curriculos.test.mjs"
+      - name: Gerar JSON curricular
+        run: node "Protótipo/scripts/processar-curriculos.mjs" "$RUNNER_TEMP/curriculos.json"
+      - name: Disponibilizar JSON para revisão
+        uses: actions/upload-artifact@v6
+        with:
+          name: curriculos-sinteticos
+          path: ${{ runner.temp }}/curriculos.json
+          if-no-files-found: error
+          retention-days: 7
