@@ -791,3 +791,4 @@ S[17]=()=>old17()+`<div class="box"><b>Habilitar usuário demonstrativo</b><div 
 
 // Inicialização do sistema
 go();
+setNav(true);
