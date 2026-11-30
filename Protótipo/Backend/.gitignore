@@ -1,7 +1,0 @@
-/out/
-*.class
-*.log
-.env
-.idea/
-.vscode/
-*.iml

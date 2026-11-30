@@ -731,12 +731,54 @@ document.addEventListener('keydown', e => {
 });
 
 
-const opp = [{t:'Edital demonstrativo A',area:'Pesquisa',pais:'Portugal',mod:'Edital',prazo:'2027-03-01',status:'Aberta'},{t:'Mobilidade demonstrativa B',area:'Ensino',pais:'Alemanha',mod:'Mobilidade',prazo:'2027-04-01',status:'Aberta'}];
+let opp = [];
+let oppDados = null, oppErro = false, oppCarregando = false;
 const periods = {18:'',19:''};
 const runs = [];
-S[8] = () => hd('Oportunidades internacionais','RF-08 · Dados fictícios de fontes externas; somente consulta.') + `<div class="row">${[['area','Área'],['pais','País'],['mod','Modalidade'],['prazo','Prazo']].map(([k,n])=>`<label>${n}<select onchange="fl.o${k}=this.value;go()"><option value="">Todos</option>${opt([...new Set(opp.map(o=>o[k]))],fl['o'+k])}</select></label>`).join('')}</div><div class="box">${tb(['Oportunidade','Área','País','Modalidade','Prazo','Disponibilidade'],opp.filter(o=>['area','pais','mod','prazo'].every(k=>!fl['o'+k]||o[k]===fl['o'+k])).map(o=>[o.t,o.area,o.pais,o.mod,o.prazo,o.status]))}</div>`;
+const oppFiltro = { busca: '', pais: '', grupo: '', pagina: 1 };
+const nomesPais = new Intl.DisplayNames(['pt-BR'], {type:'region'});
+const paisesISO = {Germany:'DE',Spain:'ES',Austria:'AT',France:'FR',Belgium:'BE',Poland:'PL',Sweden:'SE',Netherlands:'NL',Luxembourg:'LU',Slovakia:'SK',Estonia:'EE',Lithuania:'LT',Ireland:'IE',Czechia:'CZ',Portugal:'PT',Italy:'IT',Hungary:'HU',Bulgaria:'BG',Cyprus:'CY',Malta:'MT',Slovenia:'SI',Romania:'RO',Croatia:'HR',Latvia:'LV',Finland:'FI',Greece:'GR',Denmark:'DK'};
+const nomePais = p => p ? (paisesISO[p] ? nomesPais.of(paisesISO[p]) : p) : 'União Europeia';
+const nomeGrupo = g => g === 'europeu' ? 'Programa europeu' : 'Iniciativa nacional/regional';
+const normalizarOpp = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+function linkOpp(s) { try { const u = new URL(s); return ['http:','https:'].includes(u.protocol) && !u.username && !u.password ? u.href : null; } catch { return null; } }
+async function carregarOpp() {
+    if (oppCarregando) return;
+    oppCarregando = true; oppErro = false;
+    try {
+        const resposta = await fetch('data/oportunidades.json', {cache:'no-cache'});
+        if (!resposta.ok) throw Error('HTTP ' + resposta.status);
+        const dados = await resposta.json();
+        if (!Array.isArray(dados.registros) || !dados.registros.length || !dados.registros.every(o => typeof o.titulo === 'string' && typeof o.descricao === 'string' && (o.pais === null || typeof o.pais === 'string') && ['europeu','nacional-regional'].includes(o.grupo) && linkOpp(o.link))) throw Error('Dados inválidos');
+        opp = dados.registros; oppDados = dados;
+    } catch { oppErro = true; }
+    finally { oppCarregando = false; if (scr === 8) go(); }
+}
+function filtrarOpp(campo, valor) { oppFiltro[campo] = valor; oppFiltro.pagina = 1; renderOpp(); }
+function limparOpp() { Object.assign(oppFiltro,{busca:'',pais:'',grupo:'',pagina:1}); go(); }
+function paginarOpp(pagina) { oppFiltro.pagina = pagina; renderOpp(); document.querySelector('#opp-resultados')?.scrollIntoView({block:'start'}); }
+function renderOpp() { const alvo = document.querySelector('#opp-resultados'); if (alvo) alvo.innerHTML = resultadosOpp(); }
+function resultadosOpp() {
+    const busca = normalizarOpp(oppFiltro.busca.trim());
+    const filtrados = opp.filter(o => (!oppFiltro.pais || (o.pais || 'UE') === oppFiltro.pais) && (!oppFiltro.grupo || o.grupo === oppFiltro.grupo) && (!busca || normalizarOpp([o.titulo,o.descricao,o.pais || '',nomePais(o.pais)].join(' ')).includes(busca)));
+    const tamanho = 12, paginas = Math.max(1,Math.ceil(filtrados.length/tamanho));
+    oppFiltro.pagina = Math.min(oppFiltro.pagina,paginas);
+    const inicio = (oppFiltro.pagina-1)*tamanho;
+    return `<p class="opp-contagem" role="status">${filtrados.length} de ${opp.length} programas encontrados</p>${filtrados.length ? `<div class="opp-grid">${filtrados.slice(inicio,inicio+tamanho).map(o => `<article class="opp-card"><div class="opp-meta"><span class="opp-grupo">${esc(nomeGrupo(o.grupo))}</span><span class="opp-pais">${esc(nomePais(o.pais))}</span></div><h3>${esc(o.titulo)}</h3><p class="opp-descricao" lang="en">${esc(o.descricao)}</p><div class="opp-rodape"><small>Fonte: EURAXESS</small><a class="opp-link" href="${esc(linkOpp(o.link))}" target="_blank" rel="noopener noreferrer">Acessar programa ↗</a></div></article>`).join('')}</div><div class="opp-paginacao"><button class="g" ${oppFiltro.pagina===1?'disabled':''} onclick="paginarOpp(${oppFiltro.pagina-1})">Anterior</button><span>Página ${oppFiltro.pagina} de ${paginas}</span><button class="g" ${oppFiltro.pagina===paginas?'disabled':''} onclick="paginarOpp(${oppFiltro.pagina+1})">Próxima</button></div>` : '<div class="box empty">Nenhum programa corresponde aos filtros.</div>'}`;
+}
+S[8] = () => {
+    const cab = hd('Oportunidades internacionais','RF-08 · Programas de pesquisa, financiamento e mobilidade provenientes do EURAXESS; somente consulta.');
+    if (!oppDados) {
+        if (oppErro) return cab + `<div class="box">Não foi possível carregar os programas. Se estiver abrindo o HTML diretamente, use um servidor HTTP local.<p><button onclick="oppErro=false;go()">Tentar novamente</button></p></div>`;
+        if (!oppCarregando) carregarOpp();
+        return cab + '<div class="box" role="status">Carregando programas...</div>';
+    }
+    const paises = [...new Set(opp.map(o=>o.pais || 'UE'))].sort((a,b)=>nomePais(a==='UE'?null:a).localeCompare(nomePais(b==='UE'?null:b),'pt-BR'));
+    const opcoes = (itens, selecionado) => itens.map(([v,n])=>`<option value="${esc(v)}" ${v===selecionado?'selected':''}>${esc(n)}</option>`).join('');
+    return cab + `<div class="opp-intro"><strong>Catálogo de programas internacionais</strong><p>Consulte a página original para confirmar elegibilidade, prazos e inscrições. Os dados não comprovam vagas abertas. Área, modalidade e prazo não são fornecidos como campos estruturados nesta fonte.</p><small>Fonte: <a href="https://euraxess.ec.europa.eu/jobs" target="_blank" rel="noopener noreferrer">EURAXESS</a> · Referência dos dados: ${esc(oppDados.coletadoEm.slice(0,10).split('-').reverse().join('/'))} · Descrições no idioma original.</small></div><div class="box opp-filtros"><div class="row"><label class="opp-busca">Buscar programa<input type="search" placeholder="Nome, país ou palavra-chave" value="${esc(oppFiltro.busca)}" oninput="filtrarOpp('busca',this.value)"></label><label>País / região<select onchange="filtrarOpp('pais',this.value)"><option value="">Todos</option>${opcoes(paises.map(p=>[p,nomePais(p==='UE'?null:p)]),oppFiltro.pais)}</select></label><label>Grupo<select onchange="filtrarOpp('grupo',this.value)"><option value="">Todos</option>${opcoes([['nacional-regional','Nacional / regional'],['europeu','Europeu']],oppFiltro.grupo)}</select></label><button class="g" onclick="limparOpp()">Limpar filtros</button></div></div><section id="opp-resultados" aria-label="Resultados">${resultadosOpp()}</section>`;
+};
 function savePeriod(id){if(cur!==5)return; const v=Number($('#period'+id).value); if(!Number.isInteger(v)||v<1)return toast('Informe um intervalo inteiro positivo.'); periods[id]=v; toast('Periodicidade simulada registrada');go();}
-function simulate(id,fail){if(cur!==5||!periods[id])return; const source=id===18?'AT-07 / AT-08':'AT-10'; let result='Falha simulada'; if(!fail){const items=id===18?P:opp;const keys=items.map(x=>x.t.trim().toLowerCase());const duplicates=keys.length-new Set(keys).size;result='Concluído · '+duplicates+' possível(is) duplicidade(s)';} runs.unshift([id===18?'CDU-18':'CDU-19',source,new Date().toLocaleString('pt-BR'),result]);go();}
+function simulate(id,fail){if(cur!==5||!periods[id])return; const source=id===18?'AT-07 / AT-08':'AT-10'; let result='Falha simulada'; if(!fail){const items=id===18?P:[{t:"Edital demonstrativo A"},{t:"Mobilidade demonstrativa B"}];const keys=items.map(x=>x.t.trim().toLowerCase());const duplicates=keys.length-new Set(keys).size;result='Concluído · '+duplicates+' possível(is) duplicidade(s)';} runs.unshift([id===18?'CDU-18':'CDU-19',source,new Date().toLocaleString('pt-BR'),result]);go();}
 S[20]=()=>hd('Periodicidade das coletas','RF-20 · Configuração independente. Unidade em horas apenas para demonstração; sem frequência institucional definida.')+ [18,19].map(id=>`<div class="box"><b>${id===18?'CDU-18 · Produções científicas':'CDU-19 · Oportunidades internacionais'}</b><div class="row"><label>Intervalo (horas)<input id="period${id}" type="number" min="1" step="1" value="${periods[id]}"></label><button onclick="savePeriod(${id})">Salvar intervalo</button></div><p>Intervalo registrado: ${periods[id]||'Não definido'}</p></div>`).join('');
 const old15=S[15],old16=S[16],old17=S[17];
 const runTable=()=>`<div class="box"><b>Histórico de execuções simuladas</b>${tb(['Processo','Origem','Data','Resultado'],runs)}</div>`;

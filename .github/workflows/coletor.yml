@@ -1,64 +1,57 @@
 name: Coletor EURAXESS
-
 on:
   workflow_dispatch:
-
+    inputs:
+      publicar:
+        description: 'Publicar JSON no main (somente após revisão das permissões de reutilização)'
+        type: boolean
+        default: false
 permissions:
   contents: read
-
 jobs:
-  diagnostico:
+  coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-
+    timeout-minutes: 10
     steps:
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
-
-      - name: Obter HTML do EURAXESS
-        shell: bash
-        run: |
-          node --input-type=module <<'EOF'
-          import { writeFile } from 'node:fs/promises';
-
-          const url = 'https://euraxess.ec.europa.eu/jobs';
-
-          const response = await fetch(url, {
-            redirect: 'manual',
-            signal: AbortSignal.timeout(30000)
-          });
-
-          const contentType =
-            response.headers.get('content-type') || '';
-
-          console.log('URL:', url);
-          console.log('Status HTTP:', response.status);
-          console.log('Content-Type:', contentType);
-
-          if (!response.ok) {
-            throw new Error(`Falha HTTP: ${response.status}`);
-          }
-
-          if (!contentType.includes('text/html')) {
-            throw new Error('O conteúdo recebido não é HTML.');
-          }
-
-          const html = await response.text();
-
-          console.log('Tamanho em bytes:',
-            Buffer.byteLength(html, 'utf8'));
-
-          await writeFile('euraxess.html', html, 'utf8');
-
-          console.log('HTML salvo com sucesso.');
-          EOF
-
-      - name: Disponibilizar HTML para análise
+      - name: Instalar Cheerio
+        run: npm install --prefix "Protótipo/scripts" --ignore-scripts --no-audit --no-fund
+      - name: Extrair programas do EURAXESS
+        run: node "Protótipo/scripts/coletor.mjs"
+      - name: Disponibilizar JSON para revisão
         uses: actions/upload-artifact@v4
         with:
-          name: euraxess-html
-          path: euraxess.html
-          retention-days: 1
+          name: oportunidades-euraxess
+          path: Protótipo/Frontend/src/serciente/data/oportunidades.json
           if-no-files-found: error
+          retention-days: 7
+  publicar:
+    if: inputs.publicar && github.ref == 'refs/heads/main'
+    needs: coletar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: oportunidades-euraxess
+          path: Protótipo/Frontend/src/serciente/data
+      - name: Atualizar JSON e solicitar publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'Protótipo/Frontend/src/serciente/data/oportunidades.json'
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: atualizar programas EURAXESS'
+            git push origin main
+            gh workflow run deploy.yml --ref main
+          fi

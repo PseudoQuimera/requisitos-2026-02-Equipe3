@@ -1,0 +1,966 @@
+{
+  "fonte": "https://euraxess.ec.europa.eu/jobs",
+  "coletadoEm": "2026-11-29",
+  "registros": [
+    {
+      "titulo": "Ad Astra Fellows",
+      "pais": "Ireland",
+      "descricao": "Recruits early-career academics to University College Dublin in strategic research and teaching areas.",
+      "link": "https://www.ucd.ie/adastrafellows/en/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "AFDoc",
+      "pais": "Luxembourg",
+      "descricao": "Funds doctoral training abroad or with Luxembourg R&D companies for candidates with a qualifying link to Luxembourg.",
+      "link": "https://www.fnr.lu/funding-instruments/afdoc/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Aleš Debeljak Mobility Scheme",
+      "pais": "Slovenia",
+      "descricao": "National programme aimed at returning Slovenian researchers abroad; adaptable for third-country attraction.",
+      "link": "https://www.aris-rs.si/metodologija-ocenjevanja-sept26",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Alexander von Humboldt Professorship",
+      "pais": "Germany",
+      "descricao": "Attracts leading researchers to Germany with up to €10 million for the first seven years of a professorship.",
+      "link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/alexander-von-humboldt-professorship",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "APART-USA",
+      "pais": "Austria",
+      "descricao": "Supports US-affiliated postdocs moving to Austria with €500,000 over 48 months, through host nominations.",
+      "link": "https://stipendien.oeaw.ac.at/en/fellowships/apart-usa",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "ASTRA Award",
+      "pais": "Austria",
+      "descricao": "A new career funding program for advanced postdocs, worth €500,000 to €1 million over five years.",
+      "link": "https://www.fwf.ac.at/en/funding/portfolio/careers/fwf-astra-awards",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "ATRAE - INCORPORATE TALENT",
+      "pais": "Spain",
+      "descricao": "A programme for established researchers to develop their careers, fund a project and hire principal investigator for 3–4 years leading to a permanent position.",
+      "link": "https://www.aei.gob.es/en/node/5066",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "ATTRACT Programme",
+      "pais": "Luxembourg",
+      "descricao": "Funds five-year research teams in Luxembourg led by promising researchers recruited from abroad.",
+      "link": "https://www.fnr.lu/funding-instruments/attract/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Beatriu de Pinós",
+      "pais": "Spain",
+      "descricao": "Funds three-year postdoctoral appointments at universities, research centres and eligible institutions in Catalonia.",
+      "link": "https://tramits.gencat.cat/ca/tramits/tramits-temes/Ajuts-postdoctorals-Beatriu-de-Pinos-BP-2024",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Berta Karlik Fellowships",
+      "pais": "Austria",
+      "descricao": "Supports leading women in STEM with 6–12-month research stays at Austrian Academy of Sciences institutes.",
+      "link": "https://www.oeaw.ac.at/en/funding/funding-programmes/subsites/berta-karlik-fellowship-high-level-brain-circulation-worldwide",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "BEWARE2",
+      "pais": "Belgium",
+      "descricao": "Places researchers in joint appointments between Walloon companies and academic institutions.",
+      "link": "https://recherche.wallonie.be/beware",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Bienvenüe+",
+      "pais": "France",
+      "descricao": "Funds two-year postdoctoral projects in Brittany aligned with the region's research and innovation priorities.",
+      "link": "https://bienvenue.bretagne.bzh/funding-opportunities/bienvenueplus/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Brainmap",
+      "pais": "Romania",
+      "descricao": "An online platform connecting the Romanian diaspora with research, innovation, entrepreneurship, and policy discussions.",
+      "link": "https://www.brainmap.ro/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Choose France for Science",
+      "pais": "France",
+      "descricao": "Dedicated platform for applications to host international researchers.",
+      "link": "https://france2030.agencerecherche.fr/ChooseFranceForScience-2025/accueil.php",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "DFG Research Grants with Temporary Positions for Principal Investigators",
+      "pais": "Germany",
+      "descricao": "Funds a researcher's own full-time position and project at a German institution, with applications accepted throughout the year.",
+      "link": "https://www.dfg.de/en/research-funding/proposal-funding-process/faq/temporary-positions",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Einstein Guest Researcher",
+      "pais": "Germany",
+      "descricao": "This programme allows researchers whose academic freedom is constrained, or whose lives and security are at risk to work in Berlin",
+      "link": "https://www.einsteinfoundation.de/en/funding/einstein-guest-researcher-academic-freedom",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Else Kröner Excellence Fellowships",
+      "pais": "Germany",
+      "descricao": "Funds protected research time for specialist physicians with outstanding research records and clinical responsibilities.",
+      "link": "https://ekfs.de/aktuelles/ausschreibungen/else-kroener-exzellenzstipendien-2026",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Emmy Noether Programme",
+      "pais": "Germany",
+      "descricao": "Funds early-career researchers to lead junior groups and qualify for professorships in Germany.",
+      "link": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/emmy-noether",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Ernst Mach Grants",
+      "pais": "Austria",
+      "descricao": "For postgraduates and postdocs from non-European countries wishing to conduct research in Austria.",
+      "link": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Explorer Programme",
+      "pais": "Bulgaria",
+      "descricao": "Provides scholarships for young researchers in computer science and AI at INSAIT, Sofia University.",
+      "link": "https://explorer.insait.ai/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "EXPRO Programme",
+      "pais": "Czechia",
+      "descricao": "Funds excellent researchers and teams for five-year basic research projects in Czechia, up to CZK 50 million.",
+      "link": "https://www.gacr.cz/en/announcement-expro-and-junior-star-2027/index.html",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "FCT Mobility",
+      "pais": "Portugal",
+      "descricao": "Supports incoming and outgoing international mobility for PhD researchers across all fields.",
+      "link": "https://www.fct.pt/en/concursos/concurso-fct-mobility",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "FCT Scientific Employment Stimulus",
+      "pais": "Portugal",
+      "descricao": "Funds research employment in Portugal for PhD holders of any nationality across all scientific fields.",
+      "link": "https://www.fct.pt/financiamento/programas-de-financiamento/emprego-cientifico/emprego-cientifico-individual/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "FCT-Tenure",
+      "pais": "Portugal",
+      "descricao": "Supports permanent hiring of researchers to reinforce academic competitiveness in Portugal.",
+      "link": "https://www.fct.pt/en/financiamento/programas-de-financiamento/emprego-cientifico/emprego-cientifico-institucional/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "FNRS",
+      "pais": "Belgium",
+      "descricao": "Supports scientific research and offers fellowships open to researchers of any nationality in the Wallonia-Brussels Federation.",
+      "link": "https://www.frs-fnrs.be/fr/financements/bourses-mandats",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Forte - Visiting researcher grants USA",
+      "pais": "Sweden",
+      "descricao": "A call for visiting researchers from the United States in the fields of health, working life and welfare.",
+      "link": "https://forte.se/en/funding/funding-opportunities/visiting-researcher-grants-usa-2026",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Friedrich Wilhelm Bessel Research Award:",
+      "pais": "Germany",
+      "descricao": "Honours promising international researchers with €60 000 and invites them to pursue their own research at a German institution.",
+      "link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/friedrich-wilhelm-bessel-research-award",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "FWF ESPRIT",
+      "pais": "Austria",
+      "descricao": "Funds early-career researchers to lead a three-year project at an Austrian research institution, with mentoring support.",
+      "link": "https://www.fwf.ac.at/en/funding/portfolio/careers/esprit",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "FWF Principal Investigator Projects",
+      "pais": "Austria",
+      "descricao": "Funds investigator-led basic research projects at Austrian institutions, with €200,000–€1 million over two to five years.",
+      "link": "https://www.fwf.ac.at/en/funding/portfolio/projects/principal-investigator-projects",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Global Minds Initiative",
+      "pais": "Germany",
+      "descricao": "Allows researchers to access fellowships and funding to work at German research institutions and integrate into Germany’s research system.",
+      "link": "https://www.global-minds-initiative.de/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Global Partnership in Science",
+      "pais": "Germany",
+      "descricao": "A 24 million euro investment by the state Baden-Württemberg to strengthen international research collaboration and welcome talented scientists from around the world.",
+      "link": "https://career-start-bw.com/create-the-future/detail/its-an-excellent-match-harvard-and-heidelberg-university-are-strengthening-their-partnership-to-support-international-academic-exchange",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Grant researchers outside Europe",
+      "pais": "Sweden",
+      "descricao": "Enables Swedish higher education institutions and other research organisations to recruit prominent researchers who are active outside Europe.",
+      "link": "https://www.vr.se/english/applying-for-funding/calls/2026-11-11-grant-for-recruiting-international-visiting-researchers-to-sweden-2027.html",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Hannah Arendt Fellowships",
+      "pais": "Germany",
+      "descricao": "Offers up to six-month research stays in Lower Saxony for international scholars in the humanities, cultural studies and social sciences.",
+      "link": "https://hannah-arendt-fellowships.de/about/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Hanse-Wissenschaftskolleg Regular and Junior Fellowships",
+      "pais": "Germany",
+      "descricao": "Supports three- to ten-month residential research fellowships in Delmenhorst for postdoctoral and senior scholars.",
+      "link": "https://hanse-ias.de/en/fellowships/application",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Heisenberg Programme",
+      "pais": "Germany",
+      "descricao": "Supports researchers qualified for professorships with up to 5 years of funding.",
+      "link": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/heisenberg",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Helmholtz Female Professorship Programmes",
+      "pais": "Germany",
+      "descricao": "Funding for international female scientists for permanent appointments at the Helmholtz centres and their partner universities in Germany.",
+      "link": "https://www.helmholtz.de/en/career/careers-at-helmholtz/senior-scientists/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Helmholtz Global Fellow Programme",
+      "pais": "Germany",
+      "descricao": "Supports outstanding international scientists with funded research stays at Helmholtz Centres to advance careers and collaboration.",
+      "link": "https://www.intl.kit.edu/ischolar/22769.php",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Helmholtz Investigator Group",
+      "pais": "Germany",
+      "descricao": "Five-year funding for international postdocs to lead research groups with potential tenure.",
+      "link": "https://www.helmholtz.de/en/career/careers-at-helmholtz/helmholtz-investigator-groups/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Human Technopole Early Career Fellowships",
+      "pais": "Italy",
+      "descricao": "Funds early career research in Genomics, Neurogenomics, Computational Biology, Structural Biology and Health Data Science in Italy.",
+      "link": "https://humantechnopole.it/en/training/external-training/early-career-fellowship-programme/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Humboldt Research Award",
+      "pais": "Germany",
+      "descricao": "Recognises international researchers' lifetime achievements with €80,000 and opportunities for research stays in Germany.",
+      "link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-award",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Humboldt Research Fellowship",
+      "pais": "Germany",
+      "descricao": "Sponsors outstanding researchers worldwide to pursue independent projects with a host at a German research institution.",
+      "link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-fellowship",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Humboldt Research Professorship",
+      "pais": "Germany",
+      "descricao": "Attracts top international researchers to Germany by funding professorships and research groups with multi-year support.",
+      "link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-professorship",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "HUN-REN Welcome Home",
+      "pais": "Hungary",
+      "descricao": "Supports top researchers (Hungarian or foreign) to set up research groups in Hungary.",
+      "link": "https://hun-ren.hu/grants-tenders",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "ICREA",
+      "pais": "Spain",
+      "descricao": "An initiative that hires top international researchers to conduct long-term research in universities and research centres in Catalonia.",
+      "link": "https://www.icrea.cat/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "IFK Research and Senior Fellowships",
+      "pais": "Austria",
+      "descricao": "Supports postdoctoral and senior scholars worldwide to pursue cultural studies research at IFK in Vienna.",
+      "link": "https://ifk.ac.at/en/calls/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Ifremer Postdoctoral Grants 2026",
+      "pais": "France",
+      "descricao": "Offers up to 36-month postdoctoral contracts at France’s marine research institute for innovative projects in priority scientific areas.",
+      "link": "https://www.ifremer.fr/en/2026-call-postdoctoral-projects",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Ikerbasque Research Fellows 2026",
+      "pais": "Spain",
+      "descricao": "Funds 5-year fellowships to attract postdoctoral researchers to the Basque Country, Spain, to develop independent research careers.",
+      "link": "https://calls.ikerbasque.net/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "IMPULZ Programme",
+      "pais": "Slovakia",
+      "descricao": "For internationally recognised researchers to conduct their research at the Slovak Academy of Sciences. Excellent scientists can establish and lead their own research groups. Grant support typically lasts five years.",
+      "link": "https://impulz.sav.sk/en",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Incoming Postdoctoral Grant",
+      "pais": "Estonia",
+      "descricao": "Supports 12–24-month postdoctoral projects in Estonia using qualifying, unfunded MSCA Postdoctoral Fellowship proposals.",
+      "link": "https://etag.ee/en/funding/mobility-funding/incoming-postdoctoral-grant/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Incoming Summer Research Internships",
+      "pais": "Lithuania",
+      "descricao": "Summer internships for students with €2,000 scholarships to engage in research in Lithuania.",
+      "link": "https://lmt.lrv.lt/en/research-funding/career-development-mobility-and-networking-opportunities/funding-for-students-research-projects-summer-schollarships/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Innoviris - Brains for Brussels",
+      "pais": "Belgium",
+      "descricao": "Attracts high-level researchers to conduct pioneering research relevant to the Brussels-Capital Region.",
+      "link": "https://www.innoviris.brussels/program/brains-brussels",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "INTER-ACTION Programme",
+      "pais": "Czechia",
+      "descricao": "Bilateral research funding with selected third countries.",
+      "link": "https://msmt.gov.cz/vyzkum-a-vyvoj/mezinarodni-spoluprace-ve-vyzkumu-a-vyvoji/inter-excellence-ii-2021-2029/inter-action",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "IP, UIP and DOK",
+      "pais": "Croatia",
+      "descricao": "These programmes offer financial support for research projects, the establishment of independent research careers, and the training and employment of new doctoral students at Croatian institutions.",
+      "link": "https://hrzz.hr/financiranje/zatvoreni-natjecaji/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Italian Fund for Science",
+      "pais": "Italy",
+      "descricao": "Supports research projects conducted by researchers in line with the ERC model.",
+      "link": "https://www.mur.gov.it/it/aree-tematiche/ricerca/programmi-di-finanziamento/fis",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Juan de la Cierva",
+      "pais": "Spain",
+      "descricao": "Co-funds three-year postdoctoral research contracts at Spanish research centres, with additional research and mobility support.",
+      "link": "https://www.aei.gob.es/convocatorias/buscador-convocatorias/ayudas-contratos-juan-cierva-2026/convocatoria",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "JUNIOR STAR",
+      "pais": "Czechia",
+      "descricao": "Supports early-career researchers to establish independent teams and high-impact projects.",
+      "link": "https://www.gacr.cz/en/announcement-expro-and-junior-star-2027/index.html",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Leibniz-Junior Research Groups",
+      "pais": "Germany",
+      "descricao": "Funding provided by the Leibniz Association for promising postdoctoral candidates to establish their own research group.",
+      "link": "https://www.leibniz-gemeinschaft.de/en/careers/taking-the-lead/leibniz-junior-research-groups",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Leibniz-Programme for Women Professors",
+      "pais": "Germany",
+      "descricao": "Funds women scholars with permanent or tenure-track W2/W3 professorships and resources to build research careers at Leibniz institutes.",
+      "link": "https://www.leibniz-gemeinschaft.de/en/careers/taking-the-lead/leibniz-programme-for-women-professors",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Lendület (Momentum) Programme",
+      "pais": "Hungary",
+      "descricao": "Funds young researchers to build research teams and reduce brain drain.",
+      "link": "https://mta.hu/aktualis-palyazati-kiirasok/a-lendulet-program-2026-evi-palyazati-felhivasa-114990",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Lise Meitner Excellence Programme",
+      "pais": "Germany",
+      "descricao": "Funding provided by the Max Planck Society for promising female postdoctoral candidates to establish their own research group and pave long-term research career paths.",
+      "link": "https://www.mpg.de/lise-meitner-excellence-program",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Max Planck Postdoc Programme",
+      "pais": "Germany",
+      "descricao": "Career development support for international postdocs in the Max Planck Institutes.",
+      "link": "https://www.mpg.de/en/max-planck-postdoc-program",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Max Planck Research Groups",
+      "pais": "Germany",
+      "descricao": "Funding provided by the Max Planck Society for outstanding postdoctoral researchers to establish their own research group.",
+      "link": "https://www.mpg.de/max-planck-research-groups",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Max Planck Transatlantic Program",
+      "pais": "Germany",
+      "descricao": "Programme strengthening transatlantic research by funding joint projects, exchanges and career pathways between Max Planck and US partners.",
+      "link": "https://www.mpg.de/25034916/max-planck-transatlantic-program",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Mercator Fellowship",
+      "pais": "Germany",
+      "descricao": "Supports 3–12-month fellowships addressing Stiftung Mercator's priority themes in Germany or abroad.",
+      "link": "https://www.stiftung-mercator.de/en/tenders/mercator-fellowship-program/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "MERCI. Momentum for European Research Career",
+      "pais": "Spain",
+      "descricao": "Supports five-year postdoctoral career paths in sustainable catalysis, renewable energy and molecular medicine at ICIQ.",
+      "link": "https://iciq.org/new/iciq-opens-four-postdoctoral-positions-within-the-merci-programme/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Minds in Cyprus Initiative",
+      "pais": "Cyprus",
+      "descricao": "This initiative invites Cypriot professionals abroad to reconnect and offers incentives to return and work in Cyprus.",
+      "link": "https://www.mindsincyprus.com",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "MISU",
+      "pais": "Belgium",
+      "descricao": "The ULYSSE Incentive Grant for Mobility in Scientific Research (MISU) supports highly qualified researchers abroad to pursue their careers at French-speaking universities in Belgium.",
+      "link": "https://www.frs-fnrs.be/en/financements/chercheur-postdoc#misu",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Mobilitas 3.0",
+      "pais": "Estonia",
+      "descricao": "Supports recruitment of foreign researchers and returning Estonians for at least 24 months in R&D institutions.",
+      "link": "https://etag.ee/en/funding/mobility-funding/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Mobility Support",
+      "pais": "Estonia",
+      "descricao": "Co-funds 24-month positions for researchers moving to Estonian research institutions.",
+      "link": "https://etag.ee/en/funding/mobility-funding/mobility-support/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "MOPGA Visiting Fellowship Programme for Early Career Researchers",
+      "pais": "France",
+      "descricao": "Funds 12-month research stays in France for early-career foreign researchers working on climate and environmental challenges.",
+      "link": "https://www.campusfrance.org/en/mopga-2027",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "My First Research Team",
+      "pais": "Lithuania",
+      "descricao": "Funds young researchers to lead teams; includes diaspora and foreign researchers.",
+      "link": "https://lmt.lrv.lt/en/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "National Scholarship Programme",
+      "pais": "Slovakia",
+      "descricao": "Supports the mobility of international students, PhD students, university teachers, researchers, and artists at higher education institutions and research organisations for up to 10 months.",
+      "link": "https://www.scholarships.sk/en/news/call-sum-sem-acad-yr-26/27-apply-now",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "NIAS Individual Fellowships.",
+      "pais": "Netherlands",
+      "descricao": "Supports five- or ten-month residential humanities and social sciences fellowships at NIAS in Amsterdam.",
+      "link": "https://nias.knaw.nl/fellowships/nias-individual-fellowship/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "NIAS Safe Haven Fellowships",
+      "pais": "Netherlands",
+      "descricao": "Offers five-month research fellowships in Amsterdam for scholars unable to continue their work because of conflict or war.",
+      "link": "https://nias.knaw.nl/fellowships/safe-haven-fellowship/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "NOW Talent Programme",
+      "pais": "Netherlands",
+      "descricao": "Supports researchers at different career stages through Veni, Vidi and Vici grants for research in the Netherlands.",
+      "link": "https://www.nwo.nl/en/researchprogrammes/nwo-talent-programme",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "NWO",
+      "pais": "Netherlands",
+      "descricao": "Offers funding across various scientific disciplines. Some calls are open to international researchers, especially in collaborative or strategic programmes",
+      "link": "https://www.nwo.nl/en",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Odysseus Programme",
+      "pais": "Belgium",
+      "descricao": "Attracts foreign and diaspora researchers, offering funding and tenure-track or permanent positions in Flanders.",
+      "link": "https://fwo.be/en/support-programmes/all-calls/senior-researchersresearch-teams/odysseusprogramme/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "P4SCIENCE Programme",
+      "pais": "Belgium",
+      "descricao": "Targets international and returning researchers for positions at Federal Scientific Institutions in Belgium.",
+      "link": "https://www.belspo.be/belspo/P4Science-S4Policy/index_en.stm",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Pathway Programme",
+      "pais": "Ireland",
+      "descricao": "Supports postdoctoral researchers becoming independent research leaders in Ireland through four-year project grants.",
+      "link": "https://www.researchireland.ie/funding/pathway",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PAUSE",
+      "pais": "France",
+      "descricao": "Protects and welcomes scientists and artists who can no longer pursue their activities in their home countries",
+      "link": "https://www.programmepause.fr/en/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PEARL Programme",
+      "pais": "Luxembourg",
+      "descricao": "Attracts established researchers in strategic areas to Luxembourg research institutions.",
+      "link": "https://www.fnr.lu/funding-instruments/pearl/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PF2MT",
+      "pais": "Malta",
+      "descricao": "Support for travel and accommodation expenses for PhD holders willing to submit a proposal with a Maltese host entity for the MSCA Postdoctoral Fellowship call.",
+      "link": "https://xjenzamalta.mt/2026/03/10/pf2mt-postdoctoral-fellowship-training-scheme-for-incoming-postdocs-to-malta/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PICOM Programme",
+      "pais": "Bulgaria",
+      "descricao": "Supports mathematical research and postdoctoral opportunities at the Bulgarian Academy of Sciences' mathematics institute.",
+      "link": "https://pikom.math.bas.bg/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PLUMTRI",
+      "pais": "Malta",
+      "descricao": "A platform offering information, among other things, on funding opportunities in Malta.",
+      "link": "https://www.plumtri.org/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Polish Returns",
+      "pais": "Poland",
+      "descricao": "Enables Polish researchers abroad to return and establish research groups in Poland.",
+      "link": "https://nawa.gov.pl/en/scientists/polish-returns",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Postdoctoral Fellowships",
+      "pais": "Lithuania",
+      "descricao": "24-month projects for early-career researchers across disciplines in Lithuanian R&D institutions.",
+      "link": "https://lmt.lrv.lt/public/canonical/1775712268/7846/Call%20Conditions%20EN.pdf",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Postdoctoral Research Fellowships",
+      "pais": "Latvia",
+      "descricao": "Supports postdoctoral research and career development at eligible Latvian research organisations and businesses.",
+      "link": "https://www.lzp.gov.lv/en/5th-call-research-applications-under-1119-activity-post-doctoral-research",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PRIME",
+      "pais": "Germany",
+      "descricao": "Funding for postdoctoral researchers including a 12-month posting abroad and a six-month integration phase at a German university.",
+      "link": "https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/prime/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Programa Oportunius",
+      "pais": "Spain",
+      "descricao": "Attracts and retains excellent researchers in Galicia through ERC-related funding, grant application support and research career opportunities.",
+      "link": "https://gain.xunta.gal/artigos/380/programa+oportunius",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "PSL Fellows and Postdocs Impeached Researchers",
+      "pais": "France",
+      "descricao": "Supports researchers facing restrictions through fellowship and postdoctoral opportunities at PSL in France.",
+      "link": "https://psl.eu/en/research/doctoral-studies-and-postdoctoral-fellowships",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Ramón y Cajal",
+      "pais": "Spain",
+      "descricao": "Funds five-year research appointments and independent projects in Spain, with support towards permanent research positions.",
+      "link": "https://aei.gob.es/convocatorias/buscador-convocatorias/ayudas-contratos-ramon-cajal-ryc-2026/convocatoria",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Recruiting Researchers Call",
+      "pais": "Finland",
+      "descricao": "Funds Finnish universities to recruit researchers from outside Finland.",
+      "link": "https://www.aka.fi/en/research-funding/apply-for-funding/calls-for-applications/apply-now2/competitive-funding-to-strengthen-university-research-profiles-profi-9-call-for-letters-of-intent/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Research - Innovate 2021-2027",
+      "pais": "Greece",
+      "descricao": "Programme designed to support SMEs and research organisations in developing R&D projects, fostering partnerships, and enhancing innovation uptake.",
+      "link": "https://gsri.gov.gr/en/protovoulies-draseis/action-research-innovate-2021-2027/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Research and Innovation Foundation (RIF)",
+      "pais": "Cyprus",
+      "descricao": "RIF offers various funding programmes, some of which are open to international researchers, especially those involving collaboration with Cypriot institutions.",
+      "link": "https://www.research.org.cy/en/rif/the-foundation/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Research Grant Hungary",
+      "pais": "Hungary",
+      "descricao": "Funds researchers to establish new scientific schools in Hungary.",
+      "link": "https://nkfih.gov.hu/english/nrdi-fund/research-grant-hungary-rgh24/call-for-applications",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Research Professorship Programme",
+      "pais": "Ireland",
+      "descricao": "Assists institutions to recruit world-leading researchers for professorial-level or similar leadership positions.",
+      "link": "https://www.sfi.ie/funding/funding-calls/sfi-research-professorship/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Researchers at Risk",
+      "pais": "Poland",
+      "descricao": "Supports researchers at risk of persecution, conflict, or disasters to continue their careers in Poland.",
+      "link": "https://nawa.gov.pl/en/scientists/researchers-at-risk",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Return program of the State of North Rhine-Westphalia",
+      "pais": "Germany",
+      "descricao": "Programme for promising early-career researchers who decide to return to Germany after a longer stay abroad.",
+      "link": "https://www.mkw.nrw/themen/wissenschaft/wissenschaftsfoerderung/rueckkehrprogramm",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Rita Levi Montalcini Programme",
+      "pais": "Italy",
+      "descricao": "Encourages return of young researchers (Italian or foreign) by offering tenure-track positions at universities.",
+      "link": "https://bandomontalcini.mur.gov.it/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "SAFE PLACE FOR SCIENCE",
+      "pais": "France",
+      "descricao": "Supports researchers facing threats to academic freedom through hosting at Aix-Marseille Université.",
+      "link": "https://www.univ-amu.fr/en/news/safe-place-science-aix-marseille-universite-ready-welcome-american-scientists",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "SAIA Scholarships & Grants Database",
+      "pais": "Slovakia",
+      "descricao": "Platform providing comprehensive information on scholarships, grants, and mobility opportunities for studying, teaching, and conducting research in Slovakia",
+      "link": "https://grants.saia.sk/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Science Hub Denmark",
+      "pais": "Denmark",
+      "descricao": "An initiative for top international researchers in natural sciences, engineering, and life sciences.",
+      "link": "https://research.state-of-denmark.com/about",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Seal of Excellence Support",
+      "pais": "Sweden",
+      "descricao": "Funds selected unfunded MSCA postdoctoral proposals with Swedish hosts, through offers to eligible host organisations.",
+      "link": "https://www.vinnova.se/en/m/horizon-2020/soka-finansiering/spetskompetens/msca/call-seal-of-excellence/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "SONATINA",
+      "pais": "Poland",
+      "descricao": "Funds early-career researchers' employment and research in Poland, alongside a three- to six-month fellowship abroad.",
+      "link": "https://ncn.gov.pl/en/aktualnosci/2025-12-12-harmonogram-konkursow-ncn-2026",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Stefan Schwarz Postdoctoral Programme",
+      "pais": "Slovakia",
+      "descricao": "For PhD graduates with no more than five years since the date of their dissertation defence. Grant support is for two to three years, with research to be carried out at the Slovak Academy of Sciences.",
+      "link": "https://www.sav.sk/?doc=educ-schwarz&lang=sk",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Stockholm PhD Academy",
+      "pais": "Sweden",
+      "descricao": "Supports international PhD students in Stockholm with career coaching, employer networking and guidance on the Swedish labour market.",
+      "link": "https://www.staforum.se/en/stockholm-phd-academy-en/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Support for ERC Resubmission",
+      "pais": "Estonia",
+      "descricao": "Provides €117,000/year to ERC applicants for resubmission support, under given conditions.",
+      "link": "https://etag.ee/en/funding/mobility-funding/supporting-the-erc-applications/?utm_source=chatgpt.com",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Swedish Cancer Society Call for USA based researchers",
+      "pais": "Sweden",
+      "descricao": "Research grant to Swedish universities to recruit US-based researchers in cancer research.",
+      "link": "https://www.cancerfonden.se/forskning/for-forskare/sok-anslag-for-forskare/forskning-anvisningar-usa-forskare",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Tomás y Valiente UAM MOTyVES 2026",
+      "pais": "Spain",
+      "descricao": "Offers three-year research contracts, renewable for two years, in humanities, social sciences and law at UAM and MIAS.",
+      "link": "https://www.madrid-ias.eu/what-we-offer/call-for-applications/news/tomas-y-valiente-1-1-1",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "TOP200 NAWA Programme",
+      "pais": "Poland",
+      "descricao": "The programme invites outstanding researchers from top-200 global universities to work in Poland with stable contracts, research support and the chance to build independent teams.",
+      "link": "https://nawa.gov.pl/en/scientists/top200-nawa",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Tulip Fund",
+      "pais": "Netherlands",
+      "descricao": "Offers international top researchers and top talents with their own line of research the opportunity to continue their research in the Netherlands.",
+      "link": "https://www.nwo.nl/en/calls/tulip-fund",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Ulam NAWA",
+      "pais": "Poland",
+      "descricao": "Supports international researchers' visits to Poland for research and teaching.",
+      "link": "https://nawa.gov.pl/en/scientists/the-ulam-programme",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "University Excellence Initiative",
+      "pais": "Lithuania",
+      "descricao": "Enhances R&D by attracting foreign researchers to Lithuanian universities.",
+      "link": "https://smsm.lrv.lt/lt/veiklos-sritys-1/mokslas/universitetu-ekscelencijos-iniciatyva/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Vienna Research Groups for Young Investigators",
+      "pais": "Austria",
+      "descricao": "Supports early career researchers to lead independent groups in Vienna, offering up to €1.8m funding for 6 to 8 years.",
+      "link": "https://wwtf.at/funding/programmes/vrg/index.php?lang=EN",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Walter Benjamin Programme",
+      "pais": "Germany",
+      "descricao": "Postdoctoral funding for researchers, including refugees, to conduct independent projects at institutions in Germany.",
+      "link": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/walter-benjamin",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Young Academics Doctoral Fellows",
+      "pais": "Luxembourg",
+      "descricao": "Offers four-year interdisciplinary doctoral fellowships at the University of Luxembourg for candidates of any nationality.",
+      "link": "https://yadias.uni.lu/call-information/",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Zawacka NAWA – Incoming Offer",
+      "pais": "Poland",
+      "descricao": "Supports students and researchers coming to Poland under international agreements.",
+      "link": "https://nawa.gov.pl/en/international-cooperation-and-exchange/zawacka-nawa/incoming",
+      "grupo": "nacional-regional",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Horizon Europe",
+      "pais": null,
+      "descricao": "Horizon Europe is the European Union’s flagship funding programme for research and innovation. Running from 2021 to 2027, it is the world’s largest international research programme, with a budget of €93.5 billion. The programme facilitates collaboration and strengthens the impact of research and innovation in developing, supporting and implementing EU policies while tackling global challenges. It supports creating and better dispersing of excellent knowledge and technologies.",
+      "link": "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en",
+      "grupo": "europeu",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "European Research Council (ERC)",
+      "pais": null,
+      "descricao": "The ERC, set up by the European Union in 2007, is the premier European funding organisation for excellent frontier research. It funds creative researchers of any nationality and age, to run projects based across Europe. The overall ERC budget from 2021 to 2027 is more than EUR 16 billion. The ERC offers 4 core grant schemes: Starting Grants, Consolidator Grants, Advanced Grants and Synergy Grants. With its additional Proof of Concept Grant scheme, the ERC helps grantees to explore the innovation potential of their ideas or research results. NEW - Researchers moving from non-EU countries and applying for ERC individual grants, (Starting, Consolidator, and Advanced Grants), can receive up to an additional EUR 2 million to cover eligible start-up costs, including personnel expenses, equipment, and access to large facilities. Moreover, under the soon to be launched ERC Super Grant initiative, the grant duration will be extended to seven years.",
+      "link": "http://erc.europa.eu/",
+      "grupo": "europeu",
+      "fonte": "EURAXESS"
+    },
+    {
+      "titulo": "Marie Skłodowska-Curie Actions (MSCA)",
+      "pais": null,
+      "descricao": "The Marie Skłodowska-Curie Actions (MSCA) support exceptional research and innovation, providing funding opportunities for researchers at all career stages. Through cross-border mobility, interdisciplinary training, and cross-sector collaboration, MSCA help build Europe's research capacity and fosters long-term career growth for high-skilled researchers. In addition, the MSCA fund the creation of high-quality doctoral and postdoctoral training programmes, while financially supporting collaborative research projects worldwide. This contributes to shaping the future of higher education institutions, research centres, and non-academic organisations. Committed to excellence in research and education, MSCA aligns with the European Charter for Researchers and the Code of Conduct for Researcher Recruitment, setting benchmarks for high-quality training and career development. NEW - Launching in 2025, the “Choose Europe for Science” pilot aims to attract and retain top research talent globally. It offers extended postdoctoral fellowships and encourages institutions to provide longer-term employment opportunities. Explore the MSCA funding schemes and application details on the MSCA official website.",
+      "link": "https://ec.europa.eu/research/mariecurieactions/",
+      "grupo": "europeu",
+      "fonte": "EURAXESS"
+    }
+  ]
+}
