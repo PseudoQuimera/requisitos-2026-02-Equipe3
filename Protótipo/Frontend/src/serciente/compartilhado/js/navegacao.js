@@ -1,7 +1,7 @@
 
 const A = {1:'AT-01 Docente',2:'AT-02 Gestor de internacionalização',5:'AT-05 Administrador do sistema'};
 
-const M = [[1, "CDU-01 Currículo e formação", [1, 2]], [3, "CDU-03 Publicações", [1, 2]], [7, "CDU-07 Missões internacionais", [1, 2]], [8, "CDU-08 Oportunidades internacionais", [1, 2]], [10, "CDU-10 Indicadores", [2]], [11, "CDU-11 Relatórios", [2]], [15, "CDU-15 Origem e histórico", [2, 5]], [16, "CDU-16 Integrações", [5]], [17, "CDU-17 Usuários e permissões", [5]], [20, "CDU-20 Periodicidade das coletas", [5]]];
+const M = [[1, "CDU-01/03 Currículo e produção científica", [1, 2]], [7, "CDU-07 Missões internacionais", [1, 2]], [8, "CDU-08 Oportunidades internacionais", [1, 2]], [10, "CDU-10 Indicadores", [2]], [11, "CDU-11 Relatórios", [2]], [15, "CDU-15 Origem e histórico", [2, 5]], [16, "CDU-16 Integrações", [5]], [17, "CDU-17 Usuários e permissões", [5]], [20, "CDU-20 Periodicidade das coletas", [5]]];
 let cur = 0;
 let scr = 1;
 let sd = 1;

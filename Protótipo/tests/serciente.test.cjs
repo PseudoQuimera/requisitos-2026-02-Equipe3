@@ -31,7 +31,7 @@ function ambiente(perfil, storage = new Map()) {
     return {run,el,storage,concluirColetas};
 }
 (async()=>{
-    for (const [perfil,ids] of [[1,[1,3,7,8]],[2,[1,3,7,8,10,11,15]],[5,[15,16,17,20]]]) {
+    for (const [perfil,ids] of [[1,[1,7,8]],[2,[1,7,8,10,11,15]],[5,[15,16,17,20]]]) {
         const a=ambiente(perfil);
         assert.equal(a.run('M.filter(m=>m[2].includes(cur)).map(m=>m[0]).join()'),ids.join());
         for (const id of ids) {
@@ -42,6 +42,40 @@ function ambiente(perfil, storage = new Map()) {
         if(perfil!==5) assert.equal(a.run("registrarConfiguracaoColeta(18,{quantidade:1,unidade:'horas'})"),false);
         console.log('OK: perfil '+perfil+' e CDUs '+ids.join(', '));
     }
+    // Consulta unificada dos CDUs 01 e 03.
+    const docente=ambiente(1);
+    assert.match(docente.el('#mn').innerHTML,/Ana Beatriz Lima/);
+    assert.match(docente.el('#mn').innerHTML,/Formação acadêmica/);
+    assert.match(docente.el('#mn').innerHTML,/Publicações científicas/);
+    assert.match(docente.el('#mn').innerHTML,/Fundamentos do processo coletivo/);
+    assert.match(docente.el('#mn').innerHTML,/Congresso LGPD/);
+    assert.doesNotMatch(docente.el('#mn').innerHTML,/Carlos Mendes|Telemedicina no Nordeste|Todos os docentes/);
+    docente.run('sd=0;go()');
+    assert.doesNotMatch(docente.el('#mn').innerHTML,/Carlos Mendes|Telemedicina no Nordeste/);
+    docente.run('sd=4;go()');
+    assert.match(docente.el('#mn').innerHTML,/Ana Beatriz Lima/);
+    assert.doesNotMatch(docente.el('#mn').innerHTML,/Telemedicina no Nordeste/);
+    const gestor=ambiente(2);
+    gestor.run('sd=2;go()');
+    assert.match(gestor.el('#mn').innerHTML,/TU München/);
+    assert.match(gestor.el('#mn').innerHTML,/Otimização de redes elétricas/);
+    assert.doesNotMatch(gestor.el('#mn').innerHTML,/Fundamentos do processo coletivo/);
+    gestor.run('sd=3;go()');
+    assert.match(gestor.el('#mn').innerHTML,/Ansiedade em estudantes universitários/);
+    gestor.run('sd=4;go()');
+    assert.match(gestor.el('#mn').innerHTML,/Formação indisponível na fonte/);
+    assert.match(gestor.el('#mn').innerHTML,/Telemedicina no Nordeste/);
+    assert.match(gestor.el('#mn').innerHTML,/Metadados indisponíveis/);
+    gestor.run("sd=0;go()");
+    assert.equal(gestor.run('P.every(p => document.querySelector("#mn").innerHTML.includes(p.t))'),true);
+    gestor.run("filtroPublicacoesCurriculo.tipo='Livro';go()");
+    assert.match(gestor.el('#mn').innerHTML,/Fundamentos do processo coletivo/);
+    assert.doesNotMatch(gestor.el('#mn').innerHTML,/Telemedicina no Nordeste/);
+    gestor.run("filtroPublicacoesCurriculo.ano='2025';go()");
+    assert.match(gestor.el('#mn').innerHTML,/Nenhuma publicação corresponde aos filtros/);
+    gestor.run('limparFiltrosPublicacoesCurriculo()');
+    assert.match(gestor.el('#mn').innerHTML,/Telemedicina no Nordeste/);
+    console.log('OK: consulta unificada, seleção, filtros, dados ausentes e restrição demonstrativa.');
     const a=ambiente(5);
     for(const n of [0,-1,1.5,Infinity,NaN]) assert.equal(a.run(`intervaloValido(${n})`),false);
     assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:[]})"),false);

@@ -1,81 +1,39 @@
-S[3] = () => {
-    const l = ps().filter(p =>
-        (!fl.d || p.d == fl.d) &&
-        (!fl.tp || p.tp == fl.tp) &&
-        (!fl.a || p.a == fl.a)
+// Seção do CDU-03 incorporada à tela do CDU-01; permanece um módulo funcional.
+const filtroPublicacoesCurriculo = { tipo: '', ano: '' };
+function limparFiltrosPublicacoesCurriculo() {
+    filtroPublicacoesCurriculo.tipo = '';
+    filtroPublicacoesCurriculo.ano = '';
+    go();
+}
+function renderPublicacoesCurriculo(ids) {
+    const disponiveis = ps().filter(p => ids.includes(p.d));
+    const l = disponiveis.filter(p =>
+        (!filtroPublicacoesCurriculo.tipo || p.tp == filtroPublicacoesCurriculo.tipo) &&
+        (!filtroPublicacoesCurriculo.ano || p.a == filtroPublicacoesCurriculo.ano)
     );
-
-    return hd(
-        'Publicações científicas',
-        'RF-03. Colaborações limitadas aos metadados das produções. Ausência de dados não implica ausência de colaboração.'
-    ) +
-
-    `<div class="row">
-
-        ${cur != 1 ? `
-            <label>
-                Docente
-                <select onchange="fl.d=+this.value;go()">
-                    <option value="">Todos</option>
-
-                    ${D.map(d =>
-                        `<option value="${d.id}"
-                            ${fl.d == d.id ? 'selected' : ''}>
-                            ${d.n}
-                        </option>`
-                    ).join('')}
-                </select>
-            </label>
-        ` : ''}
-
-        <label>
-            Tipo
-            <select onchange="fl.tp=this.value;go()">
+    return `<h3>Publicações científicas</h3>
+    <p class="sub">Colaborações limitadas aos metadados das produções. Ausência de dados não implica ausência de colaboração.</p>
+    <div class="row">
+        <label>Tipo
+            <select onchange="filtroPublicacoesCurriculo.tipo=this.value;go()">
                 <option value="">Todos</option>
-                ${opt([
-                    'Artigo',
-                    'Livro',
-                    'Capítulo',
-                    'Trabalho em evento'
-                ], fl.tp)}
+                ${opt(['Artigo', 'Livro', 'Capítulo', 'Trabalho em evento'], filtroPublicacoesCurriculo.tipo)}
             </select>
         </label>
-
-        <label>
-            Ano
-            <select onchange="fl.a=this.value;go()">
+        <label>Ano
+            <select onchange="filtroPublicacoesCurriculo.ano=this.value;go()">
                 <option value="">Todos</option>
-                ${opt([2022, 2023, 2024, 2025], fl.a)}
+                ${opt([...new Set(ps().map(p => p.a))].sort(), filtroPublicacoesCurriculo.ano)}
             </select>
         </label>
-
-        <button class="g" onclick="fl={};go()">
-            Limpar filtros
-        </button>
-
+        <button class="g" onclick="limparFiltrosPublicacoesCurriculo()">Limpar filtros</button>
     </div>
-
     <div class="box">
-        ${tb(
-            [
-                'Título',
-                'Docente',
-                'Tipo',
-                'Ano',
-                'Periódico/editora',
-                'Instituições e países identificados'
-            ],
-            l.map(p => [
-                p.t,
-                dn(p.d),
-                p.tp,
-                p.a,
-                p.v || '<span class="tag w">ausente</span>',
-                C.filter(c => c[4] === 'P'+p.id && c[0] === p.d).map(c => c[1]+' — '+c[2]).join('; ') || 'Metadados indisponíveis'
-            ]),
-            'Nenhuma publicação corresponde aos filtros.'
-        )}
+        ${tb(['Título', 'Docente', 'Tipo', 'Ano', 'Periódico/editora', 'Instituições e países identificados'],
+            l.map(p => [esc(p.t), esc(dn(p.d)), esc(p.tp), esc(p.a),
+                p.v ? esc(p.v) : '<span class="tag w">ausente</span>',
+                C.filter(c => c[4] === 'P'+p.id && c[0] === p.d)
+                    .map(c => esc(c[1])+' — '+esc(c[2])).join('; ') || 'Metadados indisponíveis']),
+            disponiveis.length ? 'Nenhuma publicação corresponde aos filtros.' : 'Nenhuma publicação disponível na fonte.')}
     </div>`;
-};
-
-
+}
