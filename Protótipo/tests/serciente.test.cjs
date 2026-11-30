@@ -1,0 +1,59 @@
+// Teste offline de regressão: node "Protótipo/tests/serciente.test.cjs"
+// Simula apenas as APIs de DOM/armazenamento necessárias; não substitui teste de navegador.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname, '../Frontend/src/serciente');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
+for (const [, href] of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) {
+    if (!href.startsWith('https:')) assert(fs.existsSync(path.join(root, href)), href);
+}
+const registros = JSON.parse(fs.readFileSync(path.join(root,'data/oportunidades.json'),'utf8'));
+function ambiente(perfil, storage = new Map()) {
+    const nodes = new Map();
+    const el = s => {
+        if (!nodes.has(s)) nodes.set(s,{innerHTML:'',textContent:'',style:{},addEventListener(){},setAttribute(){}});
+        return nodes.get(s);
+    };
+    const sandbox = vm.createContext({console, URL, Intl, Date, setTimeout:()=>0, clearTimeout(){},
+        location:{hash:'#perfil='+perfil}, document:{querySelector:s=>s.startsWith('#coleta-') ? null : el(s),querySelectorAll:()=>[],body:{classList:{remove(){},toggle(){},contains(){return false}}},addEventListener(){}},
+        localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
+        fetch:async url=>{assert.equal(url,'data/oportunidades.json');return {ok:true,json:async()=>registros};}});
+    const run = code=>vm.runInContext(code,sandbox);
+    scripts.forEach(src=>vm.runInContext(fs.readFileSync(path.join(root,src),'utf8'),sandbox,{filename:src}));
+    return {run,el,storage};
+}
+(async()=>{
+    for (const [perfil,ids] of [[1,[1,3,7,8]],[2,[1,3,7,8,10,11,15]],[5,[15,16,17,20]]]) {
+        const a=ambiente(perfil);
+        assert.equal(a.run('M.filter(m=>m[2].includes(cur)).map(m=>m[0]).join()'),ids.join());
+        for (const id of ids) {
+            a.run(`scr=${id};go()`);
+            if(id===8) { await new Promise(setImmediate); assert.match(a.el('#mn').innerHTML,/opp-card/); a.run("oppFiltro.busca='zzzzzzzz';");assert.match(a.run('resultadosOpp()'),/Nenhum programa corresponde/);a.run("oppFiltro.busca='';");assert.match(a.run('resultadosOpp()'),/opp-card/); }
+            assert.match(a.el('#mn').innerHTML,/<h2>/);
+        }
+        if(perfil!==5) assert.equal(a.run("registrarConfiguracaoColeta(18,{quantidade:1,unidade:'horas'})"),false);
+        console.log('OK: perfil '+perfil+' e CDUs '+ids.join(', '));
+    }
+    const a=ambiente(5);
+    for(const n of [0,-1,1.5,Infinity,NaN]) assert.equal(a.run(`intervaloValido(${n})`),false);
+    assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:[]})"),false);
+    assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:['desconhecida']})"),false);
+    assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:['euraxess','euraxess']})"),false);
+    a.run("scr=20;go()");assert.match(a.el('#mn').innerHTML,/Erasmus\+/);assert.match(a.el('#mn').innerHTML,/Selecionar todos/);
+    assert.equal(a.run("registrarConfiguracaoColeta(19,{quantidade:6,unidade:'horas',fontes:['euraxess','daad']})"),true);
+    assert.equal(a.run("registrarConfiguracaoColeta(18,{quantidade:3,unidade:'dias'})"),true);
+    const b=ambiente(5,a.storage);assert.equal(b.run('descricaoIntervalo(configuracaoColetas[19])'),'A cada 6 horas');assert.equal(b.run('descricaoIntervalo(configuracaoColetas[18])'),'A cada 3 dias');assert.equal(b.run('nomesFontesColeta(configuracaoColetas[19].fontes)'),'EURAXESS, DAAD');
+    b.run('scr=16;simularColeta(19,false);simularColeta(18,true)');assert.match(b.el('#mn').innerHTML,/EURAXESS, DAAD/);assert.match(b.el('#mn').innerHTML,/Falha simulada/);b.run('scr=15;go()');assert.match(b.el('#mn').innerHTML,/EURAXESS, DAAD/);
+    b.run('scr=20;go()');assert.match(b.el('#mn').innerHTML,/A cada 6 horas/);assert.match(b.el('#mn').innerHTML,/A cada 3 dias/);
+    a.storage.set('serciente:configuracao-coletas:v1','{malformado');assert.equal(ambiente(5,a.storage).run('configuracaoColetas[19]'),null);
+    // Exercita controles de seleção com caixas e formulário simulados.
+    const caixas=[{checked:true,setCustomValidity(v){this.erro=v;}},{checked:false},{checked:false}];
+    const todas={checked:false,indeterminate:false};const contador={textContent:''};const feedback={textContent:''};
+    const form={elements:{todas},querySelectorAll:()=>caixas,querySelector:s=>s==='.coleta-contagem'?contador:feedback};todas.form=form;
+    const c=ambiente(5);c.run('globalThis.testeSelecao=atualizarSelecaoFontes;globalThis.testeTodas=selecionarTodasFontes');
+    c.run('testeSelecao')(form);assert(todas.indeterminate);assert.match(contador.textContent,/1 de 3/);todas.checked=true;c.run('testeTodas')(todas);assert(caixas.every(x=>x.checked));assert.match(contador.textContent,/3 de 3/);todas.checked=false;c.run('testeTodas')(todas);assert(caixas.every(x=>!x.checked));assert(caixas[0].erro);
+    console.log('OK: validação, seleção de fontes, persistência simulada, independência e histórico.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

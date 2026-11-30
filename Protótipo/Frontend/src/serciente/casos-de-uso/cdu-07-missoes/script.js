@@ -1,0 +1,1 @@
+S[7] = () => hd('Missões internacionais','RF-07 · Somente consulta. Origem e responsável pelo registro a validar.') + `<div class="box">${tb(['Docente','Destino','País','Período','Finalidade'],MS.filter(m=>cur!==1||m.d===1).map(m=>[dn(m.d),m.dest,m.p,m.per,m.fin]))}</div>`;
