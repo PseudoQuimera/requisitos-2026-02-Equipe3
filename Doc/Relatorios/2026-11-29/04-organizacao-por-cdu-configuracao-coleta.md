@@ -24,3 +24,8 @@
 - `node --check` em todos os scripts JavaScript do SerCiente: aprovado.
 - `node "Protótipo/tests/serciente.test.cjs"`: aprovado. Verifica renderização lógica dos dez CDUs nos três perfis, disponibilidade dos arquivos referenciados, carregamento simulado do JSON existente, filtro do CDU-08, bloqueio lógico para não administradores, validação de intervalos e fontes, seleção de todas/nenhuma, persistência simulada e independência das configurações, histórico de simulação e recuperação de armazenamento inválido.
 - Teste completo em Chromium não concluído: a navegação no ambiente de execução retornou `ERR_BLOCKED_BY_ADMINISTRATOR`. A validação visual, o fluxo completo do AVA e o armazenamento real no navegador permanecem pendentes. O teste offline não substitui essas verificações.
+
+
+## Complemento — execução manual demonstrativa (versão 1.5)
+
+O CDU-20 disponibiliza o botão **Coletar agora** para cada processo (CDU-18 e CDU-19), habilitado após salvar sua configuração. O CDU-16 reutiliza a mesma lógica de execução, incluindo simulação de falha. Durante 1,8 segundo, um indicador indeterminado representa o carregamento e impede nova execução simultânea do mesmo processo. O histórico da sessão recebe o resultado somente após a conclusão. As fontes são capturadas da preferência salva no início. A navegação entre CDUs não cancela a simulação; recarregar a página reinicia o histórico e as execuções em memória. Nenhuma fonte externa é acessada; o coletor, o catálogo e os workflows permanecem inalterados. Testes automatizados offline abrangem o estado de carregamento, bloqueio de duplicidade, permissões demonstrativas, troca de telas e conclusão. A validação visual no GitHub Pages permanece necessária.

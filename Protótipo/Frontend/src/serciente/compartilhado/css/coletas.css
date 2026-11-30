@@ -1,0 +1,9 @@
+/* Controles de execução simulada compartilhados pelos CDUs 16 e 20. */
+.coleta-execucao { margin: 10px 0 14px; }
+.coleta-execucao-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.coleta-execucao button:disabled { opacity: .55; cursor: not-allowed; }
+.coleta-execucao-status { color: var(--mu); font-size: 14px; margin: 8px 0; overflow-wrap: anywhere; }
+.coleta-progresso { display: block; width: min(100%, 320px); height: 12px; margin-top: 12px; accent-color: var(--ac); }
+@media (prefers-reduced-motion: reduce) {
+    .coleta-progresso { visibility: hidden; }
+}

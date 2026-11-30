@@ -13,17 +13,22 @@ for (const [, href] of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) 
 const registros = JSON.parse(fs.readFileSync(path.join(root,'data/oportunidades.json'),'utf8'));
 function ambiente(perfil, storage = new Map()) {
     const nodes = new Map();
+    const timers = new Map();
+    let timerId = 0;
     const el = s => {
         if (!nodes.has(s)) nodes.set(s,{innerHTML:'',textContent:'',style:{},addEventListener(){},setAttribute(){}});
         return nodes.get(s);
     };
-    const sandbox = vm.createContext({console, URL, Intl, Date, setTimeout:()=>0, clearTimeout(){},
+    const sandbox = vm.createContext({console, URL, Intl, Date, setTimeout:(fn,delay)=>{const id=++timerId;timers.set(id,{fn,delay});return id;}, clearTimeout:id=>timers.delete(id),
         location:{hash:'#perfil='+perfil}, document:{querySelector:s=>s.startsWith('#coleta-') ? null : el(s),querySelectorAll:()=>[],body:{classList:{remove(){},toggle(){},contains(){return false}}},addEventListener(){}},
         localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
         fetch:async url=>{assert.equal(url,'data/oportunidades.json');return {ok:true,json:async()=>registros};}});
     const run = code=>vm.runInContext(code,sandbox);
     scripts.forEach(src=>vm.runInContext(fs.readFileSync(path.join(root,src),'utf8'),sandbox,{filename:src}));
-    return {run,el,storage};
+    const concluirColetas = () => {
+        for (const [id,t] of [...timers]) if(t.delay===1800) {timers.delete(id);t.fn();}
+    };
+    return {run,el,storage,concluirColetas};
 }
 (async()=>{
     for (const [perfil,ids] of [[1,[1,3,7,8]],[2,[1,3,7,8,10,11,15]],[5,[15,16,17,20]]]) {
@@ -46,7 +51,24 @@ function ambiente(perfil, storage = new Map()) {
     assert.equal(a.run("registrarConfiguracaoColeta(19,{quantidade:6,unidade:'horas',fontes:['euraxess','daad']})"),true);
     assert.equal(a.run("registrarConfiguracaoColeta(18,{quantidade:3,unidade:'dias'})"),true);
     const b=ambiente(5,a.storage);assert.equal(b.run('descricaoIntervalo(configuracaoColetas[19])'),'A cada 6 horas');assert.equal(b.run('descricaoIntervalo(configuracaoColetas[18])'),'A cada 3 dias');assert.equal(b.run('nomesFontesColeta(configuracaoColetas[19].fontes)'),'EURAXESS, DAAD');
-    b.run('scr=16;simularColeta(19,false);simularColeta(18,true)');assert.match(b.el('#mn').innerHTML,/EURAXESS, DAAD/);assert.match(b.el('#mn').innerHTML,/Falha simulada/);b.run('scr=15;go()');assert.match(b.el('#mn').innerHTML,/EURAXESS, DAAD/);
+    b.run('scr=20;go()');assert.match(b.el('#mn').innerHTML,/Coletar agora/);
+    assert.equal(b.run('simularColeta(19,false)'),true);
+    assert.equal(b.run('simularColeta(19,false)'),false);
+    assert.equal(b.run('runs.length'),0);
+    assert.match(b.run("conteudoControleColeta(19,'configuracao')"),/<progress/);
+    assert.match(b.run("conteudoControleColeta(19,'configuracao')"),/disabled/);
+    assert.match(b.run("conteudoControleColeta(19,'configuracao')"),/EURAXESS, DAAD/);
+    b.run("registrarConfiguracaoColeta(19,{quantidade:6,unidade:'horas',fontes:['euraxess']})");
+    b.run('scr=16;go()');assert.match(b.el('#mn').innerHTML,/<progress/);
+    assert.equal(b.run('simularColeta(18,true)'),true);
+    b.concluirColetas();assert.equal(b.run('runs.length'),2);
+    assert.doesNotMatch(b.run("conteudoControleColeta(19,'configuracao')"),/<progress/);
+    assert.match(b.run("conteudoControleColeta(19,'configuracao')"),/Concluído/);
+    assert.match(b.run("conteudoControleColeta(19,'configuracao')"),/EURAXESS, DAAD/);
+    b.run('go()');assert.match(b.el('#mn').innerHTML,/EURAXESS, DAAD/);assert.match(b.el('#mn').innerHTML,/Falha simulada/);b.run('scr=15;go()');assert.match(b.el('#mn').innerHTML,/EURAXESS, DAAD/);
+    assert.equal(ambiente(5).run('simularColeta(19,false)'),false);
+    assert.equal(ambiente(2,b.storage).run('simularColeta(19,false)'),false);
+    console.log('OK: coleta manual simulada, carregamento, bloqueio de duplicidade, navegação e conclusão.');
     b.run('scr=20;go()');assert.match(b.el('#mn').innerHTML,/A cada 6 horas/);assert.match(b.el('#mn').innerHTML,/A cada 3 dias/);
     a.storage.set('serciente:configuracao-coletas:v1','{malformado');assert.equal(ambiente(5,a.storage).run('configuracaoColetas[19]'),null);
     // Exercita controles de seleção com caixas e formulário simulados.

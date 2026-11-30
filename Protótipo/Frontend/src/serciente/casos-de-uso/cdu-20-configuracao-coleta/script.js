@@ -17,6 +17,11 @@ function formularioColeta(id) {
             <p class="coleta-atual">Fontes registradas: <strong>${c ? nomesFontesColeta(c.fontes) : 'Não definidas'}</strong></p>
         </fieldset>` : ''}
         <div class="coleta-acoes"><button type="submit">Salvar configuração</button><span class="coleta-feedback" role="status"></span></div>
+        <div class="coleta-manual">
+            <h3>Coleta manual</h3>
+            <p class="sub">Simule uma execução imediata com a configuração salva. Nenhuma fonte externa será acessada.</p>
+            ${controleColeta(id, 'configuracao')}
+        </div>
     </form>`;
 }
 function atualizarSelecaoFontes(form) {
@@ -51,6 +56,7 @@ function salvarColeta(event, id) {
     form.querySelector('.coleta-atual strong').textContent = descricaoIntervalo(config);
     if (id === 19) form.querySelector('.coleta-fontes .coleta-atual strong').textContent = nomesFontesColeta(config.fontes);
     feedback.textContent = 'Preferência salva neste navegador.';
+    atualizarControlesColeta();
     toast('Configuração demonstrativa salva');
 }
 S[20] = () => hd('Configuração da coleta','RF-20 · Configure independentemente a periodicidade de cada processo.') +

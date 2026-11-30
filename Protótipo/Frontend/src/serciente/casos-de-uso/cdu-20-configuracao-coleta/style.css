@@ -15,3 +15,5 @@
 .coleta-aviso { border-left: 4px solid var(--ac); }
 .coleta-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
 .coleta-feedback { color: var(--mu); font-size: 14px; }
+
+.coleta-manual { border-top: 1px solid var(--bd); margin-top: 20px; padding-top: 16px; }
