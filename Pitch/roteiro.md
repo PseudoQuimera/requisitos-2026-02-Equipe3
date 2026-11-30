@@ -37,32 +37,38 @@ Fala sugerida: “A ideia é que o SerCiente fique dentro do próprio AVA, num a
 ### 05 — Acesso ao AVA / SerCiente no AVA (20s, dois slides)
 [Mostrar o login simulado e os acessos de teste. Avançar para o ambiente Minhas Disciplinas, já autenticado como Gestor. Apontar a aba SerCiente na navegação. Avançar para a aba já aberta.] O pitch automatiza as transições da demonstração; a simulação original continua interativa. Não utilizar credenciais reais.
 
-### 05 — Currículo e produção científica (20s)
-[O slide abre o CDU-01/03 no perfil Gestor, com Marcelo Bezerra de Alcântara selecionado. Mostrar formação e produção bibliográfica; rolar se necessário.] “Aqui a gente já consegue ver as informações que foram tratadas a partir do XML, separadas por docente.”
-
 ### 05 — Tratamento do XML (15s)
 [Apontar o fluxo XML → extração e normalização → curriculos.json → SerCiente.] No projeto, o processamento é feito em Node.js com SAXES. Relembrar que a integração institucional para obtenção dos XMLs não foi implementada.
 
-### 05 — Produção científica — fonte externa (30s, dois slides)
-[Primeiro Átila Girão de Oliveira; depois Marcelo Dias Ponte. O pitch seleciona os docentes e posiciona a tela na seção OpenAlex.] Mostrar uma publicação, filtros, afiliações ou link original quando o catálogo carregar. “Além do que vem do currículo, a gente tem uma fonte externa, o OpenAlex.” Os exemplos foram indicados pelo apresentador; o ZIP contém os XMLs autorizados e a habilitação das consultas. A presença das obras publicadas não foi confirmada nesta revisão. Se o catálogo não carregar, utilizar o botão Importar openalex.json com o arquivo real publicado pelo projeto ou explicar o fluxo sem inventar resultados.
+### 05 — Currículo e produção científica (20s)
+[O slide abre o CDU-01/03 no perfil Gestor, com Marcelo Bezerra de Alcântara selecionado. Mostrar formação e produção bibliográfica; rolar se necessário.] “Aqui a gente já consegue ver as informações que foram tratadas a partir do XML, separadas por docente.”
 
 ### 05 — Coleta OpenAlex (20s)
 [Apontar o fluxo identificação → API REST → JSON → SerCiente.] Identificação por evidências curriculares (nome, obras, títulos/anos ou DOI), coleta de metadados e links. O navegador lê o JSON; não consulta diretamente a API. A cobertura pode ser incompleta; afiliação não comprova convênio. As fontes permanecem separadas.
 
-### 05 — Oportunidades internacionais (20s)
-[CDU-08 abre automaticamente no perfil Gestor. Mostrar busca, filtros e um programa.] Também disponível ao docente.
+### 05 — Produção científica — fonte externa (30s, dois slides)
+[Primeiro Átila Girão de Oliveira; depois Marcelo Dias Ponte. O pitch seleciona os docentes e posiciona a tela na seção OpenAlex.] Mostrar uma publicação, filtros, afiliações ou link original quando o catálogo carregar. “Além do que vem do currículo, a gente tem uma fonte externa, o OpenAlex.” Os exemplos foram indicados pelo apresentador; o ZIP contém os XMLs autorizados e a habilitação das consultas. A presença das obras publicadas não foi confirmada nesta revisão. Se o catálogo não carregar, utilizar o botão Importar openalex.json com o arquivo real publicado pelo projeto ou explicar o fluxo sem inventar resultados.
 
 ### 05 — Coleta EURAXESS (15s)
 [Apontar o fluxo /jobs → extração do HTML → oportunidades.json → SerCiente.] Web scraping com Node.js e Cheerio na página permitida, respeitando restrições. Catálogo de programas não equivale a vagas abertas.
 
-### 05 — Relatórios / Geração de relatórios (35s, dois slides)
-[CDU-11 abre automaticamente no perfil Gestor; mostrar um filtro e, se oportuno, exportação CSV. Avançar para o fluxo dados → filtros e consolidação → CSV.] Realização parcial, conforme Relatório 6. A geração no frontend não é coleta externa.
+### 05 — Oportunidades internacionais (20s)
+[CDU-08 abre automaticamente no perfil Gestor. Mostrar busca, filtros e um programa.] Também disponível ao docente.
 
-### 05 — Suporte administrativo / Configuração das coletas (25s, dois slides)
-[O pitch passa automaticamente ao perfil Administrador, CDU-17, e depois CDU-20.] Retomar a fala do momento 03: “...eu botei mais como apêndice...” Mostrar usuários e periodicidade. Controles demonstrativos; não acionam os workflows reais.
+### 05 — Geração de relatórios (parte dos 35s)
+[Apontar o fluxo dados → filtros e consolidação → CSV.] Realização parcial, conforme Relatório 6. A geração no frontend não é coleta externa.
+
+### 05 — Relatórios (restante dos 35s)
+[CDU-11 abre automaticamente no perfil Gestor; mostrar um filtro e, se oportuno, exportação CSV.]
+
+### 05 — Suporte administrativo (parte dos 25s)
+[O pitch passa automaticamente ao perfil Administrador, CDU-17.] Retomar a fala do momento 03: “...eu botei mais como apêndice...” Mostrar usuários. Controles demonstrativos; não acionam os workflows reais.
 
 ### 05 — Execução das automações (20s)
 [Apontar GitHub Actions → arquivos JSON → GitHub Pages.] Workflows independentes; a interface não configura a periodicidade real. O deploy ocorre em push na main ou disparo manual.
+
+### 05 — Configuração das coletas (restante dos 25s)
+[O pitch abre automaticamente o CDU-20.] Mostrar periodicidade. Controles demonstrativos; não acionam os workflows reais.
 
 **Operação da demonstração:** usar as setas do pitch para avançar; o iframe compartilhado utiliza as telas originais do frontend do ZIP, incorporadas ao HTML com uma ponte de navegação específica do pitch. Não exige alterar nem publicar JS no repositório. Os currículos são normalizados a partir dos XMLs do ZIP usando as regras do processador adaptadas ao DOMParser do navegador; o catálogo EURAXESS é o do ZIP. O OpenAlex tenta carregar o JSON público do GitHub Pages e permite importar manualmente um JSON real se necessário. Não foram fabricados dados externos. O link “Abrir AVA publicado” abre a versão remota para comparação. O teste visual no ambiente de trabalho foi impedido pelo bloqueio do navegador; conferir a navegação e as obras externas no navegador da apresentação. Os outros tópicos continuam com sua numeração original.
 
