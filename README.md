@@ -38,12 +38,18 @@ As funcionalidades e integrações propostas estão sujeitas à validação inst
 
 | Artefato | Descrição | Versão |
 | --- | --- | --- |
-| [Relatório inicial](Doc/Relat%C3%B3rio%20Inicial%20de%20Levantamento%20de%20Informa%C3%A7%C3%B5es%20do%20Projeto.md) | Descoberta e levantamento preliminar de informações. | 0.1 |
-| [Visão da Demanda](Doc/Vis%C3%A3o%20de%20Demanda.md) | Contexto, objetivos, escopo e necessidades do negócio. | 1.7 |
-| [Especificação de Requisitos de Software (SRS)](Doc/Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md) | Especificação formal dos requisitos do sistema. | 0.6 |
-| [Diagrama de Casos de Uso](Doc/Diagrama%20de%20Casos%20de%20Uso.puml) | Modelagem UML em PlantUML. | — |
-| [Matriz de Rastreabilidade](Doc/Matriz_de_Rastreabilidade.md) | Relacionamento entre funcionalidades, requisitos e casos de uso. | 0.6 |
-| [Protótipo navegável](Prot%C3%B3tipo/src/) | Demonstração das interfaces e dos fluxos de interação. | 1.3 |
+| [Relatório inicial](Doc/Relatorios/Relat%C3%B3rio%20Inicial%20de%20Levantamento%20de%20Informa%C3%A7%C3%B5es%20do%20Projeto.md) | Levantamento preliminar de informações e registro histórico. | 0.1 |
+| [Visão da Demanda](Doc/Vis%C3%A3o%20de%20Demanda.md) | Contexto, objetivos, escopo e necessidades do negócio. | 1.8 |
+| [Especificação de Requisitos de Software (SRS)](Doc/Especifica%C3%A7%C3%A3o%20de%20Requisito%20de%20Software.md) | Especificação formal dos requisitos do sistema. | 0.7 |
+| [Especificações dos Casos de Uso](Doc/CDUs/README.md) | Especificações detalhadas dos 12 casos de uso ativos. | 0.1 |
+| [Diagrama de Casos de Uso](Doc/UML/Diagrama%20de%20Casos%20de%20Uso.puml) | Modelagem dos atores, funcionalidades e associações do sistema pretendido. | — |
+| [Diagrama de Componentes](Doc/UML/Diagrama%20de%20Componentes.puml) | Modelagem da arquitetura e das dependências entre componentes. | — |
+| [Diagrama de Implantação](Doc/UML/Diagrama%20de%20Implanta%C3%A7%C3%A3o.puml) | Modelagem dos ambientes de execução e hospedagem. | — |
+| [Matriz de Rastreabilidade](Doc/Matriz_de_Rastreabilidade.md) | Relacionamento entre necessidades, funcionalidades, requisitos e casos de uso. | 0.6 |
+| [Relatórios técnicos](Doc/Relatorios/README.md) | Histórico de desenvolvimento, decisões arquiteturais e integrações. | — |
+| [Documentação do protótipo](Prot%C3%B3tipo/SerCiente%20-%20Prot%C3%B3tipo%20naveg%C3%A1vel.md) | Descrição das interfaces, funcionalidades e limitações do protótipo. | 1.5 |
+| [Wireframes](Prot%C3%B3tipo/Wireframes%20-%20SerCiente%20v1.5.svg) | Representação esquemática das interfaces do protótipo. | 1.5 |
+| [Protótipo navegável](Prot%C3%B3tipo/Frontend/src/) | Implementação demonstrativa das interfaces e dos fluxos de interação. | 1.5 |
 
 ## 🗂️ Estrutura do repositório
 
@@ -101,7 +107,7 @@ O protótipo foi desenvolvido utilizando HTML, CSS e JavaScript.
 | Gestor | `gestor.dri` | `dri123` |
 | Administrador | `admin` | `adm123` |
 
-Consulte também as [instruções do protótipo](Prot%C3%B3tipo/src/README.md).
+Consulte também as [instruções do protótipo](Prot%C3%B3tipo/Frontend/src/README.md).
 
 > **Importante:** o protótipo utiliza dados fictícios e não possui autenticação, controle de acesso ou integrações reais. As coletas, atualizações e exportações são simulações. Não utilize credenciais institucionais reais.
 
