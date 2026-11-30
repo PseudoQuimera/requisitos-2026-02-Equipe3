@@ -19,8 +19,10 @@ function ambiente(perfil, storage = new Map(), dados = {}) {
         if (!nodes.has(s)) nodes.set(s,{innerHTML:'',textContent:'',style:{},addEventListener(){},setAttribute(){}});
         return nodes.get(s);
     };
-    const sandbox = vm.createContext({console, URL, Intl, Date, setTimeout:(fn,delay)=>{const id=++timerId;timers.set(id,{fn,delay});return id;}, clearTimeout:id=>timers.delete(id),
-        location:{hash:'#perfil='+perfil}, document:{querySelector:s=>s.startsWith('#coleta-') ? null : el(s),querySelectorAll:()=>[],body:{classList:{remove(){},toggle(){},contains(){return false}}},addEventListener(){}},
+    const downloads = []; let blob;
+    class URLTeste extends URL { static createObjectURL(b){blob=b;return "blob:teste";} static revokeObjectURL(){} }
+    const sandbox = vm.createContext({console, URL: URLTeste, Blob, Intl, Date, setTimeout:(fn,delay)=>{const id=++timerId;timers.set(id,{fn,delay});return id;}, clearTimeout:id=>timers.delete(id),
+        location:{hash:'#perfil='+perfil}, document:{querySelector:s=>s.startsWith('#coleta-') ? null : el(s),querySelectorAll:()=>[],createElement:()=>({click(){downloads.push({nome:this.download,blob});},remove(){}}),body:{appendChild(){},classList:{remove(){},toggle(){},contains(){return false}}},addEventListener(){}},
         localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
         fetch:async url=>{if(url==='data/oportunidades.json')return {ok:true,json:async()=>registros};if(Object.hasOwn(dados,url))return {ok:true,json:async()=>dados[url]};return {ok:false,status:404};}});
     const run = code=>vm.runInContext(code,sandbox);
@@ -28,10 +30,22 @@ function ambiente(perfil, storage = new Map(), dados = {}) {
     const concluirColetas = () => {
         for (const [id,t] of [...timers]) if(t.delay===1800) {timers.delete(id);t.fn();}
     };
-    return {run,el,storage,concluirColetas};
+    return {run,el,storage,concluirColetas,downloads};
+}
+// Reativa os módulos ocultados somente no ambiente de teste, para manter
+// a cobertura de regressão das simulações sem expô-las no protótipo.
+function ambienteSimulado(perfil, storage = new Map()) {
+    const a = ambiente(perfil, storage);
+    a.run(`M.push(
+        [7, 'CDU-07 Missões internacionais', [1,2]],
+        [10, 'CDU-10 Indicadores', [2]],
+        [15, 'CDU-15 Origem e histórico', [2,5]],
+        [16, 'CDU-16 Integrações', [5]]
+    );go()`);
+    return a;
 }
 (async()=>{
-    for (const [perfil,ids] of [[1,[1,7,8]],[2,[1,7,8,10,11,15]],[5,[15,16,17,20]]]) {
+    for (const [perfil,ids] of [[1,[1,8]],[2,[1,8,11]],[5,[17,20]]]) {
         const a=ambiente(perfil);
         assert.equal(a.run('M.filter(m=>m[2].includes(cur)).map(m=>m[0]).join()'),ids.join());
         for (const id of ids) {
@@ -39,9 +53,26 @@ function ambiente(perfil, storage = new Map(), dados = {}) {
             if(id===8) { await new Promise(setImmediate); assert.match(a.el('#mn').innerHTML,/opp-card/); a.run("oppFiltro.busca='zzzzzzzz';");assert.match(a.run('resultadosOpp()'),/Nenhum programa corresponde/);a.run("oppFiltro.busca='';");assert.match(a.run('resultadosOpp()'),/opp-card/); }
             assert.match(a.el('#mn').innerHTML,/<h2>/);
         }
+        assert.doesNotMatch(a.el('#nv').innerHTML,/CDU-(07|10|15|16)/);
+        for (const id of [7,10,15,16,...(perfil===2?[]:[11])]) {
+            a.run(`scr=${id};go()`);
+            assert.equal(a.run('scr'),perfil===5?17:1);
+        }
+        if (perfil===5) {
+            assert.match(a.el('#nv').innerHTML,/CDU-17/);
+            assert.match(a.el('#nv').innerHTML,/CDU-20/);
+        }
         if(perfil!==5) assert.equal(a.run("registrarConfiguracaoColeta(18,{quantidade:1,unidade:'horas'})"),false);
         console.log('OK: perfil '+perfil+' e CDUs '+ids.join(', '));
     }
+    for (const [perfil,ids] of [[1,[7]],[2,[7,10,15]],[5,[15,16]]]) {
+        const a=ambienteSimulado(perfil);
+        for (const id of ids) {
+            a.run(`scr=${id};go()`);
+            assert.match(a.el('#mn').innerHTML,/<h2>/);
+        }
+    }
+    console.log('OK: módulos ocultados preservados e renderizáveis em teste isolado.');
     // Consulta unificada dos CDUs 01 e 03.
     const docente=ambiente(1);
     assert.match(docente.el('#mn').innerHTML,/Ana Beatriz Lima/);
@@ -88,7 +119,42 @@ function ambiente(perfil, storage = new Map(), dados = {}) {
     ext.run('sd=6;limparOpenAlex()');assert.match(ext.el('#mn').innerHTML,/Identificação inconclusiva/);assert.doesNotMatch(ext.el('#mn').innerHTML,/Publicação teste 1</);
     const extDoc=ambiente(1,new Map(),fixtures);await new Promise(setImmediate);assert.doesNotMatch(extDoc.el('#mn').innerHTML,/Docente teste A|Publicação teste/);
     console.log('OK: catálogo OpenAlex, JSON curricular, paginação, filtros, identificação inconclusiva e perfis.');
-    const a=ambiente(5);
+    // CDU-11: mesmas linhas na tela e no arquivo, fonte, filtros e acesso por perfil.
+    ext.run('scr=11;go()');
+    assert.match(ext.el('#mn').innerHTML,/Resumo de teste/);
+    assert.match(ext.el('#mn').innerHTML,/Metadados indisponíveis/);
+    assert.equal(ext.run('relatorioFiltrado().length'),1);
+    assert.equal(ext.run('linhaRelatorio(relatorioFiltrado()[0]).length'),ext.run('colunasRelatorio.length'));
+    assert.equal(ext.run('exportarRelatorio()'),true);
+    assert.match(ext.downloads[0].nome,/serciente-relatorio-curriculo/);
+    const csv=await ext.downloads[0].blob.text();
+    assert.match(csv,/Resumo de teste/); assert.match(csv,/Artigo \(resumo\)/);
+    assert.match(csv,/Metadados indisponíveis/); assert.match(csv,/Currículo Lattes/);
+    ext.run("filtroRelatorio.ano='2099';go()");
+    assert.match(ext.el('#mn').innerHTML,/Nenhum dado para os filtros/);
+    assert.equal(ext.run('exportarRelatorio()'),false);
+    ext.run("mudarFonteRelatorio('openalex')");
+    assert.equal(ext.run('relatorioFiltrado().length'),13);
+    assert.match(ext.el('#mn').innerHTML,/Instituição teste \(Portugal\)/);
+    assert.doesNotMatch(ext.el('#mn').innerHTML,/Resumo de teste/);
+    ext.run("filtroRelatorio.docente='6';go()");
+    assert.equal(ext.run('relatorioFiltrado().length'),0);
+    ext.run("limparFiltrosRelatorio();filtroRelatorio.docente='5';filtroRelatorio.tipo='Artigo';filtroRelatorio.ano='2025';go()");
+    assert.equal(ext.run('exportarRelatorio()'),true);
+    const externo=await ext.downloads[1].blob.text();
+    assert.match(externo,/Publicação teste 13/); assert.doesNotMatch(externo,/Resumo de teste/);
+    assert.equal(ext.run("celulaCSVRelatorio('a;\"b')"),'"a;""b"');
+    assert.equal(ext.run("celulaCSVRelatorio('=1+1')"),'"\'=1+1"');
+    assert.equal(extDoc.run('exportarRelatorio()'),false);
+    assert.equal(ambiente(5).run('exportarRelatorio()'),false);
+    const demo=ambiente(2);demo.run('scr=11;go()');await new Promise(setImmediate);
+    assert.match(demo.el('#mn').innerHTML,/dados demonstrativos locais \(fictícios\)/);
+    assert.equal(demo.run('exportarRelatorio()'),true);
+    assert.match(demo.downloads[0].nome,/demonstrativo/);
+    assert.match(await demo.downloads[0].blob.text(),/Dados demonstrativos locais/);
+    demo.run("mudarFonteRelatorio('openalex')");assert.equal(demo.run('exportarRelatorio()'),false);
+    console.log('OK: CDU-11, filtros, fontes, lacunas, CSV real (Blob), escape e acesso por perfil.');
+    const a=ambienteSimulado(5);
     for(const n of [0,-1,1.5,Infinity,NaN]) assert.equal(a.run(`intervaloValido(${n})`),false);
     assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:[]})"),false);
     assert.equal(a.run("configValida(19,{quantidade:1,unidade:'horas',fontes:['desconhecida']})"),false);
@@ -96,7 +162,7 @@ function ambiente(perfil, storage = new Map(), dados = {}) {
     a.run("scr=20;go()");assert.match(a.el('#mn').innerHTML,/Erasmus\+/);assert.match(a.el('#mn').innerHTML,/Selecionar todos/);
     assert.equal(a.run("registrarConfiguracaoColeta(19,{quantidade:6,unidade:'horas',fontes:['euraxess','daad']})"),true);
     assert.equal(a.run("registrarConfiguracaoColeta(18,{quantidade:3,unidade:'dias'})"),true);
-    const b=ambiente(5,a.storage);assert.equal(b.run('descricaoIntervalo(configuracaoColetas[19])'),'A cada 6 horas');assert.equal(b.run('descricaoIntervalo(configuracaoColetas[18])'),'A cada 3 dias');assert.equal(b.run('nomesFontesColeta(configuracaoColetas[19].fontes)'),'EURAXESS, DAAD');
+    const b=ambienteSimulado(5,a.storage);assert.equal(b.run('descricaoIntervalo(configuracaoColetas[19])'),'A cada 6 horas');assert.equal(b.run('descricaoIntervalo(configuracaoColetas[18])'),'A cada 3 dias');assert.equal(b.run('nomesFontesColeta(configuracaoColetas[19].fontes)'),'EURAXESS, DAAD');
     b.run('scr=20;go()');assert.match(b.el('#mn').innerHTML,/Coletar agora/);
     assert.equal(b.run('simularColeta(19,false)'),true);
     assert.equal(b.run('simularColeta(19,false)'),false);

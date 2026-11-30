@@ -14,7 +14,7 @@ async function carregarDadosCientificos() {
         ler('openalex.json',j=>j.fonte==='OpenAlex'&&Array.isArray(j.docentes)&&j.docentes.every(d=>Number.isSafeInteger(d.idDocente)&&Array.isArray(d.producoes)))
             .then(j=>{dadosOpenAlex=j;estadoOpenAlex='ok';}).catch(()=>{estadoOpenAlex='erro';})
     ]);
-    if(scr===1) go();
+    if(scr===1 || scr===11) go();
 }
 function docentesCurriculares() {
     if(!dadosCurriculares) return ds();
