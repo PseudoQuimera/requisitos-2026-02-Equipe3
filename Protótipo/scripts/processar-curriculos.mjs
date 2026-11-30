@@ -26,7 +26,13 @@ function xmlTree(xml) {
     exigir(roots.length === 1 && roots[0].name === 'CURRICULO-VITAE', 'Raiz curricular inválida');
     return roots[0];
 }
-const niveis = new Map([['GRADUACAO','Graduação'],['ESPECIALIZACAO','Especialização'],['MESTRADO','Mestrado'],['DOUTORADO','Doutorado']]);
+const niveis = new Map([
+    ['GRADUACAO','Graduação'],
+    ['ESPECIALIZACAO','Especialização'],
+    ['MESTRADO','Mestrado'],
+    ['DOUTORADO','Doutorado'],
+    ['POS-DOUTORADO','Pós-doutorado']
+]);
 const rank = [...niveis.values()];
 const situacoes = { CONCLUIDO: 'Concluído', EM_ANDAMENTO: 'Em andamento' };
 const tipos = [
@@ -67,7 +73,9 @@ export function normalizarCurriculo(xml, docente, catalogo) {
             anoInicio: inteiro(attr(n,'ANO-DE-INICIO')), anoConclusao: inteiro(attr(n,'ANO-DE-CONCLUSAO')),
             situacao: status && (Object.hasOwn(situacoes,status) ? situacoes[status] : status) };
     }).sort((a,b) => rank.indexOf(b.nivel)-rank.indexOf(a.nivel));
-    const maior = formacao.find(f => f.situacao === 'Concluído');
+    const maior = formacao.find(
+        f => f.situacao === 'Concluído' && f.nivel !== 'Pós-doutorado'
+    );
     // O rótulo Doutora/Doutor/Mestra vem do cadastro; não atribuímos gênero pelo XML.
     const rotulos = { 'Doutorado': ['Doutor','Doutora','Doutorado'], 'Mestrado': ['Mestre','Mestra','Mestrado'] };
     const confirmada = maior ? (rotulos[maior.nivel]?.includes(docente.titulacao) ? docente.titulacao : maior.nivel) : null;

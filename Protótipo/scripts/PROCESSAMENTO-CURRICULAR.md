@@ -33,3 +33,25 @@ Consulte [INTEGRACAO-OPENALEX.md](INTEGRACAO-OPENALEX.md) para o contrato v1.1, 
 ## Situação documental de 30/11/2026
 
 Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. JSON curricular público v1.1 e científico OpenAlex v1.0 são gerados no runner; não estão versionados neste snapshot. Sem JSON curricular, há fallback explicitamente demonstrativo. Chave OPENALEX_API_KEY via Secrets; navegador não consulta a API. Dados públicos não são protegidos pelo login fictício. Consulte [relatório curricular](../../Doc/Relatorios/2026-11-30/01-processamento-curricular.md) para quantitativos e limitações. Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. O contrato v1.0 e instruções originais acima são históricos; o workflow vigente é **Processar currículos**, artefato `curriculos-revisao`.
+
+## Atualização: ampliação da base curricular
+
+Inclusão autorizada dos docentes Marcelo Dias Ponte
+(REAL-07) e Átila Girão de Oliveira (REAL-08).
+
+A base passa a conter sete docentes, sendo quatro
+sintéticos e três reais autorizados, com 14 registros
+de formação e 23 produções curriculares.
+
+Os novos XMLs são representações parciais derivadas
+dos currículos institucionais, não exportações
+oficiais da Plataforma Lattes.
+
+O processamento contempla registros de pós-doutorado,
+sem confundi-los com titulação acadêmica.
+
+A consulta ao OpenAlex está habilitada para os três
+docentes reais, condicionada à identificação segura
+dos respectivos autores.
+
+Os workflows existentes permanecem inalterados.

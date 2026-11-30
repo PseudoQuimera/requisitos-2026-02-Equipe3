@@ -52,3 +52,25 @@ Execute o deploy e baixe o artefato revisao-openalex. Para Marcelo (idDocente 6)
 ## Evidência recebida após a primeira execução (30/11/2026)
 
 Evidência fornecida: revisao-openalex(2).json, 30/11/2026 09:03:28.070 UTC; IDs 1–4 nao_habilitado, ID 6 inconclusivo, três candidatos, buscaLimitada=false. Não comprova inexistência do autor, recuperação real de obras ou conclusão do deploy. Testes locais nesta revisão (Node.js v22.16.0): 9/9 testes OpenAlex com mocks e regressão frontend (7 mensagens OK) aprovados; suíte curricular bloqueada por ausência de SAXES (ERR_MODULE_NOT_FOUND). Logs completos do Actions e teste visual não disponíveis. O artefato tem retenção de três dias conforme deploy.yml. O resultado não exige alterar o mecanismo ou forçar associação nesta etapa. O fluxo principal ainda aguarda validação real. Consulte [relatório de identificação](../../Doc/Relatorios/2026-11-30/03-identificacao-pesquisadores.md). As seções de preparação acima são históricas, não a situação vigente de integração.
+
+## Atualização: ampliação da base curricular
+
+Inclusão autorizada dos docentes Marcelo Dias Ponte
+(REAL-07) e Átila Girão de Oliveira (REAL-08).
+
+A base passa a conter sete docentes, sendo quatro
+sintéticos e três reais autorizados, com 14 registros
+de formação e 23 produções curriculares.
+
+Os novos XMLs são representações parciais derivadas
+dos currículos institucionais, não exportações
+oficiais da Plataforma Lattes.
+
+O processamento contempla registros de pós-doutorado,
+sem confundi-los com titulação acadêmica.
+
+A consulta ao OpenAlex está habilitada para os três
+docentes reais, condicionada à identificação segura
+dos respectivos autores.
+
+Os workflows existentes permanecem inalterados.

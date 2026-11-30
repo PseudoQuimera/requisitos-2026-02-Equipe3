@@ -59,6 +59,41 @@ test('currículo real autorizado de Marcelo: vínculo, formação, produções e
     assert.equal(c.producoes.filter(p=>p.tipo==='Artigo'&&p.natureza==='RESUMO').length,3);
     assert.equal(c.producoes.filter(p=>p.tipo==='Trabalho em evento').length,6);
     assert.ok(c.producoes.every(p=>p.doi===null));
-    assert.equal(dados.curriculos.flatMap(c=>c.formacao).length,6);
-    assert.equal(dados.curriculos.flatMap(c=>c.producoes).length,16);
+    assert.equal(dados.curriculos.flatMap(c=>c.formacao).length,14);
+    assert.equal(dados.curriculos.flatMap(c=>c.producoes).length,23);
+});
+
+test('currículo real autorizado de Marcelo Dias Ponte',()=>{
+    const c = dados.curriculos.find(c=>c.id===7);
+
+    assert.equal(c.nome,'Marcelo Dias Ponte');
+    assert.equal(c.dadosSinteticos,false);
+    assert.equal(c.consultaOpenAlex,true);
+    assert.equal(c.titulacao,'Doutor');
+    assert.equal(c.formacao.length,6);
+    assert.equal(c.producoes.length,4);
+
+    assert.ok(c.formacao.some(f=>
+        f.nivel==='Pós-doutorado' &&
+        f.instituicao==='University of Antwerp' &&
+        f.pais==='Bélgica'
+    ));
+});
+
+test('currículo real autorizado de Átila Girão de Oliveira',()=>{
+    const c = dados.curriculos.find(c=>c.id===8);
+
+    assert.equal(c.nome,'Átila Girão de Oliveira');
+    assert.equal(c.dadosSinteticos,false);
+    assert.equal(c.consultaOpenAlex,true);
+    assert.equal(c.titulacao,'Mestre');
+    assert.equal(c.formacao.length,2);
+    assert.equal(c.producoes.length,3);
+});
+
+test('base mista com sete docentes',()=>{
+    assert.equal(dados.curriculos.length,7);
+    assert.equal(dados.curriculos.filter(c=>c.dadosSinteticos).length,4);
+    assert.equal(dados.curriculos.filter(c=>!c.dadosSinteticos).length,3);
+    assert.deepEqual(dados.curriculos.map(c=>c.id),[1,2,3,4,6,7,8]);
 });

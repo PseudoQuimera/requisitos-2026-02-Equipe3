@@ -39,6 +39,26 @@
       "dadosSinteticos": false,
       "publicacaoAutorizada": true,
       "consultaOpenAlex": true
+    },
+    {
+      "id": 7,
+      "idCurriculo": "REAL-07",
+      "nome": "Marcelo Dias Ponte",
+      "area": "Direito",
+      "titulacao": "Doutor",
+      "dadosSinteticos": false,
+      "publicacaoAutorizada": true,
+      "consultaOpenAlex": true
+    },
+    {
+      "id": 8,
+      "idCurriculo": "REAL-08",
+      "nome": "Átila Girão de Oliveira",
+      "area": "Engenharia Elétrica",
+      "titulacao": "Mestre",
+      "dadosSinteticos": false,
+      "publicacaoAutorizada": true,
+      "consultaOpenAlex": true
     }
   ]
 }

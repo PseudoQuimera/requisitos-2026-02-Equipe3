@@ -23,3 +23,25 @@ A unificação de interface não implica, por si só, alteração formal dos cas
 ## Atualização: base mista (30/11/2026)
 
 Processamento curricular XML/JSON com base mista (quatro docentes sintéticos e um real autorizado); a integração institucional com Lattes e sistemas acadêmicos não foi realizada. O XML REAL-06 é representação derivada autorizada, não exportação oficial. Cadastro distingue dados sintéticos, autorização e habilitação para OpenAlex; os quatro DEMO não são consultados. Base esperada: 5 docentes, 6 formações e 16 produções curriculares. Não inventar DOI, ORCID ou instituição ausente. Não incluir o segundo docente antes de autorização. Os XMLs permanecem fora da pasta Pages; o JSON público pode ser acessível sem login real. Consulte [integração OpenAlex](../../INTEGRACAO-OPENALEX.md) e [processamento curricular](../../PROCESSAMENTO-CURRICULAR.md).
+
+## Atualização: ampliação da base curricular
+
+Inclusão autorizada dos docentes Marcelo Dias Ponte
+(REAL-07) e Átila Girão de Oliveira (REAL-08).
+
+A base passa a conter sete docentes, sendo quatro
+sintéticos e três reais autorizados, com 14 registros
+de formação e 23 produções curriculares.
+
+Os novos XMLs são representações parciais derivadas
+dos currículos institucionais, não exportações
+oficiais da Plataforma Lattes.
+
+O processamento contempla registros de pós-doutorado,
+sem confundi-los com titulação acadêmica.
+
+A consulta ao OpenAlex está habilitada para os três
+docentes reais, condicionada à identificação segura
+dos respectivos autores.
+
+Os workflows existentes permanecem inalterados.
