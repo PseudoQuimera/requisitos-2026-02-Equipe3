@@ -1,0 +1,95 @@
+@startuml
+' SerCiente: arquitetura efetivamente implementada no protótipo v1.5.
+' Referências: VD v1.8, SRS v0.7, CDUs v0.1 e relatório de transferência v1.5.
+' Revisão acadêmica: 30/11/2026. As dependências não significam homologação.
+
+title SerCiente — Diagrama de Componentes (protótipo v1.5)
+left to right direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+package "Frontend estático — executado no navegador" {
+  component "AVA simulado\nindex.html" as AVA
+  component "Login demonstrativo\nlogin-ava/" as LOGIN
+  component "Shell SerCiente\nserciente/index.html\nHTML, CSS e JavaScript" as SHELL
+  component "Navegação e inicialização\nnavegacao.js\ninicializacao.js" as NAV
+  component "Consultas de dados acadêmicos\nCDU-01, 03, 07, 10 e 11" as CONSULTAS
+  component "Catálogo de oportunidades\nCDU-08" as CDU08
+  component "Origem e situação das integrações\nCDU-15 e 16" as HIST
+  component "Usuários e permissões\nCDU-17" as USERS
+  component "Configuração das coletas\nCDU-20" as CDU20
+  component "Dados demonstrativos\ndados-demonstrativos.js" as MOCK
+  component "Simulação das coletas CDU-18/19\ncoletas-simuladas.js" as SIM
+  component "LocalStorage\nPreferências por navegador" as LOCAL <<armazenamento local>>
+  component "Estado em memória\nExecuções e histórico simulados" as MEM <<volátil>>
+  component "Estilos compartilhados e específicos\nCSS" as CSS
+}
+
+package "Infraestrutura GitHub" {
+  component "GitHub Pages\nHospedagem de arquivos estáticos" as PAGES
+  artifact "Catálogo publicado\noportunidades.json" as JSONPUB
+  component "Repositório Git\nmain e arquivos versionados" as REPO
+  package "GitHub Actions" {
+    component "Workflow coletor.yml\nDisparo manual" as WORK
+    component "Coletor EURAXESS\ncoletor.mjs\nNode.js 24 / Cheerio 1.1.2" as COL
+    artifact "Artifact JSON\npara revisão" as ART
+    component "Job publicar\nCondicional" as PUB
+    component "Workflow deploy.yml" as DEPLOY
+  }
+}
+
+component "EURAXESS\nPágina pública /jobs" as EUR <<fonte externa>>
+
+AVA ..> LOGIN : iframe / postMessage
+AVA ..> SHELL : iframe / hash do perfil
+SHELL ..> NAV : carrega scripts
+SHELL ..> CSS : carrega estilos
+NAV ..> CONSULTAS : renderização
+NAV ..> CDU08 : renderização
+NAV ..> HIST : renderização
+NAV ..> USERS : renderização
+NAV ..> CDU20 : renderização
+CONSULTAS ..> MOCK : consulta exemplos
+USERS ..> MOCK : dados fictícios
+HIST ..> SIM : histórico / controles CDU-16
+CDU20 ..> SIM : configura / simula
+SIM ..> MOCK : produções fictícias
+SIM ..> LOCAL : lê / grava preferências
+SIM ..> MEM : estado / resultados
+CDU08 ..> JSONPUB : fetch HTTP(S)
+AVA ..> PAGES : arquivos estáticos por HTTPS
+PAGES ..> JSONPUB : disponibiliza catálogo
+
+WORK ..> REPO : checkout
+WORK ..> COL : executa
+COL ..> EUR : HTTPS / HTML
+COL ..> ART : JSON validado via workflow
+PUB ..> ART : download
+PUB ..> REPO : commit / push se alterado
+PUB ..> DEPLOY : dispatch se alterado
+DEPLOY ..> REPO : checkout
+DEPLOY ..> PAGES : publica Frontend/src
+
+note bottom of PUB
+  Executado somente com publicar=true na main,
+  após sucesso da coleta. Publicação completa
+  pós-coleta ainda não validada de ponta a ponta.
+end note
+
+note bottom of SIM
+  A simulação não acessa fontes externas,
+  não altera o catálogo nem aciona workflows.
+  Histórico volátil; preferências locais.
+end note
+
+legend bottom
+  Setas tracejadas: dependências e interações entre componentes.
+  CDU-18/19 não possuem telas próprias; CDU-19 tem coletor real independente.
+  Login e permissões são demonstrativos. Não há backend, API, banco dedicado ou agendador real.
+  Lattes, bases científicas e sistemas acadêmicos não integrados; Erasmus+ e DAAD são exemplos.
+  A reutilização do conteúdo EURAXESS permanece sem autorização formal confirmada.
+  O diagrama descreve a implementação existente, não a arquitetura definitiva do sistema pretendido.
+endlegend
+@enduml

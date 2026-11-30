@@ -1,0 +1,93 @@
+@startuml
+' SerCiente: implantação da arquitetura do protótipo v1.5.
+' Referências: VD v1.8, SRS v0.7 e relatório de transferência v1.5.
+' Revisão acadêmica: 30/11/2026. Implantação final da v1.5 a confirmar.
+
+title SerCiente — Diagrama de Implantação (protótipo v1.5)
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+node "Dispositivo do usuário" as CLIENTE <<device>> {
+  node "Navegador web" as BROWSER <<executionEnvironment>> {
+    artifact "Frontend HTML / CSS / JS\nAVA, login fictício e SerCiente\n10 CDUs navegáveis" as FRONT
+    artifact "Preferências de coleta\nLocalStorage (por origem)" as LOCAL
+    artifact "Estado JavaScript em memória\nHistórico e execuções simuladas" as MEM
+  }
+}
+
+node "Infraestrutura gerenciada pelo GitHub" as GITHUB {
+  node "GitHub Pages\nHospedagem estática" as PAGES {
+    artifact "Frontend publicado\nProtótipo/Frontend/src\ninclui oportunidades.json" as SITE
+  }
+  node "Repositório Git" as REPO {
+    artifact "Branch main\nCódigo, JSON e workflows" as MAIN
+  }
+  node "GitHub Actions" as ACTIONS {
+    node "Runner temporário — job coletar\nubuntu-latest" as RUNCOLETA <<executionEnvironment>> {
+      artifact "coletor.mjs\nNode.js 24 / Cheerio 1.1.2" as COL
+    }
+    artifact "Artifact de coleta\noportunidades-euraxess\nretenção: 7 dias" as ART
+    node "Runner temporário — job publicar\nubuntu-latest" as RUNPUB <<executionEnvironment>> {
+      artifact "Etapas de publicação\ncoletor.yml" as PUB
+    }
+    node "Runner temporário — job deploy\nubuntu-latest" as RUNDEPLOY <<executionEnvironment>> {
+      artifact "Etapas de implantação\ndeploy.yml" as DEPLOY
+    }
+  }
+}
+
+node "Infraestrutura externa" as EXTERNA {
+  node "Servidor web EURAXESS" as EUR {
+    artifact "Página pública /jobs" as JOBS
+  }
+}
+
+actor "Operador autorizado\nno GitHub" as OPERADOR
+
+FRONT --> SITE : HTTPS / arquivos estáticos\nCDU-08: fetch do JSON do site
+FRONT --> LOCAL : lê / grava preferências
+FRONT --> MEM : mantém estado e histórico
+OPERADOR --> RUNCOLETA : workflow_dispatch
+OPERADOR --> RUNDEPLOY : workflow_dispatch
+RUNCOLETA --> MAIN : checkout
+COL --> JOBS : HTTPS / HTML
+RUNCOLETA --> ART : upload JSON validado
+RUNPUB --> ART : download
+RUNPUB --> MAIN : checkout main / commit e push\nse JSON alterado
+RUNPUB ..> RUNDEPLOY : solicita workflow_dispatch\nse JSON alterado
+MAIN ..> RUNDEPLOY : gatilho push na main
+RUNDEPLOY --> MAIN : checkout da referência
+RUNDEPLOY --> SITE : publica Frontend/src\nvia GitHub Pages
+
+note bottom of RUNCOLETA
+  Coleta real sob demanda (CDU-19 parcial).
+  Sem cron ou schedule. Falha na coleta
+  impede o job publicar dependente.
+end note
+
+note bottom of RUNPUB
+  Executa após sucesso de coletar, somente
+  com publicar=true e ref main. O valor
+  padrão de publicar é false. A publicação
+  exige revisão das permissões de reutilização.
+  Fluxo pós-coleta não validado de ponta a ponta.
+end note
+
+note bottom of BROWSER
+  CDU-18/19 simulados na interface; CDU-20
+  grava apenas preferências locais. Não há
+  conexão entre LocalStorage e GitHub Actions.
+  O histórico se perde ao recarregar a página.
+  Login e perfis não são autenticação real.
+end note
+
+legend bottom
+  Setas contínuas: acesso, transferência ou operação prevista na implementação existente.
+  Setas tracejadas: gatilhos e solicitações de execução; não comprovam sucesso da implantação.
+  Os três jobs usam runners temporários; não há servidor Java, API própria ou banco dedicado.
+  O deploy em versão anterior foi registrado; a publicação da v1.5 permanece a confirmar.
+  O navegador não coleta HTML do EURAXESS; links originais permitem consulta externa pelo usuário.
+  Coleta histórica limitada a /jobs; autorização formal de reutilização não confirmada.
+endlegend
+@enduml

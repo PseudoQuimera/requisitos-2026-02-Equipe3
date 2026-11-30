@@ -5,7 +5,7 @@ Esta pasta centraliza os diagramas UML do projeto em PlantUML. A referência nor
 | Diagrama | Situação documental |
 | --- | --- |
 | [Diagrama de Casos de Uso](Diagrama%20de%20Casos%20de%20Uso.puml) | Existente; movido sem alteração de conteúdo (SRS v0.6). |
-| Diagrama de Componentes | A elaborar. |
-| Diagrama de Implantação | A elaborar. |
+| [Diagrama de Componentes](Diagrama%20de%20Componentes.puml) | Arquitetura implementada no protótipo v1.5. |
+| [Diagrama de Implantação](Diagrama%20de%20Implanta%C3%A7%C3%A3o.puml) | Ambientes de execução e hospedagem do protótipo v1.5. |
 
 Os diagramas técnicos deverão distinguir a arquitetura do sistema pretendido da arquitetura efetivamente implementada no protótipo v1.5, assim como os fluxos demonstrativos e a integração real parcial com EURAXESS. Diagramas complementares poderão ser incluídos quando houver necessidade.
