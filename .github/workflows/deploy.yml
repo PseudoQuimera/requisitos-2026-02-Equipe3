@@ -26,6 +26,20 @@ jobs:
       - name: Baixar repositório
         uses: actions/checkout@v4
 
+      - name: Configurar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Instalar dependências do processamento curricular
+        run: npm install --prefix "Protótipo/scripts" --ignore-scripts --no-audit --no-fund
+
+      - name: Validar processamento curricular
+        run: node --test "Protótipo/scripts/processar-curriculos.test.mjs"
+
+      - name: Gerar JSON curricular para publicação
+        run: node "Protótipo/scripts/processar-curriculos.mjs" "Protótipo/Frontend/src/serciente/data/curriculos.json"
+
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
